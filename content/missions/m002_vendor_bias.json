@@ -1,0 +1,16 @@
+{
+  "id": "m002_vendor_bias",
+  "title_key": "mission.m002.title",
+  "district": "colaba",
+  "tier": 2,
+  "concept_tags": ["classification", "dataset_bias", "evaluation", "ethics"],
+  "npc_intro": "npc_vendor_meena",
+  "objectives": [
+    { "id": "label_customers", "type": "Collect",  "target": 20, "text_key": "mission.m002.obj.label" },
+    { "id": "audit_model",     "type": "Puzzle",   "target": 1,  "text_key": "mission.m002.obj.audit" },
+    { "id": "fix_or_explain",  "type": "Dialogue", "target": 1,  "text_key": "mission.m002.obj.explain" }
+  ],
+  "learning_check": "Given a model that is accurate overall but wrong for one group, explain how the training data caused it and one way to detect it before deployment.",
+  "debrief_key": "mission.m002.debrief",
+  "params": { "min_audit_groups": 2 }
+}

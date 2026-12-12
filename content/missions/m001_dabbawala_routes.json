@@ -1,0 +1,16 @@
+{
+  "id": "m001_dabbawala_routes",
+  "title_key": "mission.m001.title",
+  "district": "colaba",
+  "tier": 1,
+  "concept_tags": ["optimization", "graph_search", "evaluation"],
+  "npc_intro": "npc_dabbawala_ravi",
+  "objectives": [
+    { "id": "mark_stops",   "type": "Collect", "target": 6, "text_key": "mission.m001.obj.mark_stops" },
+    { "id": "submit_route", "type": "Routing", "target": 1, "text_key": "mission.m001.obj.submit_route" },
+    { "id": "compare",      "type": "Dialogue", "target": 1, "text_key": "mission.m001.obj.compare" }
+  ],
+  "learning_check": "Explain why a route that looks sensible can be 20% longer than the best one, and name one shortcut method (heuristic) and what it gives up.",
+  "debrief_key": "mission.m001.debrief",
+  "params": { "max_ratio_to_optimal": 1.15, "stop_count": 6 }
+}
