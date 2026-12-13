@@ -100,7 +100,7 @@ function asphalt(rng) {
 function paving(rng) {
   const c = makeCanvas(256, 256), g = c.getContext('2d');
   g.fillStyle = '#a9a398'; g.fillRect(0, 0, 256, 256);
-  for (let y = 0; y < 256; y += 64) for (let x = 0; x < 256; x += 64) { g.fillStyle = `rgb(${150 + rng() * 25 | 0},${146 + rng() * 22 | 0},${136 + rng() * 20 | 0})`; g.fillRect(x + 2, y + 2, 60, 60); }
+  for (let y = 0; y < 256; y += 64) for (let x = 0; x < 256; x += 64) { const k = rng() * 16 - 8; g.fillStyle = `rgb(${158 + k | 0},${154 + k | 0},${146 + k | 0})`; g.fillRect(x + 2, y + 2, 60, 60); }
   speckle(g, 256, 256, rng, 1600, 0.12); return c;
 }
 function ground(rng) {
@@ -110,7 +110,7 @@ function ground(rng) {
 function grass(rng) {
   const c = makeCanvas(256, 256), g = c.getContext('2d');
   g.fillStyle = '#7d8a4e'; g.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(${130 + rng() * 40 | 0},${110 + rng() * 40 | 0},${70 + rng() * 30 | 0},0.35)`; g.beginPath(); g.ellipse(rng() * 256, rng() * 256, 8 + rng() * 22, 5 + rng() * 14, rng() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(${125 + rng() * 25 | 0},${112 + rng() * 25 | 0},${75 + rng() * 20 | 0},0.2)`; g.beginPath(); g.ellipse(rng() * 256, rng() * 256, 8 + rng() * 22, 5 + rng() * 14, rng() * 3, 0, 7); g.fill(); }
   speckle(g, 256, 256, rng, 4000, 0.15); return c;
 }
 function ballast(rng) {
@@ -139,7 +139,7 @@ function coach(rng) {
   return { map: c, emi: e };
 }
 function wallplain(rng) {
-  const c = makeCanvas(256, 256), g = c.getContext('2d'); g.fillStyle = '#e4dccb'; g.fillRect(0, 0, 256, 256); speckle(g, 256, 256, rng, 2000, 0.12); stains(g, 256, 256, rng, 10); return c;
+  const c = makeCanvas(256, 256), g = c.getContext('2d'); g.fillStyle = '#e4dccb'; g.fillRect(0, 0, 256, 256); speckle(g, 256, 256, rng, 2400, 0.08); stains(g, 256, 256, rng, 3); return c;
 }
 
 export function makeTextures(rng) {

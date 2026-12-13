@@ -28,3 +28,16 @@ If minors play, India's DPDP Act 2023 (verifiable parental consent for under-18s
 
 ## D-09 Learning outcomes need measurement
 "Learn by doing" is a hypothesis. Each mission has a `learning_check`; the first playtests should test whether players can state it afterwards, not whether they finished.
+
+## D-10 Pivot from form-based missions to a playable open-world slice (browser, Three.js)
+[Certain] The first web prototype was a form with sliders and a results panel. That taught a concept but was not a game: the user could not control a character inside a world, which is the product. Decision: build the world first and embed the lessons in it. Engine: the existing browser stack (static ES modules on GitHub Pages) with Three.js, vendored so it works offline. [Certain] Unity is still unverifiable in this environment (D-02); a browser slice can be run and tested here, so it is the only way to meet "actually run and playtest it". The C# Core stays as the source of truth for the original mission logic; the new activities run in JS and are tested in Node. The old page is kept at `docs/lab/m2.html`. Nothing was force-pushed or reset.
+Cost: two code bases (C# core, JS game) now overlap. Mitigation: pure game logic lives in DOM-free modules (`ai.js`, `trafficsim.js`) that can be ported to C# if the Unity path is revived.
+
+## D-11 Real algorithms, honest labels
+[Certain] Routing is Dijkstra + exhaustive permutation search (guarded to ≤8 stops). Forecasting is least squares with leave-one-out validation. Traffic is an Intelligent Driver Model sim; the "smart" signal is a queue-proportional rule with gap-out, labelled as a rule, not RL (RL would need far more trials than a play session and a safety layer). Every activity reports measured numbers, including noise, and says which parts are heuristics (D-05).
+
+## D-12 Verification limits (read before trusting "it works")
+[Certain] Tested here: 27 Node tests (mutation-checked) and a 25-step Playwright run in headless Chromium on a software GL renderer. [Certain] Not tested: real-GPU frame rate (headless runs at single-digit fps; a quality fallback exists but is unmeasured), audio output (AudioContext starts, but nobody listened), touch/gamepad (unsupported), Safari/Firefox, accessibility audit, any human playtest of fun. The first-60-seconds "is it fun" claim is a hypothesis until real people play it.
+
+## D-13 Appearance never gates gameplay; humour stays kind
+Clothes/skin/age/build are cosmetic only. NPC lines are light Hinglish about rain, traffic and chai; no character is the butt of a joke because of who they are. Business and people names are fictional.

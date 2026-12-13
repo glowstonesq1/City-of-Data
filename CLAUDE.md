@@ -14,7 +14,8 @@ Open-world Mumbai game that teaches AI by play. Learning is the product; the cit
 ## Layout
 - `src/CityOfData.Core`: engine-agnostic C# (netstandard2.1, no UnityEngine). All game logic that can live here, does.
 - `tests/CityOfData.Core.Tests`: xunit. Run: `dotnet test -c Release`
-- `docs/index.html` + `docs/m002.js`: playable web prototype (GitHub Pages, source `/docs`). JS is a *port*; C# is the source of truth. Parity: `node --test tests/web/*.test.js` against `content/fixtures/m002_golden.json` (regenerate only deliberately: `UPDATE_GOLDEN=1 dotnet test -c Release`).
+- `docs/index.html` + `docs/game/*.js`: **the game** (Three.js open-world browser slice, GitHub Pages source `/docs`, no build step). Pure logic (`ai.js`, `trafficsim.js`, `rng.js`) must stay free of three.js/DOM and be unit-tested. `docs/lab/m2.html` + `docs/m002.js` is the archived Mission 2 form page: a JS port of the C# `VendorBias`; parity via `content/fixtures/m002_golden.json` (regenerate only deliberately: `UPDATE_GOLDEN=1 dotnet test -c Release`).
+- The world is the product (D-10): no new forms, dashboards or quiz pages. Lessons are in-world, optional, and run the real algorithm.
 - `content/missions`: mission JSON. Filename == mission id.
 - `unity/` (not created yet): thin Unity layer that consumes Core.
 - `docs/`: ARCHITECTURE, DECISIONS (ADRs), ROADMAP.
@@ -31,4 +32,4 @@ Open-world Mumbai game that teaches AI by play. Learning is the product; the cit
 Dormant for this project: all `trader-*`, SEO/AI-SEO, small-business, moneyprinter, pentest skills. Godot-only skills (terrain3d, godot-voxel, jolt-physics) stay off while the engine is Unity.
 
 ## Definition of done for any change
-`dotnet test -c Release` and `node --test tests/web/*.test.js` green; new behaviour has a test that fails when the behaviour is broken (mutate to check); docs updated if a decision changed.
+`dotnet test -c Release` and `node --test tests/web/*.test.js` green; for anything touching the game, also `NODE_PATH=$(npm root -g) node tests/web/playtest.mjs` (needs Chromium) with zero console errors; new behaviour has a test that fails when the behaviour is broken (mutate to check); docs updated if a decision changed. Say plainly what could not be verified (real-GPU fps, audio, other browsers).

@@ -1,11 +1,11 @@
-# Roadmap (revised)
+# Roadmap (revised after the open-world pivot, D-10)
 
-Done (this repo): Core mission schema/loader/progress, RouteSolver, Mission 2 classifier + subgroup audit, web prototype of Mission 2, 24 C# + 5 JS tests.
+Done: C# mission core (24 tests); playable 3D browser slice with creator, traffic, ~70 NPCs, three AI activities, journal, save; 27 Node tests + 24-step browser playtest.
 
 Next, in order. Each step ends with a test run or a recorded playtest, not a demo reel.
-1. ~~Mission 2 logic in Core~~ done. Findings: a 950/50 mix gives 92% residents / 51% visitors while the headline looks like 91%; reweighting narrows the gap 41->15 points but does not clear the 10-point limit; balanced data (5-point gap) does. Open design question: add a 'collect more data' mechanic with a cost, since that is the fix that works.
-1b. **Web prototype of Mission 1** (dabbawala routes) so both missions are playable for feedback.
-2. **Unity spike (needs a machine with an editor):** open Core as a package, load `m001` JSON, draw the stops, let a player click a route, show `Grade`. Resolve the System.Text.Json question here.
-3. **Grey-box street:** one Colaba street, third-person controller, 3 NPCs with Yarn Spinner dialogue, mission start/debrief flow.
-4. **Playtest with 5 learners:** do they pass the `learning_check`? Cut or rework what fails.
-5. Only then: transit, crowds, art pass, localisation (en/hi/mr), save system, perf budgets from measurement.
+1. **Human playtest of the first 60 seconds** (5 people, no instructions, screen-recorded). Questions: did they find something to do without AI knowledge? Did they open the phone? Did anyone pass the `learning_check` of an activity unprompted? Cut or rework what fails.
+2. **Real-GPU performance pass.** Measure on a mid laptop and a phone: draw calls (~300 now), NPC count, shadow cost. Instance NPC limbs, merge more static props.
+3. **Learning checks inside the world.** Each activity ends with a transfer question ("which model would you trust on a 60 mm day?"); log answers locally, opt-in analytics only (D-07, D-09).
+4. **Content depth:** more destinations and a second district; Hindi/Marathi text (all strings are inline now; move them to keys as in the mission schema); subtitles/size options.
+5. **Input and access:** touch controls, gamepad, rebindable keys, reduced-motion mode, colour-blind-safe markers.
+6. Revisit Unity only if the browser version hits a wall; the pure modules (`ai.js`, `trafficsim.js`) are written to be portable to C#.

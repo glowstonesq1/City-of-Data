@@ -64,10 +64,10 @@ async function begin(state) {
   player.setHuman(heroLook(state.look)); weather.frozen = false; weather.time = state.time ?? 17.95;
   const sp = state.pos || { x: 0, z: -29 };
   player.teleport(sp.x, sp.z); player.mode = 'walk'; player.yaw = state.pos ? Math.PI : 0; player.facing = 0; player.pitch = 0.25; ctx.mode = 'play'; input.enabled = true;
-  if (!state.pos) { player.yaw = 0.0; player.facing = Math.PI; }
+  if (!state.pos) { player.yaw = Math.PI; player.facing = 0; }
   ctx.systems.forEach(s => s.onStart && s.onStart(ctx));
   await ui.fadeTo(0, 600);
-  if (!state.seen.welcome) { state.seen.welcome = 1; ui.toast('Evening rush at the station. Look around — nothing is compulsory.'); }
+  if (!state.seen.welcome) { state.seen.welcome = 1; ui.toast('Evening rush at the station. Click the screen to look with the mouse (arrow keys work too). Nothing is compulsory.'); }
   ctx.save();
 }
 
@@ -76,15 +76,19 @@ function openPause() {
   if (ctx.mode !== 'play') return; ctx.mode = 'paused'; input.enabled = false; if (document.pointerLockElement) document.exitPointerLock();
   const s = ui.modal(`<h2>Paused</h2><p class="small">Your game is saved automatically on this device only.</p><div class="menu">
     <button data-a="resume">Resume</button><button data-a="phone">Open phone / journal</button><button data-a="mute">${sound.muted ? 'Sound: off — turn on' : 'Sound: on — turn off'}</button>
-    <button data-a="save">Save now</button><button data-a="menu">Main menu</button></div>`, 'pause');
+    <button data-a="gfx">Graphics: ${ctx.quality === 'high' ? 'full — switch to fast' : 'fast — switch to full'}</button><button data-a="save">Save now</button><button data-a="menu">Main menu</button></div>`, 'pause');
   s.onclick = e => { const a = e.target.dataset && e.target.dataset.a; if (!a) return; sound.click();
     if (a === 'resume') resume(); if (a === 'phone') { ui.close('pause'); ctx.openPhone(); } if (a === 'mute') { sound.setMuted(!sound.muted); openPauseRefresh(); }
-    if (a === 'save') { ctx.save(); ui.toast('Saved.', 'good'); } if (a === 'menu') { ctx.save(); location.reload(); } };
+    if (a === 'gfx') { setQuality(ctx.quality === 'high' ? 'fast' : 'high'); openPauseRefresh(); } if (a === 'save') { ctx.save(); ui.toast('Saved.', 'good'); } if (a === 'menu') { ctx.save(); location.reload(); } };
   ctx.save();
 }
 function openPauseRefresh() { ui.close('pause'); ctx.mode = 'play'; openPause(); }
 function resume() { ui.closeAll(); ctx.mode = 'play'; input.enabled = true; }
 ctx.resume = resume; ctx.openPause = openPause;
+/* graphics: 'high' = shadows + full pixel ratio; 'fast' = no shadows, pixel ratio 1 (auto-selected on slow machines) */
+ctx.quality = 'high';
+function setQuality(q, auto) { ctx.quality = q; weather.sun.castShadow = q === 'high'; renderer.setPixelRatio(q === 'high' ? Math.min(devicePixelRatio, 2) : 1); resize(); if (auto) ui.toast('Switched to fast graphics for smoother play. Change it any time in Pause.'); }
+ctx.setQuality = setQuality;
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && ctx.mode === 'play' && !ctx.suppressPause) setTimeout(() => { if (ctx.mode === 'play' && !document.pointerLockElement && ctx.lockWasOn) openPause(); }, 30); ctx.lockWasOn = !!document.pointerLockElement; });
 addEventListener('keydown', e => {
   if (e.code === 'Escape') { if (ctx.mode === 'play') openPause(); else if (ctx.mode === 'paused' || ctx.mode === 'phone' || ctx.mode === 'ui') resume(); else if (ctx.mode === 'wardrobe') ctx.closeWardrobe && ctx.closeWardrobe(); }
@@ -123,7 +127,7 @@ function fastForward(sec, step = 0.1) { for (let t = 0; t < sec; t += step) { ct
 
 /* ---------------- main loop ---------------- */
 const wxWord = r => r < 0.08 ? 'Dry' : r < 0.3 ? 'Drizzle' : r < 0.65 ? 'Rain' : 'Downpour';
-let last = performance.now(), autosave = 0, frames = 0;
+let last = performance.now(), autosave = 0, frames = 0, slow = 0, probe = 0;
 Object.assign(window, { __game: { THREE, scene, camera, W, weather, renderer, ctx, player, ui, sound, input, begin, openStart, freshState, ARCHETYPES, fastForward } });
 function frame(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now; frames++;
@@ -144,6 +148,7 @@ function frame(now) {
     projectBubbles(sdt);
     const ns = W.station.nearestTrainSpeed(player.pos.x, player.pos.z);
     sound.update(weather.rain, clamp(1 - Math.abs(player.pos.z - 40) / 60, 0, 1) * 0.7 + clamp(1 - Math.abs(player.pos.z + 14) / 30, 0, 1) * 0.7, clamp(1 - ns.dist / 70, 0, 1) * clamp(ns.speed / 10, 0, 1));
+    if (probe < 8 && ctx.mode === 'play') { probe += dt; if (dt >= 0.045) slow++; if (probe >= 8 && slow > 70 && ctx.quality === 'high') setQuality('fast', true); }
     autosave += dt; if (autosave > 15) { autosave = 0; ctx.save(); }
   }
   input.endFrame();
