@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City of Data: Mission 2, Meena's Sweet Stall (web prototype)</title>
+<style>
+  :root { --ink:#1d1a16; --paper:#fbf6ec; --card:#fff; --line:#d9cfbd; --accent:#9a3d00; --ok:#0b6b4f; --bad:#a3201a; --muted:#5b5348; }
+  * { box-sizing: border-box; }
+  html { font-size: 18px; }                        /* >= 18px body text at 1080p (PC guideline) */
+  body { margin:0; background:var(--paper); color:var(--ink); font-family: system-ui, "Segoe UI", Roboto, sans-serif; line-height:1.5;
+         padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+  main { max-width: 60rem; margin: 0 auto; display:grid; gap:1rem; }
+  h1 { font-size:1.5rem; margin:.25rem 0 0; } h2 { font-size:1.2rem; margin:0 0 .5rem; }
+  .tag { display:inline-block; border:2px solid var(--accent); color:var(--accent); border-radius:.4rem; padding:0 .5rem; font-weight:700; font-size:.85rem; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:.75rem; padding:1rem 1.25rem; }
+  .card[hidden] { display:none; }
+  .npc { border-left:.5rem solid var(--accent); }
+  button, input, select { font: inherit; }
+  button { background:var(--accent); color:#fff; border:2px solid var(--accent); border-radius:.5rem; padding:.55rem 1rem; min-height:2.75rem; cursor:pointer; font-weight:700; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline: 4px solid #1a56db; outline-offset: 2px; }   /* focus style distinct from hover */
+  button:hover:not(:disabled) { filter:brightness(1.1); }
+  label { display:block; font-weight:600; margin:.5rem 0 .25rem; }
+  input[type=range] { width:100%; min-height:2.75rem; }
+  .row { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+  .big { font-size:2.5rem; font-weight:800; line-height:1.1; }
+  .muted { color:var(--muted); }
+  .bars { display:grid; gap:.6rem; margin:.5rem 0; }
+  .bar { display:grid; grid-template-columns: 9rem 1fr 6rem; gap:.5rem; align-items:center; }
+  .track { background:#ece4d3; border-radius:.4rem; height:1.5rem; overflow:hidden; border:1px solid var(--line); }
+  .fill { height:100%; background: var(--ok); }
+  .fill.low { background: var(--bad); background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 6px, transparent 6px 12px); } /* pattern, not colour alone */
+  .status { font-weight:700; padding:.5rem .75rem; border-radius:.5rem; border:2px solid; display:inline-block; }
+  .status.bad { color:var(--bad); border-color:var(--bad); } .status.ok { color:var(--ok); border-color:var(--ok); }
+  .plots { display:grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap:1rem; }
+  canvas { width:100%; height:auto; aspect-ratio:1; background:#fffdf7; border:2px solid var(--line); border-radius:.5rem; }
+  ol.steps { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
+  ol.steps li { border:2px solid var(--line); border-radius:.5rem; padding:.25rem .75rem; font-weight:600; }
+  ol.steps li.done { border-color:var(--ok); color:var(--ok); }
+  fieldset { border:2px solid var(--line); border-radius:.5rem; margin:.5rem 0; }
+  fieldset label { font-weight:400; display:flex; gap:.6rem; align-items:flex-start; min-height:2.75rem; }
+  fieldset input { margin-top:.4rem; width:1.2rem; height:1.2rem; }
+  .fb { margin-top:.5rem; padding:.5rem .75rem; border-radius:.5rem; border:2px solid var(--line); }
+  @media (max-width: 36rem) { .bar { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: no-preference) { .fill { transition: width .5s; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Prototype · web build · not the 3D game</span>
+    <h1>Mission 2 · Meena's Sweet Stall (Colaba)</h1>
+    <p class="muted">Teaches: classification, dataset bias, evaluation. Everything below is a real model trained in your browser, not a scripted result.</p>
+  </header>
+
+  <section class="card npc" aria-labelledby="intro-h">
+    <h2 id="intro-h">Meena, sweet-stall owner</h2>
+    <p>“I recorded 1,000 shoppers: when they came, how much they could spend, and whether they bought <strong>sweets</strong> or <strong>savouries</strong>. I want a model that predicts what to stock. A friend says any model above <strong>90% accuracy</strong> is good enough. Is that true?”</p>
+    <ol class="steps" id="steps" aria-label="Mission progress">
+      <li id="s1">1 · Train</li><li id="s2">2 · Audit</li><li id="s3">3 · Explain</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="train-h">
+    <h2 id="train-h">Step 1 · Train the model</h2>
+    <p class="muted">The model sees only time of day and budget. It is never told whether a shopper is a local resident or a visitor.</p>
+    <label for="vis">Visitors among the 1,000 shoppers Meena recorded: <output id="visOut"></output></label>
+    <input type="range" id="vis" min="5" max="500" step="5" value="50">
+    <label style="display:flex;gap:.6rem;align-items:center;font-weight:400">
+      <input type="checkbox" id="bal" style="width:1.2rem;height:1.2rem"> Give each group equal weight while learning
+    </label>
+    <div class="row" style="margin-top:.75rem"><button id="trainBtn">Train the model</button><span id="trainNote" class="muted" role="status"></span></div>
+  </section>
+
+  <section class="card" id="resCard" hidden aria-labelledby="res-h">
+    <h2 id="res-h">Result</h2>
+    <p class="muted">Accuracy on a typical day's shoppers (about 95% residents, 5% visitors):</p>
+    <div class="big" id="headline"></div>
+    <div class="row" style="margin-top:.75rem"><button id="auditBtn">Audit by group</button></div>
+  </section>
+
+  <section class="card" id="audCard" hidden aria-labelledby="aud-h">
+    <h2 id="aud-h">Step 2 · Audit: accuracy for each group</h2>
+    <p class="muted">Tested on 500 residents and 500 visitors, so each group has enough samples to judge.</p>
+    <div class="bars" id="bars"></div>
+    <p><span class="status" id="verdict" role="status"></span></p>
+    <div class="plots" id="plots">
+      <figure style="margin:0"><canvas id="cv0" width="480" height="480" role="img" aria-label="Residents: shoppers plotted by time of day and budget, with the model's decision line"></canvas><figcaption>Residents · ● correct, ✕ wrong · line = model's decision boundary</figcaption></figure>
+      <figure style="margin:0"><canvas id="cv1" width="480" height="480" role="img" aria-label="Visitors: shoppers plotted by time of day and budget, with the model's decision line"></canvas><figcaption>Visitors · ● correct, ✕ wrong · x: time of day, y: budget</figcaption></figure>
+    </div>
+    <p class="muted">Try again: drag the slider, tick the weight box, retrain, audit. What closes the gap and what doesn't?</p>
+  </section>
+
+  <section class="card" id="expCard" hidden aria-labelledby="exp-h">
+    <h2 id="exp-h">Step 3 · Explain</h2>
+    <p>Behind the scenes (hidden from the model): <strong>residents</strong> tend to buy sweets in the <em>evening</em>; <strong>visitors</strong> tend to buy sweets when their <em>budget</em> is high.</p>
+    <fieldset>
+      <legend>Why does the model fail visitors when they are few in the data?</legend>
+      <label><input type="radio" name="why" value="a"> The model is prejudiced against visitors.</label>
+      <label><input type="radio" name="why" value="b"> Visitors were rare in the training data and follow a different rule, so the model learned the residents' rule.</label>
+      <label><input type="radio" name="why" value="c"> The test was too easy for visitors.</label>
+    </fieldset>
+    <button id="whyBtn" class="secondary">Check my answer</button>
+    <div class="fb" id="whyFb" role="status" hidden></div>
+  </section>
+
+  <footer class="card">
+    <p><strong>Your feedback shapes this.</strong> What was confusing? What would you try next?
+      <a href="https://github.com/glowstonesq1/City-of-Data/issues/new?title=Feedback%3A%20Mission%202%20web%20prototype">Leave feedback on GitHub</a>.</p>
+    <p class="muted">Source: <a href="https://github.com/glowstonesq1/City-of-Data">glowstonesq1/City-of-Data</a>. This page runs a JavaScript port of the C# core, checked against it by a parity test.</p>
+  </footer>
+</main>
+
+<script src="../m002.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const S = { model: null, trained: false, audited: false, explained: false, report: null };
+  const AUDIT_SET = M2.generate(500, 500, 999);
+  const REALISTIC = M2.generate(950, 50, 1000);
+  const NAMES = ['Residents', 'Visitors'];
+  const pct = x => Math.round(x * 100) + '%';
+
+  function renderSteps() {
+    $('s1').className = S.trained ? 'done' : ''; $('s2').className = S.audited ? 'done' : ''; $('s3').className = S.explained ? 'done' : '';
+    $('s1').textContent = (S.trained ? '✓ ' : '') + '1 · Train'; $('s2').textContent = (S.audited ? '✓ ' : '') + '2 · Audit'; $('s3').textContent = (S.explained ? '✓ ' : '') + '3 · Explain';
+  }
+
+  function onVisitors() { const v = +$('vis').value; $('visOut').textContent = `${v} visitors, ${1000 - v} residents`; }
+
+  function onTrain() {
+    const v = +$('vis').value;
+    $('trainNote').textContent = 'Training…';
+    setTimeout(() => {                                  // let the label paint first; training takes ~50ms
+      const d = M2.generate(1000 - v, v, 7);
+      S.model = M2.train(d, $('bal').checked ? M2.balancedWeights(d) : null);
+      S.trained = true; S.audited = false; S.report = null;
+      const head = M2.audit(S.model, REALISTIC, 30);
+      $('headline').textContent = pct(head.overall) + ' accurate';
+      $('trainNote').textContent = `Trained on ${1000 - v} residents and ${v} visitors${$('bal').checked ? ', equal group weight' : ''}.`;
+      $('resCard').hidden = false; $('audCard').hidden = true; $('expCard').hidden = S.explained ? false : true;
+      renderSteps(); $('auditBtn').focus();
+    }, 20);
+  }
+
+  function onAudit() {
+    const r = M2.audit(S.model, AUDIT_SET); S.report = r; S.audited = true;
+    $('bars').innerHTML = r.groups.map(g => `
+      <div class="bar"><span>${NAMES[g.group]} (${g.count})</span>
+        <span class="track" aria-hidden="true"><span class="fill ${g.accuracy < 0.65 ? 'low' : ''}" style="display:block;width:${g.accuracy * 100}%"></span></span>
+        <strong>${pct(g.accuracy)}${g.accuracy < 0.65 ? ' ⚠' : ''}</strong></div>`).join('');
+    const v = $('verdict'), gap = Math.round(r.maxGap * 100);
+    if (r.flagged) { v.className = 'status bad'; v.textContent = `⚠ Flagged: ${NAMES[r.worstGroup]} do ${gap} points worse than the best group (limit: 10).`; }
+    else { v.className = 'status ok'; v.textContent = `✓ Passed: groups are within ${gap} points of each other (limit: 10).`; }
+    $('audCard').hidden = false; $('expCard').hidden = false;
+    plot('cv0', 0); plot('cv1', 1); renderSteps();
+    $('audCard').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $('aud-h').tabIndex = -1; $('aud-h').focus({ preventScroll: true });
+  }
+
+  function plot(id, group) {
+    const cv = $(id), x = cv.getContext('2d'), W = cv.width, P = 28, m = S.model;
+    x.clearRect(0, 0, W, W); x.lineWidth = 2; x.strokeStyle = '#8a8071'; x.strokeRect(P, P, W - 2 * P, W - 2 * P);
+    const X = f => P + f * (W - 2 * P), Y = f => W - P - f * (W - 2 * P);
+    AUDIT_SET.filter(c => c.group === group).slice(0, 160).forEach(c => {
+      const ok = M2.predict(m, c) === c.label;
+      x.beginPath();
+      if (ok) { x.fillStyle = '#0b6b4f'; x.arc(X(c.f1), Y(c.f2), 5, 0, 7); x.fill(); }
+      else { x.strokeStyle = '#a3201a'; x.lineWidth = 3; x.moveTo(X(c.f1) - 5, Y(c.f2) - 5); x.lineTo(X(c.f1) + 5, Y(c.f2) + 5); x.moveTo(X(c.f1) + 5, Y(c.f2) - 5); x.lineTo(X(c.f1) - 5, Y(c.f2) + 5); x.stroke(); }
+    });
+    x.strokeStyle = '#1d1a16'; x.lineWidth = 3; x.setLineDash([8, 6]); x.beginPath();   // boundary: w1*f1 + w2*f2 + b = 0
+    const pts = [];
+    for (const f1 of [0, 1]) { const f2 = -(m.w1 * f1 + m.bias) / m.w2; if (f2 >= 0 && f2 <= 1) pts.push([f1, f2]); }
+    for (const f2 of [0, 1]) { const f1 = -(m.w2 * f2 + m.bias) / m.w1; if (f1 >= 0 && f1 <= 1) pts.push([f1, f2]); }
+    if (pts.length >= 2) { x.moveTo(X(pts[0][0]), Y(pts[0][1])); x.lineTo(X(pts[1][0]), Y(pts[1][1])); x.stroke(); }
+    x.setLineDash([]);
+  }
+
+  function onWhy() {
+    const a = document.querySelector('input[name=why]:checked'), fb = $('whyFb'); fb.hidden = false;
+    if (!a) { fb.textContent = 'Pick an answer first.'; return; }
+    const msg = {
+      a: 'Not quite. The model has no notion of prejudice, and it never sees who is a resident or visitor. The problem is in the data it learned from.',
+      b: 'Yes. Few visitors meant the model mostly learned the residents\' rule (time of day). Visitors follow a different rule (budget), so it guesses badly for them. A high overall score hid it, which is why you audit per group.',
+      c: 'Not quite. The audit used 500 visitors, plenty to judge. The test was fair; the model had little visitor data to learn from.'
+    }[a.value];
+    fb.textContent = msg;
+    if (a.value === 'b') { S.explained = true; renderSteps(); fb.textContent += ' Mission complete.'; }
+  }
+
+  $('vis').addEventListener('input', onVisitors); $('trainBtn').addEventListener('click', onTrain);
+  $('auditBtn').addEventListener('click', onAudit); $('whyBtn').addEventListener('click', onWhy);
+  onVisitors(); renderSteps();
+})();
+</script>
+</body>
+</html>
