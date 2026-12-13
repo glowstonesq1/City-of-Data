@@ -1,0 +1,46 @@
+[
+  {
+    "residents": 950,
+    "visitors": 50,
+    "weighted": false,
+    "w1": 9.3954539024896,
+    "w2": 0.9796501746884041,
+    "bias": -5.063213915963148,
+    "overall": 0.719,
+    "residentsAcc": 0.924,
+    "visitorsAcc": 0.514
+  },
+  {
+    "residents": 950,
+    "visitors": 50,
+    "weighted": true,
+    "w1": 3.6373735244182783,
+    "w2": 2.407962090602821,
+    "bias": -2.7935756519922506,
+    "overall": 0.721,
+    "residentsAcc": 0.794,
+    "visitorsAcc": 0.648
+  },
+  {
+    "residents": 500,
+    "visitors": 500,
+    "weighted": false,
+    "w1": 4.058030326529409,
+    "w2": 3.627764161151753,
+    "bias": -3.655379102632629,
+    "overall": 0.736,
+    "residentsAcc": 0.762,
+    "visitorsAcc": 0.71
+  },
+  {
+    "residents": 200,
+    "visitors": 800,
+    "weighted": false,
+    "w1": 2.2678957957448413,
+    "w2": 6.311004737026763,
+    "bias": -4.089017354107706,
+    "overall": 0.729,
+    "residentsAcc": 0.576,
+    "visitorsAcc": 0.882
+  }
+]

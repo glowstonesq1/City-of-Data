@@ -14,6 +14,7 @@ Open-world Mumbai game that teaches AI by play. Learning is the product; the cit
 ## Layout
 - `src/CityOfData.Core`: engine-agnostic C# (netstandard2.1, no UnityEngine). All game logic that can live here, does.
 - `tests/CityOfData.Core.Tests`: xunit. Run: `dotnet test -c Release`
+- `docs/index.html` + `docs/m002.js`: playable web prototype (GitHub Pages, source `/docs`). JS is a *port*; C# is the source of truth. Parity: `node --test tests/web/*.test.js` against `content/fixtures/m002_golden.json` (regenerate only deliberately: `UPDATE_GOLDEN=1 dotnet test -c Release`).
 - `content/missions`: mission JSON. Filename == mission id.
 - `unity/` (not created yet): thin Unity layer that consumes Core.
 - `docs/`: ARCHITECTURE, DECISIONS (ADRs), ROADMAP.
@@ -30,4 +31,4 @@ Open-world Mumbai game that teaches AI by play. Learning is the product; the cit
 Dormant for this project: all `trader-*`, SEO/AI-SEO, small-business, moneyprinter, pentest skills. Godot-only skills (terrain3d, godot-voxel, jolt-physics) stay off while the engine is Unity.
 
 ## Definition of done for any change
-`dotnet test -c Release` green; new behaviour has a test that fails when the behaviour is broken (mutate to check); docs updated if a decision changed.
+`dotnet test -c Release` and `node --test tests/web/*.test.js` green; new behaviour has a test that fails when the behaviour is broken (mutate to check); docs updated if a decision changed.
