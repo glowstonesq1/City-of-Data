@@ -158,7 +158,7 @@ export function initCareer(ctx) {
       if (d && Math.hypot(P.x - d.x, P.z - d.z) < 4) ctx.interact.push({ x: d.x, z: d.z, r: 3, label: `Go home: ${HOMES[t].name}`, prio: 1, act: () => ctx.home.enter(t, { x: P.x, z: P.z }, d) });
       if (d) ctx.markers.push({ x: d.x, z: d.z, color: '#9be0d3', r: 4, shape: 'sq' });
       // the estate office
-      const e = W.anchors.estate && W.doorOf(W.anchors.estate); if (e && Math.hypot(P.x - e.x, P.z - e.z) < 4) ctx.interact.push({ x: e.x, z: e.z, r: 3, label: 'Chitnis Estates: homes for sale', prio: 1, act: () => career.openEstate() });
+      const e = W.anchors.estate && W.doorOf(W.anchors.estate); if (e && Math.hypot(P.x - e.x, P.z - e.z) < 4) ctx.interact.push({ x: e.x, z: e.z, r: 3, label: 'Chitnis Estates: homes for sale', prio: 2, act: () => career.openEstate() });
       // stops
       for (const [id, s] of Object.entries(STOPS)) { const dd = Math.hypot(P.x - s.x, P.z - s.z); if (dd < 4) ctx.interact.push({ x: s.x, z: s.z, r: 3.6, label: `Travel from ${s.short}`, act: () => career.openTransit(id) }); if (dd < 130) ctx.markers.push({ x: s.x, z: s.z, color: '#6cc3ff', r: 3 }); }
     },

@@ -95,7 +95,7 @@ export function initGigs(ctx) {
     update(ctx, dt) {
       const c = C(), P = ctx.player.pos, A = ctx.auto; if (!c || ctx.indoors) return;
       // the board
-      const bd = W.anchors.board; if (bd) { ctx.markers.push({ x: bd.x, z: bd.z, color: '#f2a900', shape: 'sq', r: 4 }); if (Math.hypot(P.x - bd.x, P.z - bd.z) < 3.6) ctx.interact.push({ x: bd.x, z: bd.z, r: 3.6, label: c.gig ? 'Read the job board (finish your job first)' : 'Read the job board', act: () => career.openBoard() }); }
+      const bd = W.anchors.board; if (bd) { ctx.markers.push({ x: bd.x, z: bd.z, color: '#f2a900', shape: 'sq', r: 4 }); if (Math.hypot(P.x - bd.x, P.z - bd.z) < 3.6) ctx.interact.push({ x: bd.x, z: bd.z, r: 3.6, label: c.gig ? 'Read the job board (finish your job first)' : 'Read the job board', prio: 3, act: () => career.openBoard() }); }
       const g = c.gig; if (!g) return;
       g.left -= dt; if (g.left <= 0) { ui.toast('Too late: the customer found someone else. No penalty. The next one is yours.', 'bad'); c.gig = null; ctx.objective = null; return; }
       const act = activeSteps(g), rideStep = act[0] && (act[0].st.act === 'ride_pick' || act[0].st.act === 'ride_drop');
