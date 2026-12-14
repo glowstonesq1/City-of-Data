@@ -16,4 +16,4 @@ test('every stop has a sensible position and connects to the others by some mode
   const ids = Object.keys(STOPS); for (const a of ids) for (const b of ids) if (a !== b) assert.ok(bestQuote(a, b, 12), `${a}->${b}`);
   for (const m of Object.values(MODES)) assert.ok(m.to > m.from);
 });
-test('stopNear finds the closest stop within range and nothing far away', () => { assert.equal(stopNear(1, -28), 'shivneri'); assert.equal(stopNear(500, 500), null); assert.ok(routeLen('shivneri', 'kinara', 'train') > 250); });
+test('stopNear finds the closest stop within range and nothing far away', () => { assert.equal(stopNear(1, -28), 'shivneri'); assert.equal(stopNear(500, 500), null); assert.ok(routeLen('shivneri', 'kinara', 'train') > 200); });

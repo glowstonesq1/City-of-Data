@@ -100,10 +100,11 @@ export class UI {
   }
   /** Pre-render the static city layout once. */
   buildMapImage(W, BOUNDS, station) {
-    const x0 = BOUNDS.x0, z0 = -80, x1 = BOUNDS.x1, z1 = BOUNDS.z1, k = 2, cv = document.createElement('canvas'); cv.width = (x1 - x0) * k; cv.height = (z1 - z0) * k; const g = cv.getContext('2d'); g.scale(k, k); g.translate(-x0, -z0);
+    const x0 = BOUNDS.x0, z0 = -80, x1 = BOUNDS.x1, z1 = BOUNDS.z1 + 12, k = 2, cv = document.createElement('canvas'); cv.width = (x1 - x0) * k; cv.height = (z1 - z0) * k; const g = cv.getContext('2d'); g.scale(k, k); g.translate(-x0, -z0);
     g.fillStyle = '#17333b'; g.fillRect(x0, z0, x1 - x0, z1 - z0);
-    g.fillStyle = '#3c4b52'; g.fillRect(x0, -20, x1 - x0, 12); g.fillRect(-6, -8, 12, 156); g.fillRect(x0, 34, x1 - x0, 12);
-    g.fillStyle = '#4a5c63'; g.fillRect(x0, -22, x1 - x0, 2); g.fillRect(x0, -8, x1 - x0, 2);
+    g.fillStyle = '#3c4b52'; g.fillRect(x0, -20, 255, 12); g.fillRect(-6, -8, 12, 156); g.fillRect(x0, 34, 255, 12);
+    g.fillStyle = '#4a5c63'; g.fillRect(x0, -22, 255, 2); g.fillRect(x0, -8, 255, 2);
+    (W.mapDraw || []).forEach(f => f(g));
     g.fillStyle = '#244148'; for (const p of W.plots) g.fillRect(p.x0, p.z0, p.x1 - p.x0, p.z1 - p.z0);
     g.fillStyle = '#556a55'; g.fillRect(86 - 22, 113 - 22, 44, 44);
     g.fillStyle = '#6b7b80'; g.fillRect(-60, -52, 120, 10); g.fillRect(-60, -68, 120, 8); g.fillStyle = '#2a363b'; g.fillRect(-127, -57, 254, 2); g.fillRect(-127, -73, 254, 2);

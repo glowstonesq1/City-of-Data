@@ -3,8 +3,11 @@ import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { makeRng, paint, clamp, lerp, dist2, segBox, makeCanvas, canvasTexture } from './util.js';
 import { makeTextures } from './textures.js';
 import { buildStation } from './station.js';
+import { buildDistricts } from './districts.js';
+import { STORY_SIGNS } from './textures.js';
 
-export const BOUNDS = { x0: -127, x1: 127, z0: -97, z1: 147 };
+/** The whole city: the original Ranade Nagar slice plus Girni Wada (east) and Sagar Kinara (south). */
+export const BOUNDS = { x0: -127, x1: 330, z0: -97, z1: 330 };
 /* Left-hand traffic. Lane centres. */
 export const LANES = {
   stE: -17, stW: -11,            // Station Rd eastbound / westbound (z)
@@ -27,7 +30,7 @@ class Batches {
   flush() {
     const out = [];
     for (const [mat, list] of this.map) {
-      const g = mergeGeometries(list.map(x => x.index ? x : x.toNonIndexed()), false);
+      const anyFlat = list.some(x => !x.index), g = mergeGeometries(list.map(x => anyFlat && x.index ? x.toNonIndexed() : x), false);
       if (!g) { console.warn('merge failed', mat.name); continue; }
       const m = new THREE.Mesh(g, mat); m.castShadow = mat.userData.noShadow ? false : true; m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix();
       this.scene.add(m); out.push(m);
@@ -39,7 +42,7 @@ class Batches {
 export function buildWorld(scene) {
   const rng = makeRng(20241);
   const T = makeTextures(rng);
-  const W = { scene, T, colliders: [], ramps: [], grid: new Map(), anchors: {}, plots: [], lamps: [], poles: [], signalHeads: [], bounds: BOUNDS, shelters: [], trees: [] };
+  const W = { scene, T, colliders: [], ramps: [], grid: new Map(), anchors: {}, plots: [], lamps: [], poles: [], signalHeads: [], bounds: BOUNDS, shelters: [], trees: [], updaters: [], mapDraw: [], limit: BOUNDS };
   const B = new Batches(scene);
 
   /* ---------------- materials ---------------- */
@@ -120,7 +123,7 @@ export function buildWorld(scene) {
       if (d2 > 1e-8) { const d = Math.sqrt(d2), k = (r - d) / d; x += dx * k; z += dz * k; }
       else { const l = x - c.x0, rr = c.x1 - x, t = z - c.z0, bm = c.z1 - z, m = Math.min(l, rr, t, bm); if (m === l) x = c.x0 - r; else if (m === rr) x = c.x1 + r; else if (m === t) z = c.z0 - r; else z = c.z1 + r; }
     }
-    return { x: clamp(x, BOUNDS.x0 + r, BOUNDS.x1 - r), z: clamp(z, BOUNDS.z0 + r, BOUNDS.z1 - r) };
+    const L = W.limit; return { x: clamp(x, L.x0 + r, L.x1 - r), z: clamp(z, L.z0 + r, L.z1 - r) };
   };
   /** Camera ray vs solids: returns fraction [0,1] of segment before first hit. */
   W.rayFraction = (ox, oy, oz, dx, dy, dz) => {
@@ -182,6 +185,7 @@ export function buildWorld(scene) {
   line([[-120, 75.3], [-90, 75.3], [-60, 75.3], [-30, 75.3], [-12, 75.3], [-7.5, 75.3]], { w: 3.4 }); line([[-120, 88.8], [-90, 88.8], [-60, 88.8], [-30, 88.8], [-12, 88.8], [-7.5, 88.8]], { w: 3.4 });
   line([[41, 47.5], [41, 60], [41, 75], [41, 90]], { w: 6 }); line([[41, 90], [60, 100], [85, 100], [100, 115], [85, 130], [60, 120], [45, 105], [41, 90]], { nodraw: true });
   line([[7.5, 100], [20, 100], [41, 100]], { w: 3.4 });
+  W.G = { nodeAt, link, line, cross };
   W.graph = {
     nodes, edges, nearest(x, z, filter) { let b = null, bd = 1e9; for (const n of nodes) { if (filter && !filter(n)) continue; const d = dist2(x, z, n.x, n.z); if (d < bd) { bd = d; b = n; } } return b; },
   };
@@ -267,7 +271,7 @@ export function buildWorld(scene) {
       const ry = k === 'S' ? 0 : k === 'N' ? Math.PI : k === 'E' ? Math.PI / 2 : -Math.PI / 2;
       const g = new THREE.PlaneGeometry(sw, gh); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * sw / 6, uv.getY(i));
       B.add(M.shop[p.variant], paint(place(g, fx, gh / 2, fz, ry), 0xffffff));
-      const nm = p.sign || rng.pick(T.signs.names.filter(n => !['SAHYADRI CHAWL', 'SHIVNERI ROAD'].includes(n)));
+      const nm = p.sign || rng.pick(T.signs.names.filter(n => !['SAHYADRI CHAWL', 'SHIVNERI ROAD', ...STORY_SIGNS].includes(n)));
       const sx = k === 'E' ? fx + 0.05 : k === 'W' ? fx - 0.05 : fx, sz = k === 'N' ? fz - 0.06 : k === 'S' ? fz + 0.06 : fz;
       signQuad(nm, sx, gh - 0.46, sz, Math.min(sw - 1, 5.2), 0.78, ry);
       if (p.awning) { const aw = sw - 0.6, g2 = boxG(aw, 0.08, 1.3); const nx = k === 'E' ? 1 : k === 'W' ? -1 : 0, nz = k === 'S' ? 1 : k === 'N' ? -1 : 0; const gg = (k === 'E' || k === 'W') ? boxG(1.3, 0.08, aw) : g2; B.add(M.flat, paint(place(gg, fx + nx * 0.7, gh - 0.95, fz + nz * 0.7, 0, nz * 0.28, -nx * 0.28), colorOf(p.awning))); }
@@ -375,7 +379,8 @@ export function buildWorld(scene) {
   addCollider(47.5, 124, 83.5, 84.5, 0, 1.2, 'fence'); addCollider(123.5, 127, 84, 143, 0, 8, 'fence');
 
   /* ---------------- boundary and invisible walls ---------------- */
-  for (const [x0, x1, z0, z1] of [[-130, -127, -100, 150], [127, 130, -100, 150], [-130, 130, 147, 150], [-130, 130, -100, -97]]) addCollider(x0, x1, z0, z1, 0, 30, 'edge');
+  buildDistricts(W);
+  for (const [x0, x1, z0, z1] of [[-130, -127, -100, 340], [BOUNDS.x1, BOUNDS.x1 + 3, -100, 340], [-130, BOUNDS.x1 + 3, BOUNDS.z1, BOUNDS.z1 + 3], [-130, BOUNDS.x1 + 3, -100, -97], [127, 130, -100, -22]]) addCollider(x0, x1, z0, z1, 0, 30, 'edge');
 
   /* ---------------- station, rails, bridge, trains ---------------- */
   W.station = buildStation(W, { B, M, T, bx, cy, sp, planeXZ, place, boxG, paint, addCollider, signQuad });
@@ -422,6 +427,8 @@ export function buildWorld(scene) {
     const geos = []; const addP = (x, z, r) => { const g = new THREE.CircleGeometry(r, 18); g.rotateX(-Math.PI / 2); g.scale(1, 1, rng.range(0.5, 0.9)); g.rotateY(rng() * 3); g.translate(x, 0.05, z); geos.push(g); };
     for (let i = 0; i < 60; i++) { const side = rng(); if (side < 0.4) addP(rng.range(-120, 120), rng.pick([-17.5, -10.5, -14]), rng.range(0.8, 2.2)); else if (side < 0.7) addP(rng.pick([-5, -2, 2, 5]), rng.range(-6, 140), rng.range(0.8, 2)); else addP(rng.range(-120, 120), rng.pick([36, 41, 44]), rng.range(0.8, 2)); }
     for (let i = 0; i < 14; i++) addP(rng.range(-110, -14), rng.pick([61.8, 75.3, 88.8, 14.5]), rng.range(0.6, 1.4)); for (let i = 0; i < 10; i++) addP(rng.range(52, 120), rng.range(90, 135), rng.range(1, 2.4));
+    for (let i = 0; i < 46; i++) { const q = rng(); if (q < 0.35) addP(rng.range(135, 320), rng.pick([-17.5, -10.5, 36, 41, 44]), rng.range(0.8, 2.2)); else if (q < 0.6) addP(rng.pick([212, 215, 218]), rng.range(-6, 145), rng.range(0.8, 2)); else addP(rng.pick([-5, -2, 2, 5]), rng.range(150, 268), rng.range(0.8, 2)); }
+    for (let i = 0; i < 14; i++) addP(rng.range(-110, 120), rng.range(284, 295), rng.range(0.8, 2));
     W.puddles = new THREE.Mesh(mergeGeometries(geos), pm); W.puddles.renderOrder = 2; scene.add(W.puddles); }
   /* gutter water flow */
   { const fc = makeCanvas(128, 16), g = fc.getContext('2d'); g.fillStyle = '#4a6f86'; g.fillRect(0, 0, 128, 16); g.fillStyle = 'rgba(255,255,255,0.55)'; for (let i = 0; i < 6; i++) g.fillRect(i * 22 + 4, 5, 12, 3);
@@ -438,6 +445,7 @@ export function buildWorld(scene) {
     M.marking.roughness = lerp(0.7, 0.35, wet);
     W.glow.material.opacity = n * 0.9; W.pools.material.opacity = n * 0.55; W.puddles.material.opacity = clamp((wet - 0.25) * 1.6, 0, 0.82);
     W.flow.material.opacity = clamp((wet - 0.3) * 1.5, 0, 0.7); W.flowTex.offset.x -= dt * 0.6 * (0.3 + wet);
+    for (const f of W.updaters) f(dt, env);
   };
   return W;
 }

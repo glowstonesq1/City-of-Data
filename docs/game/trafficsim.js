@@ -4,12 +4,12 @@ import { adaptiveSplit, DelayWindow } from './ai.js';
 
 /** Lane centres follow Indian left-hand traffic. Station Rd z=-17 E / -11 W; Ranade x=3 S / -3 N; Market z=37 E / 43 W. */
 export const ROUTES = [
-  { id: 'sr_e', x0: -128, z0: -17, dx: 1, dz: 0, len: 256, axis: null, stopS: null, density: 2.6 },
-  { id: 'sr_w', x0: 128, z0: -11, dx: -1, dz: 0, len: 256, axis: null, stopS: null, density: 2.6 },
-  { id: 'ra_s', x0: 3, z0: -8, dx: 0, dz: 1, len: 156, axis: 'NS', stopS: 34, density: 4.2 },
-  { id: 'ra_n', x0: -3, z0: 148, dx: 0, dz: -1, len: 156, axis: 'NS', stopS: 94, density: 4.2 },
-  { id: 'mk_e', x0: -128, z0: 37, dx: 1, dz: 0, len: 256, axis: 'EW', stopS: 114, density: 1.3 },
-  { id: 'mk_w', x0: 128, z0: 43, dx: -1, dz: 0, len: 256, axis: 'EW', stopS: 114, density: 1.3 },
+  { id: 'sr_e', x0: -128, z0: -17, dx: 1, dz: 0, len: 340, axis: null, stopS: null, density: 2.6 },
+  { id: 'sr_w', x0: 212, z0: -11, dx: -1, dz: 0, len: 340, axis: null, stopS: null, density: 2.6 },
+  { id: 'ra_s', x0: 3, z0: -8, dx: 0, dz: 1, len: 268, axis: 'NS', stopS: 34, density: 4.2 },
+  { id: 'ra_n', x0: -3, z0: 260, dx: 0, dz: -1, len: 268, axis: 'NS', stopS: 206, density: 4.2 },
+  { id: 'mk_e', x0: -128, z0: 37, dx: 1, dz: 0, len: 450, axis: 'EW', stopS: 114, density: 1.3 },
+  { id: 'mk_w', x0: 322, z0: 43, dx: -1, dz: 0, len: 450, axis: 'EW', stopS: 308, density: 1.3 },
 ];
 export const KINDS = {
   car: { len: 4.1, v0: 10, w: 40 }, taxi: { len: 4.2, v0: 9.5, w: 16 }, auto: { len: 2.7, v0: 8.5, w: 22 }, bus: { len: 10, v0: 7.5, w: 7 }, scooter: { len: 1.9, v0: 9.5, w: 15 },

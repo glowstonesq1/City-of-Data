@@ -10,9 +10,9 @@ export const MODES = {
 export const STOPS = {
   shivneri: { name: 'Shivneri Road station', short: 'Station',     rail: true,  bus: true,  x: 0,   z: -29 },
   ranade:   { name: 'Ranade Chawl bus stop', short: 'Chawls',      rail: false, bus: true,  x: -45, z: -8.4 },
-  maidan:   { name: 'Maidan gate',           short: 'Maidan',      rail: false, bus: true,  x: 40,  z: 82 },
+  maidan:   { name: 'Maidan gate',           short: 'Maidan',      rail: false, bus: true,  x: 41,  z: 86 },
   girni:    { name: 'Girni Road halt',       short: 'Girni Wada',  rail: true,  bus: true,  x: 214, z: -26 },
-  kinara:   { name: 'Kinara Road halt',      short: 'Sagar Kinara', rail: true, bus: true,  x: 14,  z: 262 },
+  kinara:   { name: 'Kinara Road halt',      short: 'Sagar Kinara', rail: true, bus: true,  x: 26,  z: 175 },
 };
 const straight = (a, b) => Math.hypot(STOPS[a].x - STOPS[b].x, STOPS[a].z - STOPS[b].z);
 /** Road/rail distance is longer than the crow flies. */
