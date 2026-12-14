@@ -12,7 +12,7 @@ export const rankMult = rank => 1 + 0.12 * rank;
 export const rewardFor = (kind, dist, rank, extra = 0) => Math.round(({ parcel: 16, errand: 14, ride: 20, lost: 25, multidrop: 30 }[kind] + 0.2 * dist + extra) * rankMult(rank));
 export const limitFor = (dist, raining) => Math.round((dist / 2.1 + 70) * (raining ? 1.25 : 1));
 
-const itemFor = (p, rng) => SIGN_ITEM[p.name] || rng.pick(ITEMS);
+const itemFor = (p, rng) => SIGN_ITEM[p.sign || p.name] || rng.pick(ITEMS);
 
 /**
  * world: { places:[{id,name,kind,district,x,z}], dist(a,b)->metres walking, rank, day, raining, ownAuto, hasAuto }

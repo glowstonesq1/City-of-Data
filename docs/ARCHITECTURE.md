@@ -32,7 +32,13 @@ Static site, no build step: `index.html` loads `game/main.js` as an ES module; T
 | `ai.js` (pure) | Dijkstra, exhaustive/NN/2-opt ordering, least squares + leave-one-out, stall economics, adaptive split |
 | `npc.js`, `life.js` | pedestrians on the graph, role NPCs, commuters; dogs, pigeons, cricket, random-event director |
 | `activities.js`, `journal.js` | tiffin round, signal pilot, stall forecast, wardrobe, phone layers, collectibles |
-| `ui.js`, `game.css`, `audio.js`, `save.js` | HUD/minimap/creator, synthesised sound, localStorage save |
+| `districts.js` | Girni Wada and Sagar Kinara: roads, plots, mills, halts, promenade, fish market, job board; `districtAt` |
+| `economy.js`, `story.js`, `storydata.js`, `gigs.js`, `transit.js` (pure) | homes, ranks, rain truth + forecast, shop planner and day close; branching beats, effects, endings; seeded job generator and grading; fares and timetables |
+| `career.js` | days (sleep, midnight, rent), phone tabs registry, estate office, transit boarding, big map, district entry |
+| `storyrt.js`, `gigsrt.js`, `bizrt.js`, `home.js` | dialogue and the ten people; job board and active job; stands and the shop tab; four furnished interiors at x≈640 |
+| `ui.js`, `game.css`, `audio.js`, `save.js` | HUD/minimap/creator, synthesised sound, localStorage save (v2, `migrate` upgrades v1) |
+
+Career systems register in `systems.js` after the activities and talk through `ctx.career` (tabs, panels, day, xp, memories); phone tabs are a registry so story, jobs and shop each own their tab. The save key is unchanged (`cityofdata.mumbai.v1`) and holds `v: 2`.
 
 Rules: pure modules import nothing from three.js or the DOM and are covered by `tests/web/*.test.js`. Systems are `{update(ctx, dt)}` objects on one shared `ctx`. Traffic yields to pedestrians through `ctx.peds`; NPCs check vehicles before stepping onto a crossing.
 

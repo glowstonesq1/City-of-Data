@@ -11,7 +11,7 @@ cd docs && python3 -m http.server 8080      # then open http://localhost:8080
 Needs a desktop browser with WebGL2 and a keyboard + mouse. Phones/tablets and gamepads are not supported yet.
 
 ## Controls
-`W A S D` move · `Shift` run · `Space` jump · mouse (click to capture) or `←` `→` to look · `E` interact · `P` phone/journal · `Esc` pause.
+`W A S D` move · `Shift` run · `Space` jump · mouse (click to capture) or `←` `→` to look · `E` interact and talk · `P` phone (Learn, Story, Jobs, Wallet, Shop) · `M` map · `Esc` pause.
 In the auto-rickshaw: `W/S` throttle and brake, `A/D` steer, `Space` handbrake, `H` horn, `E` get out.
 
 ## What is in the vertical slice
@@ -24,15 +24,22 @@ In the auto-rickshaw: `W/S` throttle and brake, `A/D` steer, `Space` handbrake, 
   2. **Signal pilot** (control): the junction's real traffic is measured for 80 s under a fixed timer, then 80 s under a queue-based rule. You see actual average waits, including that one trial is noisy. (It is a hand-written rule, not reinforcement learning; the Engineer layer says so.)
   3. **Vada pav stall** (forecasting): fit a line or a curve to the vendor's rain-vs-sales notebook, judged on days the model did not see, then decide how many to make and watch the queue.
   All three share the monsoon: rain changes demand, traffic speed and pedestrians.
+- **A bigger city and a life in it** (see D-14 for what is real and what is a model):
+  - Three districts: Ranade Nagar (the original), **Girni Wada** (old textile mills, a data co-op, a bus depot, a logistics hub) and **Sagar Kinara** (promenade, fish market, jetty, lighthouse, estate office).
+  - **A story with choices**: ten fictional characters, 21 hand-written beats in 7 chapters, four reputation axes (trade, routes, neighbourhood, trust) and five endings. Endings are milestones; you keep playing. A cheap-oil shortcut is tempting, has consequences and can be made right.
+  - **Jobs**: a board by the chai tapri offers endless seeded parcels, errands, lost-and-found, auto fares and multi-drop rounds. Multi-drop pay depends on how close your order is to the exact best order (found by trying every order). Over 600 distinct jobs in the generator's tests; this is volume from five templates, not 600 stories.
+  - **Money and homes**: rent every night (never an eviction), ranks, and four homes you can furnish in, from a chawl room to a sea-facing flat, bought at the estate office. Sleep at home to close the day.
+  - **Businesses**: open a cart on a pitch, plan how many to make from the rain forecast and your own notebook (the planner ignores days you sold out, adds spare stock for the cost of a missed sale, and says what it used), hire helpers, pay fair or cut wages, upgrade to a stall and a shop.
+  - **Getting around**: walk, drive the auto, or take a local train, bus or taxi from stations and stops. Public transport is priced and timetabled fast-travel from a simple fare model, not real timetables.
 - Save/continue (local storage only), synthesised rain/traffic/train/thunder audio, a minimap.
 
 ## Tests
 ```bash
-node --test tests/web/*.test.js          # 27 pure-logic tests: routing, regression, traffic safety (+ Mission 2 parity)
+node --test tests/web/*.test.js          # 67 pure-logic tests: routing, regression, traffic safety, economy, story, jobs, transit, save migration (+ Mission 2 parity)
 dotnet test -c Release                   # 24 C# core tests (mission schema, RouteSolver, VendorBias)
-NODE_PATH=$(npm root -g) node tests/web/playtest.mjs   # 25-step browser playtest; needs playwright + Chromium
+NODE_PATH=$(npm root -g) node tests/web/playtest.mjs   # 40-step browser playtest; needs playwright + Chromium
 ```
-The playtest drives the real page: creator, walking, jumping, wall collision, traffic and pedestrians, driving the auto, all three activities, wardrobe, save/continue, console errors.
+The playtest drives the real page: creator, walking, jumping, wall collision, traffic and pedestrians, driving the auto, all three activities, wardrobe, save/continue, story dialogue, jobs, a business day, sleeping, the estate office, transit, a v1→v2 save migration, console errors.
 
 ## Repo map
 `docs/index.html` + `docs/game/*.js` the game (Three.js, vendored in `docs/vendor`, no build). `docs/lab/m2.html` the earlier form-based Mission 2 page, kept as an archive. `src/CityOfData.Core` engine-agnostic C# mission core (future Unity layer). `content/` mission JSON. See `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (D-10 explains the pivot), `docs/ROADMAP.md`, `docs/DEVLOG.md`.

@@ -3,10 +3,11 @@
    Other runtimes (story, gigs, businesses) register phone tabs through ctx.career.tabs. */
 import { HOMES, canBuyHome, rankOf, dayRainMm, forecastMm, dayClose } from './economy.js';
 import { quote, STOPS, MODES } from './transit.js';
-import { districtAt } from './districts.js';
+import { districtAt, DISTRICTS } from './districts.js';
 import { CHAPTERS } from './storydata.js';
 import { makeRng } from './rng.js';
 
+const $ = (q, r = document) => r.querySelector(q);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const HOME_SIGNS = ['AAJI NIWAS', 'RANADE HEIGHTS', 'MILL TERRACE', 'SEA VIEW APTS'];
@@ -123,6 +124,22 @@ export function initCareer(ctx) {
     layer = ctx.state.layer || 'everyday'; career.lock(); ctx.mode = 'phone'; tab = app || (focus ? 'learn' : tab);
     const s = renderPhone(); if (focus) { const h = [...s.querySelectorAll('.entry h3')][0]; if (h) h.scrollIntoView(); } void focus;
   };
+
+  /* ---------------- the big map (M) ---------------- */
+  career.openMap = () => {
+    const m = ui.mapImg; if (!m) return; career.lock(); const k = Math.min(innerWidth * 0.92 / m.w, innerHeight * 0.66 / m.h), w = Math.round(m.w * k), h = Math.round(m.h * k);
+    const s = ui.modal(`<h2>Map</h2><canvas id="bigmap" width="${w}" height="${h}" style="display:block;margin:6px auto;border-radius:8px"></canvas><div class="small">White arrow: you · gold square: job board · blue: stations and bus stops · teal square: your front door · orange: your businesses · green: pitches to let · gold ring: someone to talk to or your job. M or Esc to close.</div>`, 'quest');
+    s.firstChild.classList.add('wide'); const g = $('#bigmap', s).getContext('2d'); g.drawImage(m.canvas, 0, 0, w, h);
+    const X = x => (x - m.x0) * k, Z = z => (z - m.z0) * k, dot = (x, z, col, r = 5, sq = false, ring = false) => { g.fillStyle = col; g.strokeStyle = '#000b'; g.lineWidth = 1.5; g.beginPath(); if (sq) g.rect(X(x) - r, Z(z) - r, 2 * r, 2 * r); else g.arc(X(x), Z(z), r, 0, 6.3); g.fill(); g.stroke(); if (ring) { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(X(x), Z(z), r + 5, 0, 6.3); g.stroke(); } };
+    g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#ffffffcc'; for (const d of Object.values(DISTRICTS)) g.fillText(d.name, X((Math.max(d.x0, -127) + Math.min(d.x1, 330)) / 2), Z(d.id === 'kinara' ? 160 : d.id === 'girni' ? -48 : -55));
+    const c = C(), b = W.anchors.board; if (b) dot(b.x, b.z, '#f2a900', 5, true); for (const st of Object.values(STOPS)) dot(st.x, st.z, '#6cc3ff', 4);
+    const hd = W.doorOf(plotFor(c.homeTier)); if (hd) dot(hd.x, hd.z, '#9be0d3', 5, true); if (ctx.bizRt) { for (const bz of c.biz) { const sp = ctx.bizRt.spots[bz.spot]; if (sp) dot(sp.x, sp.z, '#ff8a3d', 5, true); } const own = new Set(c.biz.map(x => x.spot)); for (const [id, sp] of Object.entries(ctx.bizRt.spots)) if (!own.has(id)) dot(sp.x, sp.z, '#6ecf8f', 4); }
+    if (ctx.storyRt) for (const n of Object.keys(ctx.storyRt.pending())) { const r = ctx.npcByName(n); if (r) dot(r.x, r.z, '#ffd23f', 4, false, true); }
+    if (c.gig) { const st = c.gig.steps[Math.min(c.gig.i, c.gig.steps.length - 1)]; if (st) dot(st.place.x, st.place.z, '#ffd23f', 5, false, true); }
+    g.save(); g.translate(X(player.pos.x), Z(player.pos.z)); g.rotate(Math.PI - (player.facing || 0)); g.fillStyle = '#fff'; g.strokeStyle = '#0a1a20'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -10); g.lineTo(7, 8); g.lineTo(0, 4); g.lineTo(-7, 8); g.closePath(); g.fill(); g.stroke(); g.restore();
+    career.mapOpen = s;
+  };
+  addEventListener('keydown', e => { if (e.code !== 'KeyM' || e.repeat) return; if (career.mapOpen && ui.screens.quest === career.mapOpen) { career.mapOpen = null; career.closePanel('quest'); } else if (ctx.mode === 'play' && !ctx.indoors) career.openMap(); });
 
   /* ---------------- frame ---------------- */
   return {

@@ -14,7 +14,7 @@ Open-world Mumbai game that teaches AI by play. Learning is the product; the cit
 ## Layout
 - `src/CityOfData.Core`: engine-agnostic C# (netstandard2.1, no UnityEngine). All game logic that can live here, does.
 - `tests/CityOfData.Core.Tests`: xunit. Run: `dotnet test -c Release`
-- `docs/index.html` + `docs/game/*.js`: **the game** (Three.js open-world browser slice, GitHub Pages source `/docs`, no build step). Pure logic (`ai.js`, `trafficsim.js`, `rng.js`) must stay free of three.js/DOM and be unit-tested. `docs/lab/m2.html` + `docs/m002.js` is the archived Mission 2 form page: a JS port of the C# `VendorBias`; parity via `content/fixtures/m002_golden.json` (regenerate only deliberately: `UPDATE_GOLDEN=1 dotnet test -c Release`).
+- `docs/index.html` + `docs/game/*.js`: **the game** (Three.js open-world browser slice, GitHub Pages source `/docs`, no build step). Pure logic (`ai.js`, `trafficsim.js`, `rng.js`, `economy.js`, `story.js`, `storydata.js`, `gigs.js`, `transit.js`, `save.js`) must stay free of three.js/DOM and be unit-tested. `docs/lab/m2.html` + `docs/m002.js` is the archived Mission 2 form page: a JS port of the C# `VendorBias`; parity via `content/fixtures/m002_golden.json` (regenerate only deliberately: `UPDATE_GOLDEN=1 dotnet test -c Release`).
 - The world is the product (D-10): no new forms, dashboards or quiz pages. Lessons are in-world, optional, and run the real algorithm.
 - `content/missions`: mission JSON. Filename == mission id.
 - `unity/` (not created yet): thin Unity layer that consumes Core.

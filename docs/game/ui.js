@@ -13,7 +13,7 @@ export class UI {
     this.hud.innerHTML = `<div class="chip"><span id="c-time">--:--</span><i class="sep"></i><span id="c-wx">Rain</span><i class="sep"></i><b id="c-rs">₹0</b></div>
       <div id="objective" class="hidden"></div><div id="bubbles"></div><div id="toasts"></div><div id="prompt" class="hidden"></div>
       <canvas id="mini" width="336" height="336"></canvas>
-      <div id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp; <kbd>Shift</kbd> run &nbsp; <kbd>Space</kbd> jump<br><kbd>E</kbd> interact &nbsp; <kbd>P</kbd> phone &nbsp; <kbd>Esc</kbd> pause<br>Mouse or <kbd>←</kbd><kbd>→</kbd> to look</div>`;
+      <div id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp; <kbd>Shift</kbd> run &nbsp; <kbd>Space</kbd> jump<br><kbd>E</kbd> interact &nbsp; <kbd>P</kbd> phone &nbsp; <kbd>M</kbd> map &nbsp; <kbd>Esc</kbd> pause<br>Mouse or <kbd>←</kbd><kbd>→</kbd> to look</div>`;
     root.appendChild(this.hud);
     this.fade = el('div', 'fade'); root.appendChild(this.fade);
     this.screens = {}; this.nameTags = [];

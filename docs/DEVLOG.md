@@ -7,3 +7,10 @@
 - Traffic sim split into a pure module and tested before rendering it: no overlaps, no red-light crossings, never two greens, yields to blockers, adaptive beats fixed on uneven demand (mean stopped delay 5.7 s vs 9.3 s over 6 seeds, 15 simulated minutes each), not much worse on even demand. Mutations (ignore red, drop leader, drop blocker hook, ignore queues, wrong optimum, no crossing penalty, wrong polynomial size) are all caught.
 - Playtest script drives real key presses and clicks; uses `__game.fastForward` only to skip waiting in a slow software-GL browser.
 - Honest limits: see D-12.
+
+## Story, economy and bigger-city session
+- Built the pure layers first and tested them (economy, story, gigs, transit; 67 Node tests), then mutation-checked: upkeep ignoring cash, a constant planner, always-sell-out, ignoring the timetable, ignoring choice costs, defer closing a beat, rides without an auto, wrong best order. All mutants were caught.
+- Found by running, not reading: the planner lost to a fixed batch of 90 (cost asymmetry: spare ₹9 vs missed ₹13), so the newsvendor safety stock was added and the test reworded to compare with rules a player might actually use; the story bot reached the wrong ending because it picked up other axes by accident; a room clamp dragged the parked auto and pedestrians into the player's flat; the camera sat outside the flat's front wall; weather re-showed the rain mesh indoors every frame; a job whose destination was the player's own door was unreachable because "Go home" won the prompt.
+- Added the two districts, interiors, dialogue, job board, businesses, transit, big map. The 25-step playtest still passes and 15 steps were added for the new systems.
+- Not verified: real-GPU frame rate on a 3.3× bigger map, audio, other browsers, any human play, economy balance.
+
