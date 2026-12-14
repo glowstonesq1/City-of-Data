@@ -42,7 +42,7 @@ class Batches {
 export function buildWorld(scene) {
   const rng = makeRng(20241);
   const T = makeTextures(rng);
-  const W = { scene, T, colliders: [], ramps: [], grid: new Map(), anchors: {}, plots: [], lamps: [], poles: [], signalHeads: [], bounds: BOUNDS, shelters: [], trees: [], updaters: [], mapDraw: [], limit: BOUNDS };
+  const W = { scene, T, colliders: [], ramps: [], grid: new Map(), anchors: {}, plots: [], lamps: [], poles: [], signalHeads: [], bounds: BOUNDS, shelters: [], trees: [], updaters: [], mapDraw: [], room: null };
   const B = new Batches(scene);
 
   /* ---------------- materials ---------------- */
@@ -123,7 +123,8 @@ export function buildWorld(scene) {
       if (d2 > 1e-8) { const d = Math.sqrt(d2), k = (r - d) / d; x += dx * k; z += dz * k; }
       else { const l = x - c.x0, rr = c.x1 - x, t = z - c.z0, bm = c.z1 - z, m = Math.min(l, rr, t, bm); if (m === l) x = c.x0 - r; else if (m === rr) x = c.x1 + r; else if (m === t) z = c.z0 - r; else z = c.z1 + r; }
     }
-    const L = W.limit; return { x: clamp(x, L.x0 + r, L.x1 - r), z: clamp(z, L.z0 + r, L.z1 - r) };
+    const L = x > 400 ? W.room : W.bounds;   // x > 400 is the home-interior zone; only the room you are in clamps there, so nothing in the city is ever dragged inside
+    return L ? { x: clamp(x, L.x0 + r, L.x1 - r), z: clamp(z, L.z0 + r, L.z1 - r) } : { x, z };
   };
   /** Camera ray vs solids: returns fraction [0,1] of segment before first hit. */
   W.rayFraction = (ox, oy, oz, dx, dy, dz) => {
@@ -234,7 +235,7 @@ export function buildWorld(scene) {
   // named shops / delivery destinations
   label(rowAE, 40, 'DR. MEHTA CLINIC'); label(rowBW, -70, 'SATHE ACCOUNTING'); label(rowBE, 60, 'GUPTA HARDWARE');
   const tailor = label(rowAW, -34, 'KISHOR TAILORS'); label(rowNW, -70, 'SHIVNERI ROAD'); label(rowNE, 70, 'PHARMACY'); label(rowAE, 70, 'SWEET MART'); label(rowAW, -80, 'KIRANA STORES');
-  label(rowAE, 20, 'BAKERY'); label(rowBE, 30, 'UDUPI CAFE'); label(rowBW, -40, 'GENERAL STORE'); label(rowBE, 85, 'JUICE CENTER'); label(rowAW, -60, 'MEDICAL'); label(rowAW, -110, 'STATIONERS');
+  label(rowBW, -26, 'AAJI NIWAS'); label(rowAE, 55, 'RANADE HEIGHTS'); label(rowAE, 20, 'BAKERY'); label(rowBE, 30, 'UDUPI CAFE'); label(rowBW, -40, 'GENERAL STORE'); label(rowBE, 85, 'JUICE CENTER'); label(rowAW, -60, 'MEDICAL'); label(rowAW, -110, 'STATIONERS');
   const press = label(lane2, 62, 'DESHMUKH PRESS', 'z'); label(lane1, 55, 'BOOK STALL', 'z'); label(lane1, 70, 'FLOWERS', 'z'); label(lane2, 52, 'TEA & SNACKS', 'z');
   label(chawlRows[0], -30, 'FRESH FRUITS'); label(chawlRows[0], -90, 'HARDWARE'); label(chawlRows[0], -50, 'LAUNDRY');
   const doorOf = p => p.front === 'N' ? { x: (p.x0 + p.x1) / 2, z: p.z0 - 1.6 } : p.front === 'S' ? { x: (p.x0 + p.x1) / 2, z: p.z1 + 1.6 } : p.front === 'E' ? { x: p.x1 + 1.6, z: (p.z0 + p.z1) / 2 } : { x: p.x0 - 1.6, z: (p.z0 + p.z1) / 2 };

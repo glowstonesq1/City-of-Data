@@ -175,7 +175,7 @@ export function initNPCs(ctx) {
   let spawnT = 0, rushT = 30;
   return {
     onStart() { },
-    init() { ctx.roles = roles; ctx.npcApi = { make }; ctx.randomLook = () => look(); placeRoles(); spawnCommuters(); for (let i = 0; i < TARGET_WALKERS; i++) spawnWalker(i % 11 === 0 ? 'rusher' : 'walker'); ctx.npcs = npcs; ctx.walkers = walkers; },
+    init() { ctx.roles = roles; ctx.npcApi = { make, role, L }; ctx.randomLook = () => look(); placeRoles(); spawnCommuters(); for (let i = 0; i < TARGET_WALKERS; i++) spawnWalker(i % 11 === 0 ? 'rusher' : 'walker'); ctx.npcs = npcs; ctx.walkers = walkers; },
     update(ctx, dt) {
       const rain = weather.rain, t = ctx.t, P = ctx.player.pos;
       ctx.peds.length = 0;

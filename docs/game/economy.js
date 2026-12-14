@@ -9,7 +9,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const HOMES = [
   { id: 0, name: 'Chawl room 7', where: 'Aaji Niwas, Ranade Nagar', price: 0, upkeep: 30, size: [5.2, 4.2], blurb: 'One room, one window, a shared tap down the corridor. Aaji collects rent when she remembers.' },
   { id: 1, name: '1 BHK, Ranade Heights', where: 'Ranade Nagar', price: 2500, upkeep: 15, size: [8.5, 6.5], blurb: 'A proper bedroom, a sofa and a door you can lock.' },
-  { id: 2, name: '2 BHK, Maidan View', where: 'Ranade Nagar', price: 7000, upkeep: 30, size: [11, 8], blurb: 'Space for family to visit. You can hear the cricket from the balcony.' },
+  { id: 2, name: '2 BHK, Mill Terrace', where: 'Girni Wada', price: 7000, upkeep: 30, size: [11, 8], blurb: 'Space for family to visit. The old mill chimneys are your skyline.' },
   { id: 3, name: 'Sea-facing flat, Sagar Kinara', where: 'Sagar Kinara', price: 18000, upkeep: 60, size: [14, 9], blurb: 'The whole wall is a window. On clear nights you can see the ferries.' },
 ];
 export const canBuyHome = (S, tier) => { const h = HOMES[tier]; return !!h && tier === S.homeTier + 1 && S.cash >= h.price; };

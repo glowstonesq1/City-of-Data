@@ -111,6 +111,7 @@ export class Player {
     const f = W.rayFraction(tx, ty, tz, ox, oy, oz);
     const use = clamp(f * 0.92, 0.12, 1);
     let px = tx + ox * use, py = ty + oy * use, pz = tz + oz * use;
+    const cb = W.camBox; if (cb) { px = clamp(px, cb.x0, cb.x1); pz = clamp(pz, cb.z0, cb.z1); py = Math.min(py, cb.y1); }   // indoors the camera stays inside the room
     const gy = W.groundAt(px, pz, 80) + 0.35; if (py < gy) py = gy;
     if (!this.camInit) { this.camPos.set(px, py, pz); this.camInit = true; }
     // camera pulls in fast (never clip), eases out slowly

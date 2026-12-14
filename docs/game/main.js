@@ -143,7 +143,7 @@ function frame(now) {
     if (sdt > 0) stepWorld(sdt);
     if (ctx.mode === 'play') pickInteract();
     if (ctx.mode === 'wardrobe') { const p = player.pos, off = innerWidth > 760 ? 0.9 : 0; player.facing = Math.PI; camera.position.set(p.x + 0.5, p.y + 1.45, p.z - 3.4); camera.lookAt(p.x + off, p.y + 1.25, p.z); }
-    ui.stats(weather.hourStr(), wxWord(weather.rain), ctx.state.rupees);
+    ui.stats(ctx.timeLabel ? ctx.timeLabel() : weather.hourStr(), wxWord(weather.rain), ctx.state.rupees);
     ui.drawMini(player.pos, player.yaw, ctx.markers, true);
     projectBubbles(sdt);
     const ns = W.station.nearestTrainSpeed(player.pos.x, player.pos.z);

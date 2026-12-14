@@ -179,18 +179,21 @@ export function initActivities(ctx) {
     ctx.sayNpc(ctx.npcByName('Kishor-ji'), 'Dekho dekho, jo pasand aaye. Kapde kuch nahi badalte, bas style!', 5);
     // wear-lock: anything still locked gets replaced on exit by the previous valid index (handled by creator not allowing selection)
   };
-  ctx.openPhone = focus => {
-    ctx.mode = 'phone'; ctx.input.enabled = false; if (document.pointerLockElement) document.exitPointerLock(); let layer = ctx.state.layer || 'everyday'; let current = focus;
-    const render = () => {
-      const help = ctx.routeHelper && ctx.routeHelper(); const items = ENTRIES.filter(e => e.always || ctx.state.seen['j_' + e.id] || e.id === 'rain' && ctx.state.seen['j_rain']);
-      const locked = ENTRIES.filter(e => !items.includes(e));
-      const s = ui.modal(`<h2>Phone</h2><div class="small">Optional. Pick how deep you want the explanations to go.</div>
+  /** The Learn tab: journal entries at the chosen depth. Shared by the plain phone below and the tabbed phone in career.js. */
+  ctx.learnBody = layer => {
+    const help = ctx.routeHelper && ctx.routeHelper(); const items = ENTRIES.filter(e => e.always || ctx.state.seen['j_' + e.id] || e.id === 'rain' && ctx.state.seen['j_rain']);
+    const locked = ENTRIES.filter(e => !items.includes(e));
+    return `<div class="small">Optional. Pick how deep you want the explanations to go.</div>
         <div class="tabs">${LAYERS.map(([k, n]) => `<button data-l="${k}" class="${layer === k ? 'on' : ''}">${n}</button>`).join('')}</div>
         ${help ? `<div class="entry"><h3>Route helper</h3><div class="small">If you ask which stop is nearest each time, you'd go: ${help.map(esc).join(' → ')}. Quick, but not always the shortest overall.</div></div>` : ''}
         ${items.map(e => `<div class="entry"><h3>${esc(e.title)}</h3><p>${esc(e[layer])}</p></div>`).join('')}
         ${locked.map(e => `<div class="entry locked"><h3>${esc(e.title)}</h3><div class="small">Not discovered yet. ${esc(e.hint)}</div></div>`).join('')}
-        <div class="entry"><h3>Your day so far</h3><div class="small">₹${ctx.state.rupees} · tiffins delivered ${ctx.state.stats.delivered} · auto rides ${ctx.state.stats.rides} · cricket balls found ${ctx.state.collected.length}/${BALLS.length}</div></div>
-        <div class="menu"><button data-a="close">Close phone</button></div>`, 'phone');
+        <div class="entry"><h3>Your day so far</h3><div class="small">₹${ctx.state.rupees} · tiffins delivered ${ctx.state.stats.delivered} · auto rides ${ctx.state.stats.rides} · cricket balls found ${ctx.state.collected.length}/${BALLS.length}</div></div>`;
+  };
+  ctx.openPhone = focus => {
+    ctx.mode = 'phone'; ctx.input.enabled = false; if (document.pointerLockElement) document.exitPointerLock(); let layer = ctx.state.layer || 'everyday'; let current = focus;
+    const render = () => {
+      const s = ui.modal(`<h2>Phone</h2>${ctx.learnBody(layer)}<div class="menu"><button data-a="close">Close phone</button></div>`, 'phone');
       s.onclick = e => { const d = e.target.dataset || {}; if (d.l) { layer = d.l; ctx.state.layer = layer; ctx.sound.click(); render(); } if (d.a === 'close') { ctx.sound.click(); closeUI('phone'); } };
       if (current) { const h = [...s.querySelectorAll('.entry h3')].find(x => x.textContent === (ENTRIES.find(e => e.id === current) || {}).title); if (h) h.scrollIntoView(); current = null; }
     };

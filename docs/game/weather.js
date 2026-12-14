@@ -97,7 +97,7 @@ export class Weather {
     if (this.scene.environment) this.scene.environmentIntensity = lerp(0.55, 1.25, 1 - this.night * 0.5) * (this.wet > 0.2 ? 1.2 : 0.8);
     // light follows the focus so shadows stay sharp around the player
     this.sun.position.copy(focus).addScaledVector(this.sunDir, 120); this.sun.target.position.copy(focus);
-    this.rainMat.uniforms.uTime.value += dt; this.rainMat.uniforms.uCenter.value.copy(focus); this.rainMat.uniforms.uAmt.value = clamp((rain - 0.05) * 1.6, 0, 1) * (1 - this.night * 0.35); this.rainMesh.visible = rain > 0.06;
+    this.rainMat.uniforms.uTime.value += dt; this.rainMat.uniforms.uCenter.value.copy(focus); this.rainMat.uniforms.uAmt.value = clamp((rain - 0.05) * 1.6, 0, 1) * (1 - this.night * 0.35); this.rainMesh.visible = rain > 0.06 && !this.indoors;
     this.sky.position.copy(focus);
     if (force || Math.abs(this.time - this.lastEnv.t) > 0.5 || Math.abs(rain - this.lastEnv.r) > 0.25) {
       const rt = this.pmrem.fromScene(this.envScene, 0.04); if (this.envRT) this.envRT.dispose(); this.envRT = rt; this.scene.environment = rt.texture; this.lastEnv = { t: this.time, r: rain };
