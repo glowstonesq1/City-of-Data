@@ -34,3 +34,12 @@
 - Over-the-shoulder camera: the aim point sits 0.62 m to the camera's right (cut back by a ray test when a wall is there, removed in vehicles and interiors), so the character stands left of centre and the street shows past them. Walking distance 3.3 m (`CAM_WALK`), pitch 0.17. Portrait widens vertical FOV (58 to 78 below aspect 1.2); sprint adds 5 degrees.
 - Mutation check found a weak test. Disabling the spring arm survived twice: first because the yaws I chose put the wall in front rather than behind the camera, then, after fixing that, because the ground clamp treats rooftops as ground and lifted the un-shortened camera on top of the roof (y=10.35), outside the wall box. The "inside a building" assertion could not see it. Added a camera-height assertion (no more than 3.2 m above the character); the mutant now fails, clean code passes.
 - Not verified: how it feels on a phone in hand, narrow-gully behaviour beyond the sampled walls, real-GPU frame time.
+
+## Cross-device direction, increment 4 (visual pass on the first streets)
+- Measured before judging: baseline avenue/street shots, then after each change, same vantage points. Several of my first vantage points were on rooftops (the player teleports onto walkable roofs), which made some "after" shots meaningless; moved to real street positions.
+- Character: head 1.2 to 1.02 scale, legs +8%; creator camera 7.5 m / fov 46 to 3.8 m / fov 38. Biggest visible change per line of code in this increment.
+- Facade dressing is subtle from street level and costs +83k triangles, so it went into its own batch that Low hides and Medium un-shadows. Mutation checks on the gating: low-never-hides, medium-casts-shadow and no-skyline are all caught.
+- Skyline and far ground: the avenue now ends in towers on clear days instead of an empty horizon.
+- Vehicles: lofted bodies. A bounding-box test caught my own wheel-arch disc dipping 3.8 cm under the road.
+- Test written wrongly twice before passing: a ground-floor assertion forgot blade signs are legitimately low; fixed by naming them in the test, not loosening the bound.
+- Results: 96 Node tests, 47-step desktop playtest, 17-step touch playtest, 24 C# tests, all green. Software GL only.

@@ -100,6 +100,7 @@ function applyProfile(id) {
   const p = PROFILES[id], sh = weather.sun.shadow, sc = sh.camera;
   ctx.profile = p; ctx.quality = id; dyn.set(p);
   weather.sun.castShadow = p.shadowHalf > 0;
+  for (const m of W.detailMeshes || []) { m.visible = p.detail > 0; m.castShadow = p.detail > 1; }
   if (p.shadowHalf > 0) { sc.left = sc.bottom = -p.shadowHalf; sc.right = sc.top = p.shadowHalf; sc.updateProjectionMatrix(); if (sh.mapSize.x !== p.shadowMap) { sh.mapSize.set(p.shadowMap, p.shadowMap); if (sh.map) { sh.map.dispose(); sh.map = null; } } }
   applyRes();
 }
@@ -153,7 +154,9 @@ function frame(now) {
   ctx.t += sdt;
   if (ctx.mode === 'menu') {
     previewSpin += dt; const h = player.human; if (h) { h.root.rotation.y = Math.sin(previewSpin * 0.6) * 0.5; animate(h, dt, 'idle', 0, previewSpin); }
-    const off = innerWidth > 760 ? 0.55 : 0; camera.position.set(-3.6, 1.55, -22.6); camera.lookAt(-4 - off * 1.5, 1.5, -30); camera.fov = 46; camera.updateProjectionMatrix(); ctx.menuCam = true;
+    // full-body portrait framing: ~3.8 m from the character, shifted so they stand in the middle of the free area beside the 370 px creator panel (wide screens only)
+    const aspect = innerWidth / innerHeight, MD = 3.8, MFOV = 38, wide = innerWidth > 760, shift = wide ? (370 / innerWidth) * Math.tan(MFOV * Math.PI / 360) * aspect * MD : 0;
+    camera.position.set(-4, 1.25, -30 + MD); camera.lookAt(-4 - shift, 0.98, -30); camera.fov = MFOV; camera.aspect = aspect; camera.updateProjectionMatrix(); ctx.menuCam = true;
     weather.update(dt, new THREE.Vector3(-4, 0, -29)); W.update(dt, weather.env); W.station.update(dt); ctx.systems.forEach(s => s.menu && s.menu(ctx, dt));
   } else {
     if (ctx.menuCam) { ctx.menuCam = false; camera.fov = player.fov = 58; camera.updateProjectionMatrix(); }

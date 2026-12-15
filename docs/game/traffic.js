@@ -1,47 +1,9 @@
 import * as THREE from 'three';
-import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { TrafficSim } from './trafficsim.js';
-import { paint, clamp, damp, dampAng, angNorm } from './util.js';
+import { clamp, damp, dampAng, angNorm } from './util.js';
 import { CAM_WALK } from './player.js';
 
-/* ---------- vehicle geometry (merged, vertex coloured; front is +z) ---------- */
-const col = h => new THREE.Color(h);
-function part(g, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1))); return paint(g, col(color)); }
-const bx = (w, h, d, c, x, y, z, rx, ry, rz) => part(new THREE.BoxGeometry(w, h, d), c, x, y, z, rx, ry, rz);
-const cyl = (r, h, c, x, y, z, rx = 0, ry = 0, rz = 0, seg = 12) => part(new THREE.CylinderGeometry(r, r, h, seg), c, x, y, z, rx, ry, rz);
-const sph = (r, c, x, y, z) => part(new THREE.SphereGeometry(r, 10, 8), c, x, y, z);
-const wheel = (x, y, z, r = 0.32, w = 0.22) => cyl(r, w, '#161616', x, y, z, 0, 0, Math.PI / 2);
-const merge = a => mergeGeometries(a.map(g => g.index ? g.toNonIndexed() : g));
-const WHITE = '#ffffff', GLASS = '#1d2a33';
-
-function buildKind(kind, o = {}) {
-  const b = [], t = [], h = [];
-  if (kind === 'car' || kind === 'taxi') {
-    const low = kind === 'taxi' ? '#15171a' : WHITE, top = kind === 'taxi' ? '#f2b90f' : WHITE;
-    b.push(bx(1.72, 0.55, 4.1, low, 0, 0.62, 0), bx(1.6, 0.12, 2.3, top, 0, 1.5, -0.25), bx(1.52, 0.36, 2.2, GLASS, 0, 1.24, -0.25), bx(1.6, 0.14, 2.0, top, 0, 1.0, 0.95), bx(1.72, 0.1, 4.15, '#222', 0, 0.38, 0),
-      bx(1.58, 0.1, 0.3, '#222', 0, 0.62, 2.05), bx(1.58, 0.1, 0.3, '#222', 0, 0.62, -2.05), wheel(0.82, 0.32, 1.3), wheel(-0.82, 0.32, 1.3), wheel(0.82, 0.32, -1.3), wheel(-0.82, 0.32, -1.3));
-    if (kind === 'taxi') b.push(bx(0.5, 0.14, 0.2, '#f6f1d8', 0, 1.64, -0.25));
-    h.push(bx(0.3, 0.14, 0.06, '#fff6d8', 0.6, 0.72, 2.07), bx(0.3, 0.14, 0.06, '#fff6d8', -0.6, 0.72, 2.07));
-    t.push(bx(0.34, 0.12, 0.06, '#ff2a1a', 0.6, 0.78, -2.07), bx(0.34, 0.12, 0.06, '#ff2a1a', -0.6, 0.78, -2.07));
-  } else if (kind === 'auto') {
-    const can = o.canopy || '#f2b90f', low = o.low || '#15171a';
-    b.push(bx(1.3, 0.5, 2.3, low, 0, 0.55, -0.2), bx(1.1, 0.16, 0.9, low, 0, 0.78, 0.85), bx(1.4, 0.09, 2.0, can, 0, 1.78, -0.15), bx(1.3, 0.35, 0.9, '#4a1a16', 0, 0.98, -0.65), bx(1.3, 0.3, 0.1, '#4a1a16', 0, 1.2, -1.1),
-      bx(1.12, 0.55, 0.05, GLASS, 0, 1.28, 0.9, -0.35), cyl(0.03, 1.0, '#222', 0.6, 1.3, 0.85), cyl(0.03, 1.0, '#222', -0.6, 1.3, 0.85), cyl(0.03, 1.0, '#222', 0.62, 1.3, -1.05), cyl(0.03, 1.0, '#222', -0.62, 1.3, -1.05),
-      wheel(0, 0.27, 1.2, 0.27, 0.16), wheel(0.62, 0.27, -0.75, 0.27, 0.16), wheel(-0.62, 0.27, -0.75, 0.27, 0.16), bx(0.36, 0.5, 0.26, '#b8a77a', 0, 1.12, 0.45), sph(0.11, '#8a5a36', 0, 1.5, 0.46), bx(0.7, 0.04, 0.04, '#222', 0, 1.05, 0.95));
-    h.push(bx(0.2, 0.16, 0.06, '#fff6d8', 0, 0.82, 1.3)); t.push(bx(0.2, 0.1, 0.05, '#ff2a1a', 0.5, 0.85, -1.36), bx(0.2, 0.1, 0.05, '#ff2a1a', -0.5, 0.85, -1.36));
-  } else if (kind === 'bus') {
-    b.push(bx(2.5, 2.4, 10, '#b3261e', 0, 1.7, 0), bx(2.54, 0.2, 10.04, '#15171a', 0, 0.62, 0), bx(2.56, 0.85, 9.2, GLASS, 0, 2.2, -0.1), bx(2.4, 0.12, 9.8, '#e9e4d4', 0, 3.0, 0), bx(2.52, 0.14, 10.02, '#e9e4d4', 0, 1.3, 0),
-      bx(2.0, 0.34, 0.05, '#ffb300', 0, 2.82, 5.02), bx(1.9, 0.7, 0.05, GLASS, 0, 2.1, 5.02), bx(2.4, 0.4, 0.3, '#222', 0, 0.5, 5.1), bx(2.4, 0.4, 0.3, '#222', 0, 0.5, -5.1));
-    for (const z of [-3.2, 3.4]) for (const s of [-1, 1]) b.push(wheel(s * 1.15, 0.5, z, 0.5, 0.3));
-    h.push(bx(0.4, 0.22, 0.06, '#fff6d8', 0.85, 0.85, 5.04), bx(0.4, 0.22, 0.06, '#fff6d8', -0.85, 0.85, 5.04)); t.push(bx(0.4, 0.22, 0.06, '#ff2a1a', 0.85, 0.85, -5.04), bx(0.4, 0.22, 0.06, '#ff2a1a', -0.85, 0.85, -5.04));
-  } else { // scooter + rider
-    b.push(bx(0.42, 0.4, 1.3, WHITE, 0, 0.6, -0.1), bx(0.38, 0.1, 0.55, '#1a1a1a', 0, 0.86, -0.3), cyl(0.025, 0.7, '#333', 0, 0.8, 0.62, -0.3), wheel(0, 0.27, 0.62, 0.27, 0.12), wheel(0, 0.27, -0.55, 0.27, 0.12),
-      bx(0.34, 0.55, 0.24, '#3f6fb5', 0, 1.2, -0.25), sph(0.11, '#8a5a36', 0, 1.65, -0.22), sph(0.125, '#2b2b2b', 0, 1.7, -0.22), bx(0.5, 0.05, 0.05, '#222', 0, 1.08, 0.38), bx(0.12, 0.45, 0.14, '#2a2e3a', 0.12, 0.88, -0.05), bx(0.12, 0.45, 0.14, '#2a2e3a', -0.12, 0.88, -0.05));
-    h.push(bx(0.14, 0.1, 0.05, '#fff6d8', 0, 0.98, 0.7)); t.push(bx(0.14, 0.06, 0.05, '#ff2a1a', 0, 0.75, -0.72));
-  }
-  return { body: merge(b), tails: merge(t), heads: merge(h) };
-}
-const GEOS = {}; const geoFor = (k, o) => { const key = k + (o ? JSON.stringify(o) : ''); return GEOS[key] || (GEOS[key] = buildKind(k, o)); };
+import { geoFor } from './vehicles.js';
 
 const TINTS = ['#e8e6df', '#c0392b', '#2c4f7c', '#3a3d42', '#b9bec2', '#6d8f7a', '#a97c50', '#d9c27a', '#7a2f3b', '#f0f0f0'];
 const SCOOT = ['#c0392b', '#2c4f7c', '#2e7d5b', '#e0a100', '#3a3d42'];

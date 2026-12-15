@@ -2,10 +2,11 @@
    The simulation never reads any of this: lowering graphics changes pixels and shadows only, not gameplay. */
 
 /** pixelCap: max devicePixelRatio. shadowHalf: half-width in metres of the sun's shadow box (0 = no shadows). shadowMap: texels. minScale: lowest dynamic render scale. targetMs: frame budget the controller aims for. */
+/* detail: 2 = facade dressing drawn and casting shadows, 1 = drawn without shadows, 0 = hidden */
 export const PROFILES = {
-  high: { id: 'high', pixelCap: 2, shadowHalf: 55, shadowMap: 2048, minScale: 0.7, targetMs: 1000 / 58, },
-  medium: { id: 'medium', pixelCap: 1.5, shadowHalf: 38, shadowMap: 1024, minScale: 0.6, targetMs: 1000 / 40, },
-  low: { id: 'low', pixelCap: 1, shadowHalf: 0, shadowMap: 512, minScale: 0.5, targetMs: 1000 / 28 },
+  high: { id: 'high', pixelCap: 2, shadowHalf: 55, shadowMap: 2048, minScale: 0.7, targetMs: 1000 / 58, detail: 2 },
+  medium: { id: 'medium', pixelCap: 1.5, shadowHalf: 38, shadowMap: 1024, minScale: 0.6, targetMs: 1000 / 40, detail: 1 },
+  low: { id: 'low', pixelCap: 1, shadowHalf: 0, shadowMap: 512, minScale: 0.5, targetMs: 1000 / 28, detail: 0 },
 };
 export const ORDER = ['high', 'medium', 'low'];
 

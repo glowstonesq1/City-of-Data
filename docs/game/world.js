@@ -5,6 +5,7 @@ import { makeTextures } from './textures.js';
 import { buildStation } from './station.js';
 import { buildDistricts } from './districts.js';
 import { STORY_SIGNS } from './textures.js';
+import { facadeParts, skylineTowers } from './facade.js';
 
 /** The whole city: the original Ranade Nagar slice plus Girni Wada (east) and Sagar Kinara (south). */
 export const BOUNDS = { x0: -127, x1: 330, z0: -97, z1: 330 };
@@ -51,7 +52,7 @@ export function buildWorld(scene, models = {}) {
   const rng = makeRng(20241);
   const T = makeTextures(rng);
   const W = { scene, T, colliders: [], ramps: [], grid: new Map(), anchors: {}, plots: [], lamps: [], poles: [], signalHeads: [], bounds: BOUNDS, models, shelters: [], trees: [], updaters: [], mapDraw: [], room: null };
-  const B = new Batches(scene);
+  const B = new Batches(scene), D = new Batches(scene);   // D: optional surface detail (facade dressing); its meshes are hidden on the Low graphics profile
 
   /* ---------------- materials ---------------- */
   const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.85, metalness: 0, vertexColors: true }, o));
@@ -94,6 +95,7 @@ export function buildWorld(scene, models = {}) {
     const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) / tile, uv.getY(i) * (z1 - z0) / tile);
     B.add(mat, paint(place(g, (x0 + x1) / 2, y, (z0 + z1) / 2), col));
   }
+  const dbx = (mat, x, y, z, w, h, d, col = 0xffffff, ry = 0) => D.add(mat, paint(place(boxG(w, h, d), x, y, z, ry), col));
   W.B = B; W.helpers = { bx, cy, sp, planeXZ, place, boxG };
 
   /* ---------------- colliders / ground ---------------- */
@@ -273,6 +275,7 @@ export function buildWorld(scene, models = {}) {
     bx(M.concrete, cx, h + 0.12, cz, w + 0.3, 0.24, d + 0.3, 0x8a857b);
     if (p.tank) { const tx = p.x0 + w * rng.range(0.25, 0.75), tz = p.z0 + d * rng.range(0.25, 0.75); cy(M.flat, tx, h + 1.05, tz, 0.9, 0.9, 1.6, 0x1c1f22, 10); cy(M.flat, tx, h + 1.95, tz, 0.95, 0.2, 0.3, 0x1c1f22, 10); }
     if (p.style === 'apt' && rng.chance(0.5)) { cy(M.metal, p.x0 + 1, h + 1.6, p.z0 + 1, 0.04, 0.04, 3, 0x888888, 5); }
+    for (const q of facadeParts(p, gh)) dbx(M[q.m], q.x, q.y, q.z, q.w, q.h, q.d, q.c, q.ry);   // balconies, AC units, laundry, drainpipes, rooftop clutter (facade.js)
     const k = p.front; if (!k) { addCollider(p.x0, p.x1, p.z0, p.z1, 0, h, 'bld'); return; }
     const off = 0.04;
     if (p.shop) {
@@ -446,7 +449,13 @@ export function buildWorld(scene, models = {}) {
     for (const [x0, x1, z] of [[-128, 128, -19.7], [-128, 128, -8.3], [-128, 128, 34.3], [-128, 128, 45.7]]) { const g2 = new THREE.PlaneGeometry(x1 - x0, 0.35); g2.rotateX(-Math.PI / 2); g2.translate((x0 + x1) / 2, 0.05, z); const uv = g2.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) / 5, uv.getY(i)); fg.push(g2); }
     W.flow = new THREE.Mesh(mergeGeometries(fg), fm); scene.add(W.flow); }
 
-  W.meshes = B.flush();
+  /* distant skyline + far ground: only visible through the fog on clear days, gives the streets scale (skylineTowers in facade.js) */
+  planeXZ(M.ground, -700, 900, -520, BOUNDS.z1 - 36, -0.1, 40, 0x7a766c); planeXZ(M.flat, -700, 900, BOUNDS.z1 - 36, 700, -0.12, 40, 0x35525a);
+  for (const t of skylineTowers(BOUNDS)) {
+    B.add(M.apt, paint(place(boxG(t.w, t.h, t.d, [12, 6.8]), t.x, t.h / 2, t.z), colorOf(t.c)));
+    if (t.step > 0) B.add(M.apt, paint(place(boxG(t.w * 0.66, t.step, t.d * 0.66, [12, 6.8]), t.x, t.h + t.step / 2, t.z), colorOf(t.c).multiplyScalar(0.92)));
+  }
+  W.meshes = B.flush(); W.detailMeshes = D.flush();
   W.update = (dt, env) => {
     const n = env.night, wet = env.wet;
     for (const m of [M.chawl, M.apt, ...M.shop, M.signs, M.coach]) m.emissiveIntensity = n * (m === M.signs ? 0.85 : 1.2);

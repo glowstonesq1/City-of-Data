@@ -155,6 +155,12 @@ await step('graphics profiles: low removes shadows and cuts triangles; medium sh
   const hi = await at('high'), md = await at('medium'), lo = await at('low');
   assert.ok(hi.sh && hi.half === 55 && md.sh && md.half === 38 && !lo.sh, JSON.stringify([hi, md, lo]));
   assert.ok(lo.t < hi.t * 0.7, `low ${lo.t} vs high ${hi.t}`); assert.equal(lo.saved, 'low'); await ev(() => { __game.ctx.setQuality('high', true); }); });
+await step('surface detail: facade dressing and the far skyline exist; high draws and shadows them, medium draws without shadows, low hides them', async () => {
+  const r = await ev(() => { const G = __game, W = G.W, out = {}; const st = q => { G.ctx.setQuality(q, true); const d = W.detailMeshes; return { n: d.length, vis: d.every(m => m.visible), none: d.every(m => !m.visible), cast: d.some(m => m.castShadow), tris: d.reduce((a, m) => a + m.geometry.attributes.position.count / 3, 0) }; };
+    out.high = st('high'); out.medium = st('medium'); out.low = st('low'); G.ctx.setQuality('high', true);
+    const towers = W.meshes.filter(m => { m.geometry.computeBoundingBox(); return m.geometry.boundingBox.max.y > 90; }).length; out.towers = towers; return out; });
+  assert.ok(r.high.n > 3 && r.high.tris > 30000, 'dressing is real geometry: ' + JSON.stringify(r.high)); assert.ok(r.high.vis && r.high.cast, 'high: drawn and casting'); assert.ok(r.medium.vis && !r.medium.cast, 'medium: drawn, no shadows'); assert.ok(r.low.none, 'low: hidden');
+  assert.ok(r.towers >= 1, 'skyline towers rise above 90 m: ' + r.towers); });
 await step('auto graphics adapts to a slow device: render scale drops, and a lower profile follows if that is not enough', async () => {
   await ev(() => { __game.ctx.setQuality('auto', true); });
   const ok = await until(() => __game.ctx.dyn.scale < 1 || __game.ctx.profile.id !== 'high', 40000);

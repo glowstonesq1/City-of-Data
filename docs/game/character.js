@@ -173,17 +173,18 @@ function buildHumanoidInner(look) {
   /* assemble: body (bob/sit) -> pelvis (legs) + spine (lean) -> torso, neck/head, arms */
   const root = new THREE.Group();
   const body = new THREE.Group(); root.add(body);
-  const hip = new THREE.Group(); hip.position.y = 0.86; body.add(hip);          // pelvis: legs hang from here
+  const LEG = 1.08;                                                             // legs are 8% longer than authored: with the smaller head this gives realistic proportions (head about 1/6.5 of height)
+  const hip = new THREE.Group(); hip.position.y = 0.86 * LEG; body.add(hip);     // pelvis: legs hang from here
   const spine = new THREE.Group(); spine.position.y = 0.86; body.add(spine);    // upper body: leans / stoops
   const mat = patterned ? getPlaid() : matPlain;
   const mk = (g, m) => { const me = new THREE.Mesh(g, m); me.castShadow = true; return me; };
   const torso = mk(torsoGeo, mat); torso.position.y = -0.86; spine.add(torso);   // torso geometry authored at absolute heights
-  const head = mk(headGeo, matPlain); head.scale.setScalar(1.2); head.position.y = -0.02; const neck = new THREE.Group(); neck.position.y = 1.5 - 0.86; spine.add(neck); neck.add(head);
+  const head = mk(headGeo, matPlain); head.scale.setScalar(1.02); head.position.y = 0; const neck = new THREE.Group(); neck.position.y = 1.5 - 0.86; spine.add(neck); neck.add(head);
   const armL = new THREE.Group(), armR = new THREE.Group();
   armL.position.set(-0.225 * gx, 1.42 - 0.86, 0); armR.position.set(0.225 * gx, 1.42 - 0.86, 0); spine.add(armL, armR);
   armL.add(mk(armGeo, mat)); armR.add(mk(armGeo.clone(), mat));
   const legL = new THREE.Group(), legR = new THREE.Group(); legL.position.set(-0.095 * gx, 0, 0); legR.position.set(0.095 * gx, 0, 0); hip.add(legL, legR);
-  legL.add(mk(legGeo, matPlain)); legR.add(mk(legGeo.clone(), matPlain));
+  legL.add(mk(legGeo, matPlain)); legR.add(mk(legGeo.clone(), matPlain)); legL.scale.y = legR.scale.y = LEG;
 
   /* umbrella (open for rain, furled otherwise) */
   let umbOpen = null, umbShut = null;
