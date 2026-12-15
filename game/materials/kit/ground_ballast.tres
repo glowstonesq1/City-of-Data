@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/ground.gdshader" id="1_34v10"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_diff.jpg" id="2_r22di"]
+[ext_resource type="Texture2D" path="res://materials/cc0/gravel_floor_02_diff.jpg" id="3_qc03h"]
+[ext_resource type="Texture2D" path="res://materials/cc0/gravel_floor_02_arm.jpg" id="4_hggpj"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="5_quev0"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_nor_gl.jpg" id="6_uk2qw"]
+[ext_resource type="Texture2D" path="res://materials/cc0/gravel_floor_02_nor_gl.jpg" id="7_mv6p7"]
+
+[resource]
+resource_name = "ground_ballast"
+render_priority = 0
+shader = ExtResource("1_34v10")
+shader_parameter/albedo_tex = ExtResource("3_qc03h")
+shader_parameter/normal_tex = ExtResource("7_mv6p7")
+shader_parameter/arm_tex = ExtResource("4_hggpj")
+shader_parameter/albedo_b = ExtResource("2_r22di")
+shader_parameter/normal_b = ExtResource("6_uk2qw")
+shader_parameter/noise = ExtResource("5_quev0")
+shader_parameter/scale_a = 0.5
+shader_parameter/scale_b = 0.4
+shader_parameter/blend_lo = 0.72
+shader_parameter/blend_hi = 0.8
+shader_parameter/tone = Color(0.72, 0.66, 0.62, 1)
+shader_parameter/puddle = 0.2

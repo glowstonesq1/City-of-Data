@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/surface.gdshader" id="1_jprwh"]
+[ext_resource type="Texture2D" path="res://materials/cc0/plastered_wall_04_diff.jpg" id="2_707e0"]
+[ext_resource type="Texture2D" path="res://materials/cc0/plastered_wall_04_arm.jpg" id="3_juld7"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="4_0n2it"]
+[ext_resource type="Texture2D" path="res://materials/cc0/plastered_wall_04_nor_gl.jpg" id="5_qxsn5"]
+
+[resource]
+resource_name = "plastic"
+render_priority = 0
+shader = ExtResource("1_jprwh")
+shader_parameter/albedo_tex = ExtResource("2_707e0")
+shader_parameter/normal_tex = ExtResource("5_qxsn5")
+shader_parameter/arm_tex = ExtResource("3_juld7")
+shader_parameter/tex_mean = Vector3(0.2663, 0.2554, 0.2444)
+shader_parameter/uv_scale = 0.8
+shader_parameter/tint = 1.0
+shader_parameter/grime = 0.12
+shader_parameter/rough_mul = 0.62
+shader_parameter/metal_mul = 0.0
+shader_parameter/normal_strength = null
+shader_parameter/takes_paint = 0.0
+shader_parameter/grime_noise = ExtResource("4_0n2it")

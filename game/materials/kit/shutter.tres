@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/surface.gdshader" id="1_67jdq"]
+[ext_resource type="Texture2D" path="res://materials/cc0/painted_metal_shutter_diff.jpg" id="2_kbp8u"]
+[ext_resource type="Texture2D" path="res://materials/cc0/painted_metal_shutter_arm.jpg" id="3_g7lwk"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="4_fbkni"]
+[ext_resource type="Texture2D" path="res://materials/cc0/painted_metal_shutter_nor_gl.jpg" id="5_sbqqm"]
+
+[resource]
+resource_name = "shutter"
+render_priority = 0
+shader = ExtResource("1_67jdq")
+shader_parameter/albedo_tex = ExtResource("2_kbp8u")
+shader_parameter/normal_tex = ExtResource("5_sbqqm")
+shader_parameter/arm_tex = ExtResource("3_g7lwk")
+shader_parameter/tex_mean = Vector3(0.2153, 0.2287, 0.2394)
+shader_parameter/uv_scale = 0.45
+shader_parameter/tint = 0.85
+shader_parameter/grime = 0.5
+shader_parameter/rough_mul = 0.9
+shader_parameter/metal_mul = 0.2
+shader_parameter/normal_strength = null
+shader_parameter/takes_paint = 0.0
+shader_parameter/grime_noise = ExtResource("4_fbkni")

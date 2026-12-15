@@ -1,0 +1,110 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://world/atmosphere.gd" id="1"]
+[ext_resource type="Shader" path="res://materials/shaders/sky.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="3"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("2")
+shader_parameter/noise = ExtResource("3")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+radiance_size = 2
+process_mode = 2
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 1.8
+ssr_enabled = true
+ssr_max_steps = 48
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.02
+adjustment_enabled = true
+adjustment_contrast = 1.10
+adjustment_saturation = 1.08
+fog_enabled = true
+fog_density = 0.003
+fog_aerial_perspective = 0.35
+fog_sky_affect = 0.0
+
+[sub_resource type="ParticleProcessMaterial" id="rain_proc"]
+emission_shape = 3
+emission_box_extents = Vector3(15, 1, 15)
+direction = Vector3(0.08, -1, 0.03)
+spread = 2.0
+initial_velocity_min = 15.0
+initial_velocity_max = 19.0
+gravity = Vector3(0, -6, 0)
+
+[sub_resource type="StandardMaterial3D" id="rain_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.80, 0.86, 0.92, 0.22)
+distance_fade_mode = 1
+distance_fade_min_distance = 1.6
+distance_fade_max_distance = 5.0
+billboard_mode = 2
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="rain_mesh"]
+material = SubResource("rain_mat")
+size = Vector2(0.0045, 0.42)
+
+[sub_resource type="ParticleProcessMaterial" id="splash_proc"]
+emission_shape = 3
+emission_box_extents = Vector3(13, 0.02, 13)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.3
+gravity = Vector3(0, -9.8, 0)
+scale_min = 0.5
+scale_max = 1.2
+
+[sub_resource type="StandardMaterial3D" id="splash_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.85, 0.9, 0.95, 0.3)
+billboard_mode = 3
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="splash_mesh"]
+material = SubResource("splash_mat")
+size = Vector2(0.011, 0.011)
+
+[node name="Atmosphere" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+shadow_normal_bias = 1.2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 110.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Rain" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 7000
+lifetime = 0.75
+visibility_aabb = AABB(-20, -16, -20, 40, 24, 40)
+process_material = SubResource("rain_proc")
+draw_pass_1 = SubResource("rain_mesh")
+cast_shadow = 0
+
+[node name="Splashes" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 2200
+lifetime = 0.22
+visibility_aabb = AABB(-16, -1, -16, 32, 3, 32)
+process_material = SubResource("splash_proc")
+draw_pass_1 = SubResource("splash_mesh")
+cast_shadow = 0

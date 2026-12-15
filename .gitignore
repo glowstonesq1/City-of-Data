@@ -9,3 +9,12 @@ obj/
 /unity/Logs/
 /unity/UserSettings/
 /unity/Build*/
+
+# Godot game
+.DS_Store
+__pycache__/
+*.blend1
+game/.godot/
+build/
+art/characters/renders/
+.claude/settings.local.json

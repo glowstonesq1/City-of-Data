@@ -1,0 +1,43 @@
+{
+  "asset": "streetlamp",
+  "units": "metres",
+  "blender": "5.3.1",
+  "blender_bounds": {
+    "min": [
+      -0.2845,
+      -1.9985,
+      -0.0831
+    ],
+    "max": [
+      0.2841,
+      0.2839,
+      7.584
+    ],
+    "size": [
+      0.5685,
+      2.2824,
+      7.6671
+    ],
+    "tris": 16540
+  },
+  "godot_min": [
+    -0.2845,
+    -0.0831,
+    -0.2839
+  ],
+  "godot_max": [
+    0.2841,
+    7.584,
+    1.9985
+  ],
+  "godot_light_socket": [
+    0.0,
+    7.3431,
+    1.7412
+  ],
+  "tris_lod0": 16540,
+  "atlas_px": 2048,
+  "glb_bytes": 12573416,
+  "source": "art/props/street/streetlamp/build_streetlamp.py",
+  "license": "Original work for Mumbai Unlocked. Plate/poster lettering set in Mukta (SIL OFL 1.1)."
+}

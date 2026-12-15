@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/ground.gdshader" id="1_jfymy"]
+[ext_resource type="Texture2D" path="res://materials/cc0/withered_grass_diff.jpg" id="2_m0nap"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_diff.jpg" id="3_2pgxr"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_arm.jpg" id="4_6r74j"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="5_t43pg"]
+[ext_resource type="Texture2D" path="res://materials/cc0/withered_grass_nor_gl.jpg" id="6_ua150"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_nor_gl.jpg" id="7_2v60l"]
+
+[resource]
+resource_name = "ground_maidan"
+render_priority = 0
+shader = ExtResource("1_jfymy")
+shader_parameter/albedo_tex = ExtResource("3_2pgxr")
+shader_parameter/normal_tex = ExtResource("7_2v60l")
+shader_parameter/arm_tex = ExtResource("4_6r74j")
+shader_parameter/albedo_b = ExtResource("2_m0nap")
+shader_parameter/normal_b = ExtResource("6_ua150")
+shader_parameter/noise = ExtResource("5_t43pg")
+shader_parameter/scale_a = 0.3
+shader_parameter/scale_b = 0.35
+shader_parameter/blend_lo = 0.47
+shader_parameter/blend_hi = 0.57
+shader_parameter/tone = Color(1.05, 0.96, 0.84, 1)
+shader_parameter/puddle = 0.5

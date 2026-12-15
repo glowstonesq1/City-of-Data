@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/ground.gdshader" id="1_yl580"]
+[ext_resource type="Texture2D" path="res://materials/cc0/asphalt_01_diff.jpg" id="2_rncwt"]
+[ext_resource type="Texture2D" path="res://materials/cc0/asphalt_01_arm.jpg" id="3_v4rvl"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="4_v3yfw"]
+[ext_resource type="Texture2D" path="res://materials/cc0/asphalt_01_nor_gl.jpg" id="5_lmc61"]
+
+[resource]
+resource_name = "ground_road"
+render_priority = 0
+shader = ExtResource("1_yl580")
+shader_parameter/albedo_tex = ExtResource("2_rncwt")
+shader_parameter/normal_tex = ExtResource("5_lmc61")
+shader_parameter/arm_tex = ExtResource("3_v4rvl")
+shader_parameter/albedo_b = ExtResource("2_rncwt")
+shader_parameter/normal_b = ExtResource("5_lmc61")
+shader_parameter/noise = ExtResource("4_v3yfw")
+shader_parameter/scale_a = 0.33
+shader_parameter/scale_b = 0.11
+shader_parameter/blend_lo = 0.5
+shader_parameter/blend_hi = 0.7
+shader_parameter/tone = Color(0.66, 0.74, 0.88, 1)
+shader_parameter/puddle = 1.0

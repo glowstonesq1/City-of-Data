@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/leaf.gdshader" id="1_q8vns"]
+
+[resource]
+resource_name = "leaf_flat"
+render_priority = 0
+shader = ExtResource("1_q8vns")
+shader_parameter/cards = false

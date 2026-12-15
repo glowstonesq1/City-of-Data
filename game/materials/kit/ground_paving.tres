@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/ground.gdshader" id="1_efl5u"]
+[ext_resource type="Texture2D" path="res://materials/cc0/dirty_concrete_diff.jpg" id="2_cpfqu"]
+[ext_resource type="Texture2D" path="res://materials/cc0/rectangular_paving_diff.jpg" id="3_kg5sm"]
+[ext_resource type="Texture2D" path="res://materials/cc0/rectangular_paving_arm.jpg" id="4_ilapu"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="5_67reg"]
+[ext_resource type="Texture2D" path="res://materials/cc0/dirty_concrete_nor_gl.jpg" id="6_0j3d5"]
+[ext_resource type="Texture2D" path="res://materials/cc0/rectangular_paving_nor_gl.jpg" id="7_4qmsw"]
+
+[resource]
+resource_name = "ground_paving"
+render_priority = 0
+shader = ExtResource("1_efl5u")
+shader_parameter/albedo_tex = ExtResource("3_kg5sm")
+shader_parameter/normal_tex = ExtResource("7_4qmsw")
+shader_parameter/arm_tex = ExtResource("4_ilapu")
+shader_parameter/albedo_b = ExtResource("2_cpfqu")
+shader_parameter/normal_b = ExtResource("6_0j3d5")
+shader_parameter/noise = ExtResource("5_67reg")
+shader_parameter/scale_a = 0.4
+shader_parameter/scale_b = 0.3
+shader_parameter/blend_lo = 0.66
+shader_parameter/blend_hi = 0.69
+shader_parameter/tone = Color(1, 0.97, 0.94, 1)
+shader_parameter/puddle = 0.5

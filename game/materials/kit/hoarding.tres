@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/sign.gdshader" id="1_qddp0"]
+[ext_resource type="Texture2D" path="res://materials/signs/sign_hoardings.jpg" id="2_dxh18"]
+
+[resource]
+resource_name = "hoarding"
+render_priority = 0
+shader = ExtResource("1_qddp0")
+shader_parameter/albedo_tex = ExtResource("2_dxh18")
+shader_parameter/glow = 0.9
+shader_parameter/rotates = true

@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/ground.gdshader" id="1_hffov"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_diff.jpg" id="2_whtom"]
+[ext_resource type="Texture2D" path="res://materials/cc0/dirty_concrete_diff.jpg" id="3_mhctq"]
+[ext_resource type="Texture2D" path="res://materials/cc0/dirty_concrete_arm.jpg" id="4_u2jcw"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="5_1yb2t"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_nor_gl.jpg" id="6_oxyb8"]
+[ext_resource type="Texture2D" path="res://materials/cc0/dirty_concrete_nor_gl.jpg" id="7_dx1xg"]
+
+[resource]
+resource_name = "ground_yard"
+render_priority = 0
+shader = ExtResource("1_hffov")
+shader_parameter/albedo_tex = ExtResource("3_mhctq")
+shader_parameter/normal_tex = ExtResource("7_dx1xg")
+shader_parameter/arm_tex = ExtResource("4_u2jcw")
+shader_parameter/albedo_b = ExtResource("2_whtom")
+shader_parameter/normal_b = ExtResource("6_oxyb8")
+shader_parameter/noise = ExtResource("5_1yb2t")
+shader_parameter/scale_a = 0.3
+shader_parameter/scale_b = 0.35
+shader_parameter/blend_lo = 0.56
+shader_parameter/blend_hi = 0.62
+shader_parameter/tone = Color(0.86, 0.82, 0.76, 1)
+shader_parameter/puddle = 0.65

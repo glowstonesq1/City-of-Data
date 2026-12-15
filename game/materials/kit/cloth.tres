@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/surface_two_sided.gdshader" id="1_x3g1t"]
+[ext_resource type="Texture2D" path="res://materials/cc0/plastered_wall_diff.jpg" id="2_pvyvv"]
+[ext_resource type="Texture2D" path="res://materials/cc0/plastered_wall_arm.jpg" id="3_it5jt"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="4_5uogd"]
+[ext_resource type="Texture2D" path="res://materials/cc0/plastered_wall_nor_gl.jpg" id="5_8kdwo"]
+
+[resource]
+resource_name = "cloth"
+render_priority = 0
+shader = ExtResource("1_x3g1t")
+shader_parameter/albedo_tex = ExtResource("2_pvyvv")
+shader_parameter/normal_tex = ExtResource("5_8kdwo")
+shader_parameter/arm_tex = ExtResource("3_it5jt")
+shader_parameter/tex_mean = Vector3(0.4353, 0.3918, 0.3344)
+shader_parameter/uv_scale = 1.6
+shader_parameter/tint = 1.0
+shader_parameter/grime = 0.0
+shader_parameter/rough_mul = 1.0
+shader_parameter/metal_mul = 0.0
+shader_parameter/normal_strength = null
+shader_parameter/takes_paint = 0.0
+shader_parameter/grime_noise = ExtResource("4_5uogd")

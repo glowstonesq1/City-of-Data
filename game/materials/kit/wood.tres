@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/surface.gdshader" id="1_uaaqb"]
+[ext_resource type="Texture2D" path="res://materials/cc0/blue_painted_planks_diff.jpg" id="2_s15wd"]
+[ext_resource type="Texture2D" path="res://materials/cc0/blue_painted_planks_arm.jpg" id="3_53gvx"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="4_7w1ye"]
+[ext_resource type="Texture2D" path="res://materials/cc0/blue_painted_planks_nor_gl.jpg" id="5_mhmal"]
+
+[resource]
+resource_name = "wood"
+render_priority = 0
+shader = ExtResource("1_uaaqb")
+shader_parameter/albedo_tex = ExtResource("2_s15wd")
+shader_parameter/normal_tex = ExtResource("5_mhmal")
+shader_parameter/arm_tex = ExtResource("3_53gvx")
+shader_parameter/tex_mean = Vector3(0.098, 0.1392, 0.1436)
+shader_parameter/uv_scale = 0.6
+shader_parameter/tint = 0.92
+shader_parameter/grime = 0.45
+shader_parameter/rough_mul = 1.0
+shader_parameter/metal_mul = 0.0
+shader_parameter/normal_strength = null
+shader_parameter/takes_paint = 0.0
+shader_parameter/grime_noise = ExtResource("4_7w1ye")

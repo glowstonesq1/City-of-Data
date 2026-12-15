@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/surface.gdshader" id="1_kt8eg"]
+[ext_resource type="Texture2D" path="res://materials/cc0/damaged_plaster_diff.jpg" id="2_60jwp"]
+[ext_resource type="Texture2D" path="res://materials/cc0/damaged_plaster_arm.jpg" id="3_arekr"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="4_xdrin"]
+[ext_resource type="Texture2D" path="res://materials/cc0/damaged_plaster_nor_gl.jpg" id="5_ch8oh"]
+
+[resource]
+resource_name = "plaster_worn"
+render_priority = 0
+shader = ExtResource("1_kt8eg")
+shader_parameter/albedo_tex = ExtResource("2_60jwp")
+shader_parameter/normal_tex = ExtResource("5_ch8oh")
+shader_parameter/arm_tex = ExtResource("3_arekr")
+shader_parameter/tex_mean = Vector3(0.2995, 0.2306, 0.1744)
+shader_parameter/uv_scale = 0.3
+shader_parameter/tint = 0.15
+shader_parameter/grime = 0.6
+shader_parameter/rough_mul = 1.0
+shader_parameter/metal_mul = 0.0
+shader_parameter/normal_strength = null
+shader_parameter/takes_paint = 1.0
+shader_parameter/grime_noise = ExtResource("4_xdrin")

@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/surface.gdshader" id="1_txsso"]
+[ext_resource type="Texture2D" path="res://materials/cc0/green_metal_rust_diff.jpg" id="2_u4034"]
+[ext_resource type="Texture2D" path="res://materials/cc0/green_metal_rust_arm.jpg" id="3_ar31q"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="4_2e6vt"]
+[ext_resource type="Texture2D" path="res://materials/cc0/green_metal_rust_nor_gl.jpg" id="5_0k6hv"]
+
+[resource]
+resource_name = "metal"
+render_priority = 0
+shader = ExtResource("1_txsso")
+shader_parameter/albedo_tex = ExtResource("2_u4034")
+shader_parameter/normal_tex = ExtResource("5_0k6hv")
+shader_parameter/arm_tex = ExtResource("3_ar31q")
+shader_parameter/tex_mean = Vector3(0.0498, 0.0739, 0.0342)
+shader_parameter/uv_scale = 0.6
+shader_parameter/tint = 0.9
+shader_parameter/grime = 0.35
+shader_parameter/rough_mul = 1.0
+shader_parameter/metal_mul = 0.25
+shader_parameter/normal_strength = null
+shader_parameter/takes_paint = 0.0
+shader_parameter/grime_noise = ExtResource("4_2e6vt")

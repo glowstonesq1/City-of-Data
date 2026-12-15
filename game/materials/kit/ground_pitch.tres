@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/ground.gdshader" id="1_rjwde"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_diff.jpg" id="2_30nkd"]
+[ext_resource type="Texture2D" path="res://materials/cc0/red_dirt_mud_01_diff.jpg" id="3_jvs3i"]
+[ext_resource type="Texture2D" path="res://materials/cc0/red_dirt_mud_01_arm.jpg" id="4_uh10k"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="5_k7yls"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_nor_gl.jpg" id="6_y4wgt"]
+[ext_resource type="Texture2D" path="res://materials/cc0/red_dirt_mud_01_nor_gl.jpg" id="7_qwdiu"]
+
+[resource]
+resource_name = "ground_pitch"
+render_priority = 0
+shader = ExtResource("1_rjwde")
+shader_parameter/albedo_tex = ExtResource("3_jvs3i")
+shader_parameter/normal_tex = ExtResource("7_qwdiu")
+shader_parameter/arm_tex = ExtResource("4_uh10k")
+shader_parameter/albedo_b = ExtResource("2_30nkd")
+shader_parameter/normal_b = ExtResource("6_y4wgt")
+shader_parameter/noise = ExtResource("5_k7yls")
+shader_parameter/scale_a = 0.5
+shader_parameter/scale_b = 0.4
+shader_parameter/blend_lo = 0.62
+shader_parameter/blend_hi = 0.72
+shader_parameter/tone = Color(1.15, 1.05, 0.92, 1)
+shader_parameter/puddle = 0.7
