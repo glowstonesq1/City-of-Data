@@ -154,9 +154,11 @@ function frame(now) {
   ctx.t += sdt;
   if (ctx.mode === 'menu') {
     previewSpin += dt; const h = player.human; if (h) { h.root.rotation.y = Math.sin(previewSpin * 0.6) * 0.5; animate(h, dt, 'idle', 0, previewSpin); }
-    // full-body portrait framing: ~3.8 m from the character, shifted so they stand in the middle of the free area beside the 370 px creator panel (wide screens only)
-    const aspect = innerWidth / innerHeight, MD = 3.8, MFOV = 38, wide = innerWidth > 760, shift = wide ? (370 / innerWidth) * Math.tan(MFOV * Math.PI / 360) * aspect * MD : 0;
-    camera.position.set(-4, 1.25, -30 + MD); camera.lookAt(-4 - shift, 0.98, -30); camera.fov = MFOV; camera.aspect = aspect; camera.updateProjectionMatrix(); ctx.menuCam = true;
+    // full-body portrait framing. The creator covers part of the screen (a 370 px panel on the left, or on phones a sheet over the bottom 56%), so the camera backs off until the
+    // character fills ~80% of what is left visible, and aims so they sit in the middle of that free area.
+    const aspect = innerWidth / innerHeight, MFOV = 38, tanH = Math.tan(MFOV * Math.PI / 360), wide = innerWidth > 760, sheet = wide ? 0 : 0.56;
+    const MD = Math.max(3.8, 2.1 / (0.8 * (1 - sheet)) / (2 * tanH)), shift = wide ? (370 / innerWidth) * tanH * aspect * MD : 0;
+    camera.position.set(-4, 1.25, -30 + MD); camera.lookAt(-4 - shift, 1.0 - sheet * tanH * MD, -30); camera.fov = MFOV; camera.aspect = aspect; camera.updateProjectionMatrix(); ctx.menuCam = true;
     weather.update(dt, new THREE.Vector3(-4, 0, -29)); W.update(dt, weather.env); W.station.update(dt); ctx.systems.forEach(s => s.menu && s.menu(ctx, dt));
   } else {
     if (ctx.menuCam) { ctx.menuCam = false; camera.fov = player.fov = 58; camera.updateProjectionMatrix(); }

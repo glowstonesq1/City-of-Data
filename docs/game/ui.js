@@ -22,7 +22,8 @@ export class UI {
     setTimeout(() => { const h = $('#hint'); if (h) h.style.opacity = 0.0; }, 45000);
   }
   show(on) { this.hud.classList.toggle('hidden', !on); }
-  toast(msg, kind = '') { const t = el('div', 'toast ' + kind, msg); $('#toasts').appendChild(t); while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove(); setTimeout(() => t.remove(), 3800); }
+  /* short screens (phone landscape) show fewer toasts, so a burst never covers the character */
+  toast(msg, kind = '') { const t = el('div', 'toast ' + kind, msg); $('#toasts').appendChild(t); const cap = innerHeight < 520 ? 2 : 3; while ($('#toasts').children.length > cap) $('#toasts').firstChild.remove(); setTimeout(() => t.remove(), 3800); }
   prompt(html) { const p = $('#prompt'); if (!html) { p.classList.add('hidden'); p._h = ''; return; } if (p._h !== html) { p.innerHTML = html; p._h = html; } p.classList.remove('hidden'); }
   objective(title, sub) { const o = $('#objective'); if (!title) { o.classList.add('hidden'); return; } o.classList.remove('hidden'); const h = `<b>${title}</b>${sub ? `<small>${sub}</small>` : ''}`; if (o._h !== h) { o.innerHTML = h; o._h = h; } }
   stats(time, wx, rs) { $('#c-time').textContent = time; $('#c-wx').textContent = wx; $('#c-rs').textContent = '₹' + rs; }

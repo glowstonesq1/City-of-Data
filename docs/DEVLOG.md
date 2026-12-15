@@ -43,3 +43,9 @@
 - Vehicles: lofted bodies. A bounding-box test caught my own wheel-arch disc dipping 3.8 cm under the road.
 - Test written wrongly twice before passing: a ground-floor assertion forgot blade signs are legitimately low; fixed by naming them in the test, not loosening the bound.
 - Results: 96 Node tests, 47-step desktop playtest, 17-step touch playtest, 24 C# tests, all green. Software GL only.
+
+## Cross-device direction, six-viewport matrix
+- Wrote `tests/web/viewports.mjs` and looked at every screenshot rather than trusting a pass. Found and fixed by looking: (1) my new creator camera cropped the character to head and shoulders on a portrait phone, because the sheet covers 56% of the screen; the camera now derives its distance from the visible fraction. (2) On phone landscape the creator's customisation rows were entirely below the fold, hidden behind a tall sticky footer; compact layout for short screens, single-row chips on phones. (3) On phone landscape three stacked toasts covered about a third of the screen including the character; cap is now 2 on short screens.
+- Test discipline: the first "rows reachable" and "toast coverage" assertions did not discriminate. The toast limit survived a mutant until I tightened it from 45% to 25% on short screens (the real stack was 28-34%). Both now fail when the fix is removed. I also broke `ui.js` with a trailing `//` comment on a one-line method; the matrix timed out on page load, which is how I found it.
+- Measured, not claimed: software-GL frame rates at the six sizes are 1-15 fps and swing with pixel count and machine load; they say nothing about phones or GPUs. Draw calls 380-436, about 390-400k triangles on High at every size.
+- Not verified: physical devices, real GPUs, Safari/Firefox, thumb comfort, rotating a device mid-game.

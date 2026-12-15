@@ -46,6 +46,9 @@ The playtest drives the real page: creator, walking, jumping, wall collision, tr
 - **Desktop:** WASD, Shift, Space, E, mouse (drag or pointer lock), Esc, P phone, M map.
 - **Phones and tablets:** left thumb = floating analog stick (push to the rim to run), right side = drag to look, Jump / Use / Run buttons, Map / Phone / Pause icons, Brake / Horn / Exit while driving. Pointer events, so two thumbs work at once. The page cannot scroll or zoom while playing. Vibration is optional (Pause menu).
 - **Graphics:** Auto / High / Medium / Low (Pause menu, or `?q=low` in the URL). Auto starts from a device guess, then lowers the render scale and finally the profile if frames are slow. Static geometry is split into 96 m cells so off-screen city is not drawn. Only pixels and shadows change; gameplay never reads the profile.
+- **Camera:** over-the-shoulder third person; the character stands left of centre and the camera is pulled in by walls (spring arm), never inside a building.
+- **Look:** facade dressing (ledges, balconies, AC units, laundry, drainpipes) lives in its own batch: drawn with shadows on High, without on Medium, hidden on Low. A distant skyline shows through the fog on clear days.
+- **Checks:** `node tests/web/viewports.mjs` runs the six required sizes (1920x1080, 1365x768, 768x1024, 1024x768, 390x844, 844x390): no scroll, canvas fills the screen, the creator is reachable, HUD inside the screen without overlap, toasts never cover more than a quarter of a short screen. It also records frame rate, but that is a software renderer, so it only compares rows, not devices.
 - Tested in browser emulation only. No physical phone or tablet has been used.
 
 ## Modelled props (Sculta)

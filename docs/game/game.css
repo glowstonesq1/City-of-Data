@@ -66,7 +66,10 @@ canvas.chart{width:100%;height:170px;background:#0a1a20;border-radius:8px;displa
 .row2{display:flex;gap:8px;align-items:center;margin:8px 0}.row2 input[type=range]{flex:1;accent-color:var(--gold)}
 .pill{padding:2px 9px;border-radius:999px;background:#ffffff18;font-size:12px}
 .fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s;z-index:30}
-@media (max-width:760px){#creator .panel{width:100vw;height:56vh;align-self:flex-end;border-right:0}#creator{align-items:flex-end}#mini{width:110px;height:110px}#hint{display:none}}
+@media (max-width:760px){#creator .panel{width:100vw;height:56vh;align-self:flex-end;border-right:0}#creator{align-items:flex-end}#mini{width:110px;height:110px}#hint{display:none}#creator .sub{display:none}#creator h1{margin-bottom:10px}.arch{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.arch::-webkit-scrollbar{display:none}.arch button{flex:none}}
+/* short screens (phones in landscape): a compact creator so the customisation rows are reachable, not hidden behind a tall footer */
+@media (max-height:520px){#creator .panel{padding:10px 14px 8px}#creator h1{font-size:19px;margin-bottom:8px}#creator .sub{display:none}.arch{gap:4px;margin-bottom:6px}.arch button{padding:3px 7px;font-size:12px}#creator input.nm{margin-bottom:2px}
+#creator .btns{display:flex;flex-wrap:wrap;gap:6px;bottom:-8px;margin:0 -14px -8px;padding:6px 14px 8px}#creator .btns .cta{flex:1 1 45%;margin-top:0!important;padding:8px 6px}}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
 
 #creator .btns{position:sticky;bottom:-16px;margin:0 -22px -16px;padding:10px 22px 16px;background:linear-gradient(180deg,#0b1d2400,#0b1d24 28%)}
@@ -116,6 +119,7 @@ body.touch #objective{top:calc(max(8px,env(safe-area-inset-top)) + 38px);left:ca
 body.touch #objective small{font-size:11px}
 body.touch #toasts{top:calc(max(8px,env(safe-area-inset-top)) + 38px + min(22vmin,104px) + 8px);width:min(420px,92vw)}
 body.touch .toast{font-size:13px;padding:6px 12px}
+@media (max-height:520px){body.touch .toast{font-size:12px;padding:4px 10px}}
 body.touch #prompt{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 24vmin);font-size:14px;padding:7px 14px}
 body.touch #prompt kbd{display:none}
 body.touch #talk .hint{display:none}
