@@ -5,17 +5,22 @@ import { animate } from './character.js';
 /* Keyboard + mouse input. Pointer lock when available; drag-to-look and arrow keys as fallback (also used by the automated playtest). */
 export class Input {
   constructor(canvas) {
-    this.keys = new Set(); this.pressed = new Set(); this.dx = 0; this.dy = 0; this.drag = false; this.enabled = false; this.canvas = canvas;
+    this.keys = new Set(); this.pressed = new Set(); this.virtual = new Set(); this.stick = { x: 0, y: 0 }; this.autoRun = false; this.dx = 0; this.dy = 0; this.drag = false; this.enabled = false; this.canvas = canvas;
     addEventListener('keydown', e => { if (!this.enabled && e.code !== 'Escape') return; if (e.target.tagName === 'INPUT') return; if (!e.repeat) this.pressed.add(e.code); this.keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.code)) e.preventDefault(); });
     addEventListener('keyup', e => this.keys.delete(e.code));
-    addEventListener('blur', () => this.keys.clear());
+    addEventListener('blur', () => { this.keys.clear(); this.virtual.clear(); this.stick.x = this.stick.y = 0; });
     canvas.addEventListener('mousedown', e => { if (!this.enabled) return; this.drag = true; if (!document.pointerLockElement && canvas.requestPointerLock) { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => { }); } catch { } } });
     addEventListener('mouseup', () => { this.drag = false; });
     addEventListener('mousemove', e => { if (!this.enabled) return; if (document.pointerLockElement === canvas || this.drag) { this.dx += e.movementX; this.dy += e.movementY; } });
   }
-  down(c) { return this.keys.has(c); }
+  down(c) { return this.keys.has(c) || this.virtual.has(c); }
   hit(c) { return this.pressed.has(c); }
-  axis(neg, pos) { return (this.down(pos) ? 1 : 0) - (this.down(neg) ? 1 : 0); }
+  /** Keyboard axis, plus the touch stick on the movement keys (so every consumer of axis() gets analog input for free). */
+  axis(neg, pos) { let v = (this.down(pos) ? 1 : 0) - (this.down(neg) ? 1 : 0); if (neg === 'KeyA' && pos === 'KeyD') v += this.stick.x; else if (neg === 'KeyS' && pos === 'KeyW') v += this.stick.y; return clamp(v, -1, 1); }
+  /** On-screen buttons act like keys. They respect the same enabled flag as the keyboard, and press() gives the one-frame edge hit() needs. */
+  press(c) { if (!this.enabled && c !== 'Escape') return; this.virtual.add(c); this.pressed.add(c); }
+  release(c) { this.virtual.delete(c); }
+  look(dx, dy) { if (this.enabled) { this.dx += dx; this.dy += dy; } }
   endFrame() { this.pressed.clear(); this.dx = this.dy = 0; }
 }
 
@@ -49,12 +54,12 @@ export class Player {
   walk(dt, t, raining) {
     const I = this.input, W = this.W, locked = this.lock || this.override;
     let ix = locked ? 0 : I.axis('KeyA', 'KeyD'), iz = locked ? 0 : I.axis('KeyS', 'KeyW');
-    const sprint = !locked && (I.down('ShiftLeft') || I.down('ShiftRight'));
+    const sprint = !locked && (I.down('ShiftLeft') || I.down('ShiftRight') || I.autoRun);
     // camera-relative: forward = away from camera
     const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw), rx = -fz, rz = fx;
     let mx = fx * iz + rx * ix, mz = fz * iz + rz * ix; // right = (-fz, fx): facing north (-z) right is east (+x)
     const len = Math.hypot(mx, mz);
-    const target = len > 0.01 ? (sprint ? RUN : WALK) : 0;
+    const target = len > 0.01 ? (sprint ? RUN : WALK) * Math.min(1, len) : 0;   // a half-pushed stick walks at half speed; keys always give len >= 1
     if (len > 0.01) { mx /= len; mz /= len; }
     const acc = this.grounded ? 14 : 5;
     const tvx = mx * target, tvz = mz * target;

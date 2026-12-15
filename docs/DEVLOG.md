@@ -22,3 +22,10 @@
 - First full run: 38/42. The unmodified baseline also failed the same three steps on this machine (37/40), so it was wall-clock sensitivity, not the change. Fixed in the tests (simulated time, peak speed). Final: 42/42, zero console errors, 71 Node tests, 24 C# tests.
 - My own new step first tripped the session-wide console check with a deliberate 404; moved that check to a Node test.
 
+## Cross-device direction, increments 1 and 2
+- Ran the existing game at six viewports first. Findings: no touch support at all, HUD overlaps on phones, ~790k triangles from every viewpoint.
+- Increment 1 (performance): spatial cells, graphics profiles, lighter NPCs. Cell-size experiment: 48 m gave fewer triangles but 1000 draw calls; 96 m chosen.
+- Increment 2 (controls): touch layer, analog input, responsive HUD. Bugs found by running it, not reading it: Horn button visible while walking (CSS specificity: `#touch button` beat `#t-horn`), top buttons overlapping the clock on portrait phones, objective colliding with toasts in landscape, 40 px targets, and my own test standing next to nothing interactive (`anchors.vendor` does not exist) and reading the highlight before a frame had run.
+- Mutation checks: 6 of 7 touch mutants caught first time; the survivor (horn visible when walking) led to a new assertion. All touch-maths and quality mutants caught.
+- Results: 85 Node tests, 45-step desktop playtest, 17-step touch playtest, all green; emulation only.
+

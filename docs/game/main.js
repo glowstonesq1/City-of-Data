@@ -9,6 +9,7 @@ import { loadSave, writeSave, clearSave, freshState } from './save.js';
 import { makeRng, clamp, dist2 } from './util.js';
 import { initSystems } from './systems.js';
 import { loadModels } from './models.js';
+import { initTouch } from './touch.js';
 import { PROFILES, ORDER, detectProfile, DynRes, pixelRatioFor, parseSetting } from './quality.js';
 
 const canvas = document.getElementById('view');
@@ -69,7 +70,7 @@ async function begin(state) {
   if (!state.pos) { player.yaw = Math.PI; player.facing = 0; }
   ctx.systems.forEach(s => s.onStart && s.onStart(ctx));
   await ui.fadeTo(0, 600);
-  if (!state.seen.welcome) { state.seen.welcome = 1; ui.toast('Evening rush at the station. Click the screen to look with the mouse (arrow keys work too). Nothing is compulsory.'); }
+  if (!state.seen.welcome) { state.seen.welcome = 1; ui.toast('Evening rush at the station. ' + (ctx.touch.on ? 'Move with the left thumb, drag the right side of the screen to look. Nothing is compulsory.' : 'Click the screen to look with the mouse (arrow keys work too). Nothing is compulsory.') + ''); }
   ctx.save();
 }
 
@@ -78,10 +79,10 @@ function openPause() {
   if (ctx.mode !== 'play') return; ctx.mode = 'paused'; input.enabled = false; if (document.pointerLockElement) document.exitPointerLock();
   const s = ui.modal(`<h2>Paused</h2><p class="small">Your game is saved automatically on this device only.</p><div class="menu">
     <button data-a="resume">Resume</button><button data-a="phone">Open phone / journal</button><button data-a="mute">${sound.muted ? 'Sound: off — turn on' : 'Sound: on — turn off'}</button>
-    <button data-a="gfx">Graphics: ${ctx.setting === 'auto' ? 'Auto (' + ctx.profile.id + ')' : ctx.setting} — change</button><button data-a="save">Save now</button><button data-a="menu">Main menu</button></div>`, 'pause');
+    <button data-a="gfx">Graphics: ${ctx.setting === 'auto' ? 'Auto (' + ctx.profile.id + ')' : ctx.setting} — change</button>${ctx.touch.on && navigator.vibrate ? `<button data-a="haptic">Vibration: ${ctx.touch.haptics ? 'on — turn off' : 'off — turn on'}</button>` : ''}<button data-a="save">Save now</button><button data-a="menu">Main menu</button></div>`, 'pause');
   s.onclick = e => { const a = e.target.dataset && e.target.dataset.a; if (!a) return; sound.click();
     if (a === 'resume') resume(); if (a === 'phone') { ui.close('pause'); ctx.openPhone(); } if (a === 'mute') { sound.setMuted(!sound.muted); openPauseRefresh(); }
-    if (a === 'gfx') { setQuality(nextSetting(ctx.setting), true); openPauseRefresh(); } if (a === 'save') { ctx.save(); ui.toast('Saved.', 'good'); } if (a === 'menu') { ctx.save(); location.reload(); } };
+    if (a === 'gfx') { setQuality(nextSetting(ctx.setting), true); openPauseRefresh(); } if (a === 'haptic') { ctx.touch.hapticsOn(!ctx.touch.haptics); try { localStorage.setItem('cityofdata.haptics', ctx.touch.haptics ? '1' : '0'); } catch { } openPauseRefresh(); } if (a === 'save') { ctx.save(); ui.toast('Saved.', 'good'); } if (a === 'menu') { ctx.save(); location.reload(); } };
   ctx.save();
 }
 function openPauseRefresh() { ui.close('pause'); ctx.mode = 'play'; openPause(); }
@@ -117,7 +118,7 @@ const nowActive = { cur: null };
 function pickInteract() {
   let best = null, bs = 1e9; const px = player.pos.x, pz = player.pos.z;
   for (const it of ctx.interact) { const d = Math.hypot(it.x - px, it.z - pz); if (d > (it.r || 2.4)) continue; if (it.y !== undefined && Math.abs(it.y - player.pos.y) > 3) continue; const s = d - (it.prio || 0); if (s < bs) { bs = s; best = it; } }
-  nowActive.cur = best;
+  nowActive.cur = best; ctx.best = best;
   ui.prompt(best ? `<kbd>E</kbd> ${best.label}` : null);
   if (best && input.hit('KeyE') && !player.lock) { sound.click(); best.act(ctx); }
 }
@@ -158,6 +159,7 @@ function frame(now) {
     if (camera.fov !== 58) { camera.fov = 58; camera.updateProjectionMatrix(); }
     ctx.interact.length = 0; ctx.markers.length = 0;
     if (sdt > 0) stepWorld(sdt);
+    ctx.touch.update();
     if (ctx.mode === 'play') pickInteract();
     if (ctx.mode === 'wardrobe') { const p = player.pos, off = innerWidth > 760 ? 0.9 : 0; player.facing = Math.PI; camera.position.set(p.x + 0.5, p.y + 1.45, p.z - 3.4); camera.lookAt(p.x + off, p.y + 1.25, p.z); }
     ui.stats(ctx.timeLabel ? ctx.timeLabel() : weather.hourStr(), wxWord(weather.rain), ctx.state.rupees);
@@ -181,5 +183,6 @@ addEventListener('beforeunload', () => ctx.save());
 addEventListener('pointerdown', () => { if (ctx.mode !== 'menu') sound.start(); }, { once: false });
 
 initSystems(ctx);
+initTouch(ctx); ctx.touch.hapticsOn(localStorage.getItem('cityofdata.haptics') !== '0');
 openStart();
 renderer.setAnimationLoop(frame);

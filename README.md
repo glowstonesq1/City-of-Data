@@ -35,11 +35,18 @@ In the auto-rickshaw: `W/S` throttle and brake, `A/D` steer, `Space` handbrake, 
 
 ## Tests
 ```bash
-node --test tests/web/*.test.js          # 71 tests: routing, regression, traffic safety, economy, story, jobs, transit, save migration, GLB model loading (+ Mission 2 parity)
+node --test tests/web/*.test.js          # 85 tests: routing, regression, traffic safety, economy, story, jobs, transit, save migration, GLB model loading, graphics profiles, touch maths (+ Mission 2 parity)
 dotnet test -c Release                   # 24 C# core tests (mission schema, RouteSolver, VendorBias)
-NODE_PATH=$(npm root -g) node tests/web/playtest.mjs   # 42-step browser playtest; needs playwright + Chromium. Run it alone: other suites in parallel starve it
+NODE_PATH=$(npm root -g) node tests/web/playtest.mjs   # 45-step desktop playtest; needs playwright + Chromium. Run it alone: other suites in parallel starve it
+NODE_PATH=$(npm root -g) node tests/web/touch.playtest.mjs   # 17-step emulated phone/tablet run: real multi-touch, HUD overlap checks at 4 device sizes
 ```
 The playtest drives the real page: creator, walking, jumping, wall collision, traffic and pedestrians, driving the auto, all three activities, wardrobe, save/continue, story dialogue, jobs, a business day, sleeping, the estate office, transit, a v1→v2 save migration, console errors.
+
+## Devices and graphics
+- **Desktop:** WASD, Shift, Space, E, mouse (drag or pointer lock), Esc, P phone, M map.
+- **Phones and tablets:** left thumb = floating analog stick (push to the rim to run), right side = drag to look, Jump / Use / Run buttons, Map / Phone / Pause icons, Brake / Horn / Exit while driving. Pointer events, so two thumbs work at once. The page cannot scroll or zoom while playing. Vibration is optional (Pause menu).
+- **Graphics:** Auto / High / Medium / Low (Pause menu, or `?q=low` in the URL). Auto starts from a device guess, then lowers the render scale and finally the profile if frames are slow. Static geometry is split into 96 m cells so off-screen city is not drawn. Only pixels and shadows change; gameplay never reads the profile.
+- Tested in browser emulation only. No physical phone or tablet has been used.
 
 ## Modelled props (Sculta)
 Hard-surface props are written as text in `assets/models/*.sculta` and built to `docs/assets/*.glb` with [Sculta](https://github.com/wrong-nebula/sculta) (`node scripts/build-models.mjs`; needs `sculta` on PATH or network for `npx sculta-3d`). The GLBs are committed, so playing the game needs nothing extra. At boot `docs/game/models.js` loads them with the vendored `GLTFLoader` and bakes them into the city's merged vertex-coloured batches. If a GLB fails to load, the old procedural version is used. Only the Sagar Kinara lighthouse is modelled so far.
