@@ -40,7 +40,7 @@ export function initNPCs(ctx) {
 
   /* ---------------- base NPC ---------------- */
   function make(look, name, role, x, z, y = 0) {
-    const h = buildHumanoid(look); h.root.position.set(x, y, z); scene.add(h.root);
+    const h = buildHumanoid(look, 0.6);   // NPCs are seen at street distance: ~40% of the hero's triangles h.root.position.set(x, y, z); scene.add(h.root);
     const n = { id: uid++, h, name, role, x, z, y, facing: Math.random() * 6, speed: 0, state: 'idle', anim: 'idle', vx: 0, vz: 0, path: null, pi: 0, wait: 0, lateral: (rng() - 0.5) * 1.4, hidden: false, t: Math.random() * 10, line: 0, nextBark: 6 + Math.random() * 10, r: 0.3, shelter: null, scare: 0 };
     npcs.push(n); return n;
   }

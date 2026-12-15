@@ -50,12 +50,14 @@ export function randomLook(rng, over = {}) {
 
 /* ---------- Geometry helpers ---------- */
 const C = hex => new THREE.Color(hex);
+/* Tessellation scale for the humanoid being built: 1 for the player and the creator preview, lower for NPCs, which are seen at street distance (see buildHumanoid). */
+let LOD = 1; const sg = n => Math.max(5, Math.round(n * LOD));
 function geo(g, color, { p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1] } = {}) {
   const m = new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), new THREE.Vector3(...s));
   g.applyMatrix4(m); return paint(g, color);
 }
-const sphere = (r, color, o) => geo(new THREE.SphereGeometry(r, 14, 10), color, o);
-const cyl = (rt, rb, h, color, o, seg = 12) => geo(new THREE.CylinderGeometry(rt, rb, h, seg), color, o);
+const sphere = (r, color, o) => geo(new THREE.SphereGeometry(r, sg(14), sg(10)), color, o);
+const cyl = (rt, rb, h, color, o, seg = 12) => geo(new THREE.CylinderGeometry(rt, rb, h, sg(seg)), color, o);
 const box = (w, h, d, color, o) => geo(new THREE.BoxGeometry(w, h, d), color, o);
 const merge = list => mergeGeometries(list.map(g => g.index ? g : g.toNonIndexed()), false);
 
@@ -73,7 +75,10 @@ let matPlaid = null;
 const getPlaid = () => matPlaid || (matPlaid = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, map: plaid() }));
 
 /* ---------- Humanoid ---------- */
-export function buildHumanoid(look) {
+export function buildHumanoid(look, detail = 1) {
+  const prev = LOD; LOD = detail; try { return buildHumanoidInner(look); } finally { LOD = prev; }
+}
+function buildHumanoidInner(look) {
   const skin = C(OPT.skin[look.skin]), hair = C(OPT.hairColor[look.hairColor]);
   const topC = C(OPT.palette[look.topColor]), botC = C(OPT.palette[look.bottomColor]);
   const accC = C(OPT.palette[(look.topColor + 5) % 12]);
@@ -112,7 +117,7 @@ export function buildHumanoid(look) {
   hd.push(box(0.045, 0.008, 0.01, '#7a2b2b', { p: [0, hy - 0.06, 0.122] }));                          // mouth
   hd.push(sphere(0.026, skin, { p: [-0.125, hy, 0], s: [0.5, 1, 0.8] }), sphere(0.026, skin, { p: [0.125, hy, 0], s: [0.5, 1, 0.8] }));
   const hs = OPT.hairStyle[look.hairStyle];
-  const cap = (r = 0.136, ph = 0.58) => geo(new THREE.SphereGeometry(r, 18, 12, 0, Math.PI * 2, 0, Math.PI * ph), hair, { p: [0, hy + 0.015, -0.014], r: [-0.5, 0, 0], s: [1.01, 1.1, 1.06] });
+  const cap = (r = 0.136, ph = 0.58) => geo(new THREE.SphereGeometry(r, sg(18), sg(12), 0, Math.PI * 2, 0, Math.PI * ph), hair, { p: [0, hy + 0.015, -0.014], r: [-0.5, 0, 0], s: [1.01, 1.1, 1.06] });
   if (hs === 'Short' || hs === 'Side part' || hs === 'Topi') hd.push(cap(0.135, hs === 'Topi' ? 0.5 : 0.58));
   if (hs === 'Side part') hd.push(sphere(0.06, hair, { p: [0.07, hy + 0.12, 0.05], s: [1.1, 0.6, 1] }));
   if (hs === 'Long') { hd.push(cap(0.138, 0.62)); hd.push(cyl(0.115, 0.09, 0.38, hair, { p: [0, hy - 0.12, -0.07] })); }
@@ -125,13 +130,13 @@ export function buildHumanoid(look) {
     if (look.acc === 2 && hs !== 'Topi') hd.push(box(0.16, 0.012, 0.11, col, { p: [0, hy + 0.09, 0.13] }));
   }
   const fn = OPT.facial[look.facial], dark = hair.clone().lerp(C('#111111'), 0.25);
-  if (fn === 'Stubble') hd.push(geo(new THREE.SphereGeometry(0.127, 14, 8, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.35), skin.clone().multiplyScalar(0.72), { p: [0, hy, 0.004], s: [1, 1.1, 1.02] }));
+  if (fn === 'Stubble') hd.push(geo(new THREE.SphereGeometry(0.127, sg(14), sg(8), 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.35), skin.clone().multiplyScalar(0.72), { p: [0, hy, 0.004], s: [1, 1.1, 1.02] }));
   if (fn === 'Moustache') hd.push(box(0.09, 0.017, 0.02, dark, { p: [0, hy - 0.042, 0.127] }));
   if (fn === 'Big moustache') {
     hd.push(box(0.1, 0.024, 0.026, dark, { p: [0, hy - 0.04, 0.128] }));
     hd.push(box(0.06, 0.02, 0.022, dark, { p: [-0.075, hy - 0.03, 0.12], r: [0, 0.3, 0.45] }), box(0.06, 0.02, 0.022, dark, { p: [0.075, hy - 0.03, 0.12], r: [0, -0.3, -0.45] }));
   }
-  if (fn === 'Beard') { hd.push(geo(new THREE.SphereGeometry(0.133, 14, 8, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.4), dark, { p: [0, hy - 0.005, 0.006], s: [1.02, 1.12, 1.05] })); hd.push(box(0.09, 0.017, 0.02, dark, { p: [0, hy - 0.042, 0.13] })); }
+  if (fn === 'Beard') { hd.push(geo(new THREE.SphereGeometry(0.133, sg(14), sg(8), 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.4), dark, { p: [0, hy - 0.005, 0.006], s: [1.02, 1.12, 1.05] })); hd.push(box(0.09, 0.017, 0.02, dark, { p: [0, hy - 0.042, 0.13] })); }
   if (look.acc === 1) {
     const gl = '#232323';
     hd.push(geo(new THREE.TorusGeometry(0.037, 0.005, 6, 16), gl, { p: [-0.047, hy + 0.025, 0.135] }), geo(new THREE.TorusGeometry(0.037, 0.005, 6, 16), gl, { p: [0.047, hy + 0.025, 0.135] }), box(0.03, 0.005, 0.005, gl, { p: [0, hy + 0.03, 0.137] }));

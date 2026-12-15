@@ -9,10 +9,11 @@ import { loadSave, writeSave, clearSave, freshState } from './save.js';
 import { makeRng, clamp, dist2 } from './util.js';
 import { initSystems } from './systems.js';
 import { loadModels } from './models.js';
+import { PROFILES, ORDER, detectProfile, DynRes, pixelRatioFor, parseSetting } from './quality.js';
 
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
@@ -77,19 +78,34 @@ function openPause() {
   if (ctx.mode !== 'play') return; ctx.mode = 'paused'; input.enabled = false; if (document.pointerLockElement) document.exitPointerLock();
   const s = ui.modal(`<h2>Paused</h2><p class="small">Your game is saved automatically on this device only.</p><div class="menu">
     <button data-a="resume">Resume</button><button data-a="phone">Open phone / journal</button><button data-a="mute">${sound.muted ? 'Sound: off — turn on' : 'Sound: on — turn off'}</button>
-    <button data-a="gfx">Graphics: ${ctx.quality === 'high' ? 'full — switch to fast' : 'fast — switch to full'}</button><button data-a="save">Save now</button><button data-a="menu">Main menu</button></div>`, 'pause');
+    <button data-a="gfx">Graphics: ${ctx.setting === 'auto' ? 'Auto (' + ctx.profile.id + ')' : ctx.setting} — change</button><button data-a="save">Save now</button><button data-a="menu">Main menu</button></div>`, 'pause');
   s.onclick = e => { const a = e.target.dataset && e.target.dataset.a; if (!a) return; sound.click();
     if (a === 'resume') resume(); if (a === 'phone') { ui.close('pause'); ctx.openPhone(); } if (a === 'mute') { sound.setMuted(!sound.muted); openPauseRefresh(); }
-    if (a === 'gfx') { setQuality(ctx.quality === 'high' ? 'fast' : 'high'); openPauseRefresh(); } if (a === 'save') { ctx.save(); ui.toast('Saved.', 'good'); } if (a === 'menu') { ctx.save(); location.reload(); } };
+    if (a === 'gfx') { setQuality(nextSetting(ctx.setting), true); openPauseRefresh(); } if (a === 'save') { ctx.save(); ui.toast('Saved.', 'good'); } if (a === 'menu') { ctx.save(); location.reload(); } };
   ctx.save();
 }
 function openPauseRefresh() { ui.close('pause'); ctx.mode = 'play'; openPause(); }
 function resume() { ui.closeAll(); ctx.mode = 'play'; input.enabled = true; }
 ctx.resume = resume; ctx.openPause = openPause;
-/* graphics: 'high' = shadows + full pixel ratio; 'fast' = no shadows, pixel ratio 1 (auto-selected on slow machines) */
-ctx.quality = 'high';
-function setQuality(q, auto) { ctx.quality = q; weather.sun.castShadow = q === 'high'; renderer.setPixelRatio(q === 'high' ? Math.min(devicePixelRatio, 2) : 1); resize(); if (auto) ui.toast('Switched to fast graphics for smoother play. Change it any time in Pause.'); }
-ctx.setQuality = setQuality;
+/* ---------------- graphics profiles ----------------
+   Setting = what the player chose: auto | high | medium | low (saved; ?q= overrides it, which the tests use for repeatable pictures).
+   Auto starts from the device guess (quality.js) and then adapts to the measured frame time: render scale first, a lower profile last.
+   Only pixels and shadows change. Simulation, collisions and NPCs do not read the profile. */
+const coarse = matchMedia('(pointer: coarse)').matches;
+const deviceGuess = () => detectProfile({ touch: coarse, dpr: devicePixelRatio, cores: navigator.hardwareConcurrency || 4, memoryGB: navigator.deviceMemory || 4, width: innerWidth, height: innerHeight });
+let setting = parseSetting(new URLSearchParams(location.search).get('q') || localStorage.getItem('cityofdata.q'));
+const dyn = new DynRes(PROFILES.high);
+function applyProfile(id) {
+  const p = PROFILES[id], sh = weather.sun.shadow, sc = sh.camera;
+  ctx.profile = p; ctx.quality = id; dyn.set(p);
+  weather.sun.castShadow = p.shadowHalf > 0;
+  if (p.shadowHalf > 0) { sc.left = sc.bottom = -p.shadowHalf; sc.right = sc.top = p.shadowHalf; sc.updateProjectionMatrix(); if (sh.mapSize.x !== p.shadowMap) { sh.mapSize.set(p.shadowMap, p.shadowMap); if (sh.map) { sh.map.dispose(); sh.map = null; } } }
+  applyRes();
+}
+function applyRes() { renderer.setPixelRatio(pixelRatioFor(ctx.profile, devicePixelRatio, ctx.setting === 'auto' ? dyn.scale : 1)); resize(); }
+function setQuality(s, silent) { ctx.setting = setting = parseSetting(s); try { localStorage.setItem('cityofdata.q', setting); } catch { } applyProfile(setting === 'auto' ? deviceGuess() : setting); if (!silent) ui.toast('Graphics: ' + (setting === 'auto' ? 'Auto (' + ctx.profile.id + ')' : setting)); }
+ctx.setQuality = setQuality; ctx.setting = setting; ctx.dyn = dyn; setQuality(setting, true);
+const nextSetting = s => ({ auto: 'high', high: 'medium', medium: 'low', low: 'auto' }[s]);
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && ctx.mode === 'play' && !ctx.suppressPause) setTimeout(() => { if (ctx.mode === 'play' && !document.pointerLockElement && ctx.lockWasOn) openPause(); }, 30); ctx.lockWasOn = !!document.pointerLockElement; });
 addEventListener('keydown', e => {
   if (e.code === 'Escape') { if (ctx.mode === 'play') openPause(); else if (ctx.mode === 'paused' || ctx.mode === 'phone' || ctx.mode === 'ui') resume(); else if (ctx.mode === 'wardrobe') ctx.closeWardrobe && ctx.closeWardrobe(); }
@@ -131,7 +147,7 @@ const wxWord = r => r < 0.08 ? 'Dry' : r < 0.3 ? 'Drizzle' : r < 0.65 ? 'Rain' :
 let last = performance.now(), autosave = 0, frames = 0, slow = 0, probe = 0;
 Object.assign(window, { __game: { THREE, scene, camera, W, weather, renderer, ctx, player, ui, sound, input, begin, openStart, freshState, ARCHETYPES, fastForward } });
 function frame(now) {
-  let dt = Math.min(0.05, (now - last) / 1000); last = now; frames++;
+  const rawMs = now - last; let dt = Math.min(0.05, rawMs / 1000); last = now; frames++;
   const sdt = ctx.mode === 'paused' || ctx.mode === 'phone' || ctx.mode === 'ui' ? 0 : dt; // world pauses while a menu is open
   ctx.t += sdt;
   if (ctx.mode === 'menu') {
@@ -149,7 +165,11 @@ function frame(now) {
     projectBubbles(sdt);
     const ns = W.station.nearestTrainSpeed(player.pos.x, player.pos.z);
     sound.update(weather.rain, clamp(1 - Math.abs(player.pos.z - 40) / 60, 0, 1) * 0.7 + clamp(1 - Math.abs(player.pos.z + 14) / 30, 0, 1) * 0.7, clamp(1 - ns.dist / 70, 0, 1) * clamp(ns.speed / 10, 0, 1));
-    if (probe < 8 && ctx.mode === 'play') { probe += dt; if (dt >= 0.045) slow++; if (probe >= 8 && slow > 70 && ctx.quality === 'high') setQuality('fast', true); }
+    if (ctx.setting === 'auto' && ctx.mode === 'play') {
+      const before = dyn.scale; dyn.update(rawMs);
+      if (dyn.dropProfile) { const i = ORDER.indexOf(ctx.profile.id); if (i < ORDER.length - 1) { applyProfile(ORDER[i + 1]); ui.toast('Graphics lowered to ' + ctx.profile.id + ' for smoother play. Change it in Pause.'); } }
+      else if (dyn.scale !== before) applyRes();
+    }
     autosave += dt; if (autosave > 15) { autosave = 0; ctx.save(); }
   }
   input.endFrame();

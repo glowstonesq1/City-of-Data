@@ -146,6 +146,20 @@ await step('modelled props: the Sculta lighthouse GLB loaded, and stands on its 
   const r = await ev(async () => { const W = __game.W, lh = W.models.lighthouse, c = W.colliders.find(c => c.tag === 'lighthouse'); return { loaded: !!lh, parts: lh && lh.parts.length, h: lh && lh.size[1], coll: !!c, glow: lh && lh.parts.filter(p => p.glow).length }; });
   assert.ok(r.loaded && r.parts === 9 && Math.abs(r.h - 18.1) < 0.1 && r.coll && r.glow === 1, JSON.stringify(r));
   /* the missing-file fallback is a Node test (models.test.js): a deliberate 404 here would trip the session-wide console check */ });
+await step('culling: looking out to sea draws far fewer triangles than the busiest street (static geometry is split into spatial cells)', async () => {
+  const draw = async (x, z, yaw) => ev(async ([x, z, yaw]) => { const G = __game; G.player.teleport(x, z); G.player.yaw = yaw; await new Promise(r => setTimeout(r, 1500)); G.renderer.info.autoReset = false; G.renderer.info.reset(); G.renderer.render(G.scene, G.camera); const i = G.renderer.info.render; G.renderer.info.autoReset = true; return { tris: i.triangles, calls: i.calls }; }, [x, z, yaw]);
+  const street = await draw(0, 20, Math.PI), sea = await draw(0, 300, Math.PI);
+  assert.ok(sea.tris < street.tris * 0.6, `sea ${sea.tris} vs street ${street.tris}`); });
+await step('graphics profiles: low removes shadows and cuts triangles; medium shrinks the shadow box; the choice is saved', async () => {
+  const at = async q => ev(async q => { const G = __game; G.ctx.setQuality(q, true); G.player.teleport(0, 20); G.player.yaw = Math.PI; await new Promise(r => setTimeout(r, 1500)); G.renderer.info.autoReset = false; G.renderer.info.reset(); G.renderer.render(G.scene, G.camera); const t = G.renderer.info.render.triangles; G.renderer.info.autoReset = true; return { t, sh: G.weather.sun.castShadow, half: G.weather.sun.shadow.camera.right, id: G.ctx.profile.id, saved: localStorage.getItem('cityofdata.q') }; }, q);
+  const hi = await at('high'), md = await at('medium'), lo = await at('low');
+  assert.ok(hi.sh && hi.half === 55 && md.sh && md.half === 38 && !lo.sh, JSON.stringify([hi, md, lo]));
+  assert.ok(lo.t < hi.t * 0.7, `low ${lo.t} vs high ${hi.t}`); assert.equal(lo.saved, 'low'); await ev(() => { __game.ctx.setQuality('high', true); }); });
+await step('auto graphics adapts to a slow device: render scale drops, and a lower profile follows if that is not enough', async () => {
+  await ev(() => { __game.ctx.setQuality('auto', true); });
+  const ok = await until(() => __game.ctx.dyn.scale < 1 || __game.ctx.profile.id !== 'high', 40000);
+  const r = await ev(() => ({ scale: __game.ctx.dyn.scale, id: __game.ctx.profile.id, pr: __game.renderer.getPixelRatio() })); await ev(() => { __game.ctx.setQuality('high', true); localStorage.removeItem('cityofdata.q'); });
+  assert.ok(ok, JSON.stringify(r)); });
 await step('WebGL context loss and restore: the city is still drawn afterwards (three.js skill check)', async () => {
   const ok = await ev(async () => { const r = __game.renderer, ext = r.getContext().getExtension('WEBGL_lose_context'); if (!ext) return 'no-ext';
     const once = n => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('missing ' + n)), 8000); r.domElement.addEventListener(n, () => { clearTimeout(t); res(); }, { once: true }); });

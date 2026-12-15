@@ -27,13 +27,21 @@ class Batches {
     if (geo.attributes.uv1) geo.deleteAttribute('uv1');
     let b = this.map.get(mat); if (!b) this.map.set(mat, b = []); b.push(geo);
   }
-  flush() {
-    const out = [];
+  /* One mesh per (material, CELL x CELL m ground cell). A single mesh per material had a bounding sphere around the whole city, so
+     frustum culling could never reject it and every frame drew all ~800k triangles wherever you looked. Geometry goes to the cell
+     holding its bounding-box centre; very large pieces (ground planes) simply land in one cell with a big sphere and stay visible. */
+  flush(CELL = 96) {
+    const out = [], box = new THREE.Box3(), c = new THREE.Vector3();
     for (const [mat, list] of this.map) {
-      const anyFlat = list.some(x => !x.index), g = mergeGeometries(list.map(x => anyFlat && x.index ? x.toNonIndexed() : x), false);
-      if (!g) { console.warn('merge failed', mat.name); continue; }
-      const m = new THREE.Mesh(g, mat); m.castShadow = mat.userData.noShadow ? false : true; m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix();
-      this.scene.add(m); out.push(m);
+      const cells = new Map();
+      for (const g of list) { g.computeBoundingBox(); box.copy(g.boundingBox).getCenter(c); const key = Math.floor(c.x / CELL) + ',' + Math.floor(c.z / CELL); let a = cells.get(key); if (!a) cells.set(key, a = []); a.push(g); }
+      for (const part of cells.values()) {
+        const anyFlat = part.some(x => !x.index), g = mergeGeometries(part.map(x => anyFlat && x.index ? x.toNonIndexed() : x), false);
+        if (!g) { console.warn('merge failed', mat.name); continue; }
+        g.computeBoundingSphere();
+        const m = new THREE.Mesh(g, mat); m.castShadow = mat.userData.noShadow ? false : true; m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix();
+        this.scene.add(m); out.push(m);
+      }
     }
     this.map.clear(); return out;
   }
