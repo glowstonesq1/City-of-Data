@@ -6,7 +6,7 @@ An open-world game about living in Mumbai. Twelve people, nine neighbourhoods, o
 stock a shop before the rain with Prakash Kaka, or ignore all of them and eat a vada pav on a terrace. Some of what you run into quietly works on
 real algorithms, and the in-game phone explains them if you ask.
 
-This is an early preview. The browser version downloads about 125 MB the first time and needs WebGL 2. It has been played in Chrome on a Mac and at
+This is an early preview. The browser version downloads about 100 MB the first time and needs WebGL 2. It has been played in Chrome on a Mac and at
 phone size in Chrome's emulator; it has not been tried on a physical phone yet.
 
 ## Controls

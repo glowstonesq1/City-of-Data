@@ -20,7 +20,7 @@ Branch `main`. Live at https://glowstonesq1.github.io/City-of-Data/. `godot --pa
 | Original four jobs | `--missions` | pass |
 | Routines by hour, notes, bus, joyride, drains, terrace, photo, sleep | `--missions --street` | pass |
 | Phone and tablet shapes, both ways up, touch kabaddi | `--touch --uitest` | pass. **Simulated touches in a window on a Mac** |
-| Web build | Chrome on the Mac, desktop and phone-sized, real key presses: title, walking, talking | runs at 60 fps. Stories not played through in a browser |
+| Web build | Chrome on the Mac, desktop and phone-sized, real key presses: title, walking, talking | runs at 60 fps, checked on the live public link. First load 40 s on this connection. Stories not played through in a browser |
 
 ## Not checked
 Any physical phone or tablet. A gamepad. Windows, Linux, Android, iOS. Safari or Firefox. Whether the stories are fun, clear and well paced for a person
@@ -30,7 +30,7 @@ playing at normal speed. How a teenager who has been harassed would feel about I
 - Nine stories. Expanded character creator. Trains cannot be boarded. Interiors beyond shopfronts.
 - Story dialogue, notes and journal are English only. Menus are in English, Hindi and Marathi.
 - Helpline numbers in Ira's story: left out until confirmed with an official source.
-- Web download is about 126 MB (was about 370). Still heavy for mobile data.
+- Web download is about 102 MB compressed (game data was 336 MB, now 94.5). Still heavy for mobile data.
 
 ## Performance (Apple M6, 1600x900, high)
 Mostly 46 to 60 fps in play; lowest seen 42.
