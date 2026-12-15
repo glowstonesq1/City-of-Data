@@ -6,7 +6,6 @@ const KERB := Vector3(39.6, 0.17, -5.9)
 
 var shop := KiranaSim.new()
 var book := {}
-var _busy_counter := 0
 
 
 func _init() -> void:

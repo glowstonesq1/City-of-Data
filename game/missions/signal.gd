@@ -87,5 +87,6 @@ func _practise(yours: float) -> void:
 		pick = 1 + await hud.ask("Havaldar Shinde", "Good question. It counts cars. It does not count Aaji with two bags. That is why I am still standing here with a whistle.", ["Then both of you, together.", "Keep the old timer."])
 	world.use_learned_signal = pick == 1
 	Game.warm("shinde", 0.35)
+	Game.city.mark("used_signal")
 	Game.earn(80, "Traffic duty")
 	finish({"yours": yours, "timer": timer, "learned": learned})

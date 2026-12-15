@@ -78,6 +78,19 @@ func _run() -> void:
 		var out := get_tree().current_scene.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return not view.grow(1.0).encloses(b.get_global_rect()))
 		print("CHECK %s title buttons all reachable %s %s" % [s[0], out.is_empty(), out.map(func(b: Button) -> String: return b.text)])
 		await shot("title_" + s[0])
+	DirAccess.remove_absolute(Game.save_path)
+	for saved: bool in [false, true]:
+		if saved:
+			Game.save_game()
+		get_tree().reload_current_scene()
+		await wait(1.6)
+		var names := get_tree().current_scene.find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
+		print("CHECK title offers %s %s" % ["to carry on" if saved else "to begin", (Words.t("continue") in names and Words.t("new_game") in names and Words.t("play") not in names) if saved else (Words.t("play") in names and Words.t("new_game") not in names)])
+		if saved:
+			var again: Button = get_tree().current_scene.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == Words.t("new_game"))[0]
+			again.pressed.emit()
+			await wait(0.2)
+			print("CHECK starting over asks first ", again.text == Words.t("sure") and again.is_inside_tree())
 	get_tree().current_scene._go(false)
 	await wait(2.5)
 	var p := Game.player as Player
@@ -106,6 +119,7 @@ func _run() -> void:
 				await shot(s[0] + "_story")
 			world.phone.toggle()
 		await wait(0.2)
+	await _questions(world, p)
 	win.size = Vector2i(720, 1560)
 	await wait(0.5)
 	var m := KabaddiMatch.new()
@@ -163,3 +177,33 @@ func _run() -> void:
 	await wait(0.6)
 	await shot("phone_choice")
 	get_tree().quit()
+
+
+## Answer by pressing the real buttons, and try to break in with the keys a player would hit.
+func _questions(world: Node3D, p: Player) -> void:
+	var hud: Hud = world.hud
+	var raju: Person = world.crowd.named.raju
+	p.global_position = raju.global_position + Vector3(0, 0.2, 1.5)
+	await wait(0.5)
+	var answers := []
+	var talk := func() -> void:
+		for q in 3:
+			answers.append(await hud.ask("Raju", "Question %d" % q, ["Yes", "No"]))
+	talk.call()
+	await wait(0.3)
+	var height := p.global_position.y
+	for action: String in ["interact", "jump", "vehicle"]:
+		Controls.tap(action, true)
+		await wait(0.08)
+		Controls.tap(action, false)
+	await wait(0.1)
+	print("CHECK other keys cannot interrupt a question ", hud._words.text == "Question 0" and answers.is_empty() and absf(p.global_position.y - height) < 0.2)
+	for q in 3:
+		(hud._choices.get_child(1) as Button).pressed.emit()
+		await wait(0.12)
+	print("CHECK three questions, three pressed answers ", answers == [1, 1, 1] and not Game.asking)
+	p.mode = Player.Mode.BUSY
+	world.become("zoya")
+	await wait(0.3)
+	print("CHECK nobody changes lives from a bench ", Game.cast_id != "zoya")
+	p.mode = Player.Mode.WALK

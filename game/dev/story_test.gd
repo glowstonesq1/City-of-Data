@@ -56,7 +56,8 @@ func _run() -> void:
 			only.assign(arg.trim_prefix("--who=").split(","))
 	Game.cast_id = only[0]
 	Game.stories.clear()
-	get_tree().current_scene._go(false)
+	if get_tree().current_scene.has_method(&"_go"):  # a stray key press may have started the game already
+		get_tree().current_scene._go(false)
 	await wait(2.5)
 	world = get_tree().current_scene
 	hud = world.hud

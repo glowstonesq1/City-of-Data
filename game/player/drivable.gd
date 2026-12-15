@@ -142,7 +142,7 @@ func _physics_process(delta: float) -> void:
 		_bar.rotation.y = steer * 0.55
 	_lean = lerpf(_lean, steer * clampf(speed / 9.0, -1.0, 1.0) * t[4], 1.0 - exp(-6.0 * delta))
 	_model.rotation.z = _lean
-	_model.rotation.x = lerpf(_model.rotation.x, clampf((before - speed) * 0.0 - gas * 0.018, -0.03, 0.03), 1.0 - exp(-5.0 * delta))
+	_model.rotation.x = lerpf(_model.rotation.x, clampf(-gas * 0.018, -0.03, 0.03), 1.0 - exp(-5.0 * delta))
 	if driver:
 		driver.actor.rotation.z = _lean
 	if _engine:

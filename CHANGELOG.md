@@ -15,3 +15,4 @@
 - Nine new journal entries, fifteen sourced City Notes.
 - Layouts for phones and tablets both ways up. Web build 336 MB to 116 MB of game data, and now tested in play.
 - Fixed: people walking through building corners, USE button missing in cricket on touch screens, symbols missing in browsers.
+- First public preview. New game asks before replacing a save; autosave every minute; footsteps; conversations cannot be interrupted; unused art removed.

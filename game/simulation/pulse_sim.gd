@@ -188,14 +188,6 @@ func _weather(dt: float) -> void:
 		say(&"rain", "Rain easing off. The market breathes out.")
 
 
-func set_weather(amount: float) -> void:
-	## Force a spell from now, for missions, photo mode and tests.
-	for k in 24:
-		schedule[k] = amount if absi(k - int(hour())) <= 3 else schedule[k]
-	rain = amount
-	cloud = maxf(cloud, amount)
-
-
 ## One monsoon afternoon: five hours of it, and the radio saw about half. Every story that needs the storm calls this one.
 func call_storm(from_hour: float) -> void:
 	if storm_day == day:

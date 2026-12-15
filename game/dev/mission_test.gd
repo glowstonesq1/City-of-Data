@@ -97,7 +97,8 @@ func _run() -> void:
 	Game.cast_id = "aarav"
 	Game.missions.clear()
 	Game.concepts.clear()
-	get_tree().current_scene._go(false)
+	if get_tree().current_scene.has_method(&"_go"):  # a stray key press may have started the game already
+		get_tree().current_scene._go(false)
 	await wait(3.0)
 	world = get_tree().current_scene
 	hud = world.hud

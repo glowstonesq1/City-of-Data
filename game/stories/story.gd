@@ -165,17 +165,6 @@ func pass_time(minute: float, caption: String, days := 0) -> void:
 	await go_on()
 
 
-func curtain(caption: String, seconds := 1.2) -> void:
-	await hud.fade(true, caption)
-	await get_tree().create_timer(seconds).timeout
-	await go_on()
-
-
-func raise() -> void:
-	await hud.fade(false)
-	await go_on()
-
-
 func put_player(at: Vector3, yaw := 0.0) -> void:
 	player().global_position = at + Vector3.UP * 0.15
 	player().velocity = Vector3.ZERO

@@ -3,7 +3,7 @@ extends RefCounted
 ## Interface text in English, Hindi and Marathi. Conversation stays in Mumbai English.
 
 const ALL := {
-	"play": ["Walk into Dadar", "दादर चलें", "दादरला चला"], "continue": ["Continue", "जारी रखें", "पुढे चालू"], "quit": ["Quit", "बाहर", "बाहेर"], "resume": ["Resume", "वापस", "परत"], "save": ["Save", "सहेजें", "जतन करा"],
+	"play": ["Walk into Dadar", "दादर चलें", "दादरला चला"], "new_game": ["New game", "नया खेल", "नवीन खेळ"], "sure": ["This replaces your saved game. Sure?", "पुराना खेल मिट जाएगा। पक्का?", "जुना खेळ पुसला जाईल. नक्की?"], "continue": ["Continue", "जारी रखें", "पुढे चालू"], "quit": ["Quit", "बाहर", "बाहेर"], "resume": ["Resume", "वापस", "परत"], "save": ["Save", "सहेजें", "जतन करा"],
 	"who": ["Who are you today?", "आज आप कौन हैं?", "आज तू कोण?"], "outfit": ["Outfit", "कपड़े", "कपडे"], "skin": ["Skin", "त्वचा", "त्वचा"], "hair": ["Hair", "बाल", "केस"], "height": ["Height", "कद", "उंची"], "settings": ["Settings", "सेटिंग्स", "सेटिंग्ज"], "journal": ["Journal", "डायरी", "वही"], "pulse": ["Pulse", "नब्ज़", "नाडी"],
 	"map": ["Map", "नक्शा", "नकाशा"], "people": ["People", "लोग", "माणसं"], "everyday": ["Everyday", "रोज़ाना", "रोजचं"], "student": ["Student", "विद्यार्थी", "विद्यार्थी"], "engineer": ["Engineer", "इंजीनियर", "इंजिनिअर"],
 	"quality": ["Graphics", "ग्राफ़िक्स", "ग्राफिक्स"], "language": ["Language", "भाषा", "भाषा"], "subtitles": ["Subtitles", "उपशीर्षक", "उपशीर्षके"], "text_scale": ["Text size", "अक्षर आकार", "अक्षर आकार"], "camera_motion": ["Camera motion", "कैमरा हलचल", "कॅमेरा हालचाल"],

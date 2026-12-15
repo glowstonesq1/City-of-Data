@@ -93,10 +93,6 @@ func hold(prop: Node3D, bone := "hand_r") -> BoneAttachment3D:
 	return mount
 
 
-func head_position() -> Vector3:
-	return _skeleton.global_transform * _skeleton.get_bone_global_pose(_skeleton.find_bone("head")).origin
-
-
 func set_smile(amount: float) -> void:
 	_smile = amount
 

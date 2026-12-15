@@ -69,9 +69,9 @@ tools/build_web.sh                                         # slim browser build 
 ```
 These use `user://automated_test_save.json`, never the player's own save.
 
-## Two versions in this repository
-- `game/`, `art/`, `tools/`: the Godot game. All new work goes here.
-- `docs/index.html`, `docs/game/`, `src/`, `content/`, `tests/`: the earlier browser version. It is live on GitHub Pages from
-  `/docs` on the default branch `claude/wizardly-franklin-vvawbc`. Leave it working; its own rules are in `docs/game/CLAUDE.md`.
-- Never commit to the default branch directly, force-push, or change Pages settings.
+## Repository
+- `main` is this game. `archive/browser-version/` is the earlier three.js version, kept as it was; its own rules are in its `CLAUDE.md`.
+- The website is the `gh-pages` branch: the web build at the root, the earlier version under `/archive/`. Publish with `tools/publish_web.sh`
+  after the user asks for a release, never as a side effect. GitHub refuses files over 100 MB: `index.pck` must stay under that.
+- The old default branch `claude/wizardly-franklin-vvawbc` and the tag `browser-version-final` are history. Do not delete or rewrite them.
 - Commits use the GitHub no-reply address (set in this clone's Git config). The repository is public.

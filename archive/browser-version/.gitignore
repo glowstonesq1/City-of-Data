@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+# Unity (when the Unity project is added under /unity)
+/unity/Library/
+/unity/Temp/
+/unity/Obj/
+/unity/Logs/
+/unity/UserSettings/
+/unity/Build*/

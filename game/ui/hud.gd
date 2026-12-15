@@ -35,7 +35,6 @@ var _fade := ColorRect.new()
 var _caption := Look.label("", 34, Look.CREAM, true)
 var _speech_left := 0.0
 var _options := 0
-var _asking := false
 
 
 func _ready() -> void:
@@ -208,7 +207,7 @@ func _process(delta: float) -> void:
 	if _district_age <= 0.0:
 		_district_age = 1.0
 		_name_district()
-	if _speech_left > 0.0 and not _asking:
+	if _speech_left > 0.0 and not Game.asking:
 		_speech_left -= delta
 		if _speech_left <= 0.0:
 			_speech.visible = false
@@ -219,7 +218,7 @@ func show_prompt(target: Interactable, vehicle: Node3D) -> void:
 	var p := Game.player as Player
 	if p.mode == Player.Mode.DRIVE:
 		text = "" if p.vehicle.velocity.length() > 3.0 else _key("vehicle") + Words.t("leave")
-	elif _asking or p.mode == Player.Mode.BUSY:
+	elif Game.asking or p.mode == Player.Mode.BUSY:
 		text = ""
 	elif target:
 		text = _key("interact") + target.label
@@ -265,7 +264,7 @@ func _name_district() -> void:
 			var r: Array = Game.plan.blocks[b]
 			if p.global_position.x > r[0] and p.global_position.x < r[2] and p.global_position.z > r[1] and p.global_position.z < r[3]:
 				if key != _district:
-					if _district != "" and not _asking:
+					if _district != "" and not Game.asking:
 						toast("%s  ·  %s\n%s" % [d[1], d[0], d[2]])
 					_district = key
 				return
@@ -304,7 +303,7 @@ func _found(id: String) -> void:
 
 
 func _say(speaker: String, text: String, seconds: float) -> void:
-	if not Game.settings.subtitles and not _asking:
+	if not Game.settings.subtitles and not Game.asking:
 		return
 	_speaker.text = speaker
 	Game.remember_line(speaker, text)
@@ -317,11 +316,12 @@ func _say(speaker: String, text: String, seconds: float) -> void:
 
 ## Ask and wait: `var pick: int = await hud.ask("Anand", "How many?", ["80", "120"])`
 func ask(speaker: String, text: String, options: Array) -> int:
-	_asking = true
+	Game.asking = true
 	_options = options.size()
 	_say(speaker, text, 9999.0)
-	for c in _choices.get_children():
-		c.free()
+	for c in _choices.get_children():  # the button just pressed is still busy telling us so
+		_choices.remove_child(c)
+		c.queue_free()
 	for i in options.size():
 		var b := Button.new()
 		b.text = "%d   %s" % [i + 1, options[i]]
@@ -339,14 +339,14 @@ func ask(speaker: String, text: String, options: Array) -> int:
 	Sound.play("ui_tick")
 	for c in _choices.get_children():
 		c.queue_free()
-	_asking = false
+	Game.asking = false
 	_speech_left = 0.1
 	Input.mouse_mode = held
 	return pick
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if _asking and event.is_pressed() and event is InputEventKey:
+	if Game.asking and event.is_pressed() and event is InputEventKey:
 		var n: int = event.keycode - KEY_1
 		if n >= 0 and n < _options:
 			chosen.emit(n)
@@ -354,7 +354,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func busy() -> bool:
-	return _asking
+	return Game.asking
 
 
 func fade(dark: bool, caption := "", seconds := 0.5) -> void:

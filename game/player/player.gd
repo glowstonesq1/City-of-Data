@@ -20,6 +20,7 @@ var target: Interactable
 var near_vehicle: Node3D
 var _air := 0.0
 var _landing := 0.0
+var _stride := 0.0
 var _scan := 0.0
 var _prop: BoneAttachment3D
 
@@ -78,7 +79,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _walk(delta: float) -> void:
-	var stick := Controls.move()
+	var stick := Vector2.ZERO if Game.asking else Controls.move()
 	var dir := Vector3(stick.x, 0, stick.y).rotated(Vector3.UP, rig.yaw)
 	var top := SPRINT if Controls.held("sprint") else (JOG if stick.length() > 0.72 else WALK)
 	if carrying:
@@ -97,10 +98,14 @@ func _walk(delta: float) -> void:
 			actor.play(&"jump_land", 0.06, 2.2)
 		_air = 0.0
 		velocity.y = -1.0
+		_stride += flat.length() * delta
+		if _stride > lerpf(0.72, 1.35, clampf((flat.length() - WALK) / (SPRINT - WALK), 0.0, 1.0)):
+			_stride = 0.0
+			Sound.footstep(global_position)
 	else:
 		_air += delta
 		velocity.y -= 14.5 * delta
-	if Input.is_action_just_pressed("jump") and _air < 0.12 and not carrying:
+	if Input.is_action_just_pressed("jump") and _air < 0.12 and not carrying and not Game.asking:
 		velocity.y = JUMP
 		_air = 0.2
 		actor.play(&"jump_start", 0.05, 2.4)
@@ -125,10 +130,10 @@ func _drive() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and mode == Mode.WALK and target:
+	if event.is_action_pressed("interact") and mode == Mode.WALK and target and not Game.asking:
 		target.action.call()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("vehicle"):
+	elif event.is_action_pressed("vehicle") and not Game.asking:
 		if mode == Mode.DRIVE:
 			leave_vehicle()
 		elif mode == Mode.WALK and near_vehicle and not carrying:

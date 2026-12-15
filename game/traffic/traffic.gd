@@ -3,7 +3,6 @@ extends Node3D
 
 const FLEET := [["auto", 2.7, 8.4], ["taxi", 4.0, 10.0], ["auto", 2.7, 8.8], ["car_hatch", 3.7, 10.5], ["scooter", 1.95, 10.0], ["taxi", 4.0, 9.6], ["bus", 10.5, 8.0], ["car_sedan", 4.3, 10.8], ["auto", 2.7, 8.2], ["motorbike", 2.0, 11.5]]
 const DRIVERS := {"auto": ["raju", "vitthal"], "scooter": ["kabir", "ira", "sunita_tai"], "motorbike": ["ronnie", "aarav"], "taxi": ["prakash_kaka"], "bus": ["shinde"], "car_hatch": ["kabir"], "car_sedan": ["prakash_kaka"]}
-const PAINT: Array[Color] = [Color(0.72, 0.74, 0.76), Color(0.16, 0.24, 0.42), Color(0.55, 0.10, 0.10), Color(0.90, 0.89, 0.85), Color(0.10, 0.11, 0.12), Color(0.35, 0.42, 0.38)]
 
 var sim: TrafficSim
 var views := {}  ## car id -> Node3D

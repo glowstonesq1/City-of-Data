@@ -12,6 +12,7 @@ signal settings_changed
 
 const SETTINGS_PATH := "user://settings.json"
 const SAVE_VERSION := 1
+const TESTERS := {"--playtest": "play_test", "--uitest": "ui_test", "--stories": "story_test", "--missions": "mission_test"}
 
 var save_path := "user://save.json"  ## automated runs switch to their own file, never the player's
 var pulse := PulseSim.new()
@@ -39,6 +40,7 @@ var notes := {}  ## city notes found
 var styles := {}  ## cast id -> style, so everyone keeps their own clothes
 var goal := {}
 var heard: Array[Array] = []  ## the last things anyone said, newest last
+var asking := false  ## somebody is waiting for an answer, so the player stands still
 var _total := 0.0
 var _water_shown := 0.0
 var settings := {
@@ -54,23 +56,11 @@ func _enter_tree() -> void:
 	_practise_history()
 	city.changed.connect(func(_flag: String) -> void: city.apply_to(pulse))
 	for arg in OS.get_cmdline_user_args():
-		if arg.get_slice("=", 0) in ["--playtest", "--uitest", "--missions", "--stories"]:
+		var script := "res://dev/%s.gd" % TESTERS.get(arg.get_slice("=", 0), "")
+		if ResourceLoader.exists(script):  # dev/ is left out of release builds
 			save_path = "user://automated_test_save.json"
-		if arg.begins_with("--playtest="):
-			var tester: Node = load("res://dev/play_test.gd").new()
-			tester.dir = arg.trim_prefix("--playtest=")
-			add_child(tester)
-		elif arg.begins_with("--uitest="):
-			var tester: Node = load("res://dev/ui_test.gd").new()
-			tester.dir = arg.trim_prefix("--uitest=")
-			add_child(tester)
-		elif arg.begins_with("--stories="):
-			var tester: Node = load("res://dev/story_test.gd").new()
-			tester.dir = arg.trim_prefix("--stories=")
-			add_child(tester)
-		elif arg.begins_with("--missions="):
-			var tester: Node = load("res://dev/mission_test.gd").new()
-			tester.dir = arg.trim_prefix("--missions=")
+			var tester: Node = load(script).new()
+			tester.dir = arg.get_slice("=", 1)
 			add_child(tester)
 
 
@@ -185,7 +175,7 @@ func load_game() -> Variant:
 		pulse.from_dict(data.pulse)
 	if data.get("learner") is Dictionary:
 		learner.from_dict(data.learner)
-	if ResourceLoader.exists("res://characters/%s/%s.glb" % [str(data.get("cast", "")).validate_filename(), str(data.get("cast", "")).validate_filename()]):
+	if lives.lives.has(data.get("cast")):
 		cast_id = data.cast
 	if data.get("style") is Dictionary:
 		for key: String in style:

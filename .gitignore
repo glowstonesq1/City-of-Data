@@ -18,3 +18,6 @@ game/.godot/
 build/
 art/characters/renders/
 .claude/settings.local.json
+
+# Someone else's screenshot, kept locally for reference only
+docs/references/02-third-person-urban-open-world-inspiration.webp

@@ -43,9 +43,13 @@ func _ready() -> void:
 	air.set_now(Game.pulse.hour(), Game.pulse.rain, Game.pulse.cloud, Game.pulse.rain)
 	if not Controls.touch_mode and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	Game.discover.call_deferred("ai") if Game.concepts.is_empty() and has_meta("seen_chain") else null
 	Game.pulse.happened.connect(_noticed)
 	_offer_story()
+	var autosave := Timer.new()  # a closed browser tab never says goodbye
+	autosave.wait_time = 60.0
+	autosave.autostart = true
+	autosave.timeout.connect(func() -> void: if player.mode == Player.Mode.WALK and mission == null: Game.save_game())
+	add_child(autosave)
 
 
 func _front_door() -> Vector3:
@@ -58,7 +62,7 @@ func _front_door() -> Vector3:
 
 
 func start_story() -> void:
-	if story or mission or not STORIES.has(Game.cast_id):
+	if story or mission or not STORIES.has(Game.cast_id) or not _on_foot():
 		return
 	_door_shut()
 	story = STORIES[Game.cast_id].new()
@@ -93,9 +97,16 @@ func _door_shut() -> void:
 	_door = null
 
 
+## The phone opens anywhere, including on a bench or at the wheel, where changing who you are would leave you in two places.
+func _on_foot() -> bool:
+	if player.mode != Player.Mode.WALK:
+		Game.toast.emit("Stand on your own two feet first.")
+	return player.mode == Player.Mode.WALK
+
+
 ## Live someone else's day. The person you were goes back to their own.
 func become(id: String) -> void:
-	if id == Game.cast_id or mission:
+	if id == Game.cast_id or mission or not _on_foot():
 		return
 	if story:
 		story.put_aside()
@@ -346,7 +357,6 @@ func _kick_ball() -> void:
 		var dir := (player.actor.global_basis.z * (1.0 if hard else 0.5) + to.normalized() * 0.5).normalized()
 		ball.linear_velocity = dir * (13.0 if hard else player.velocity.length() * 1.35) + Vector3.UP * (4.2 if hard else 0.3)
 		if hard:
-			player.actor.play_once(&"slide", 3.0) if false else null
 			Sound.play("kick", ball.global_position)
 	if ball.global_position.y < -2.0 or ball.global_position.distance_to(Vector3(-44, 0, 50)) > 70.0:
 		ball.global_position = Vector3(-52, 1, 62)

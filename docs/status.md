@@ -1,6 +1,6 @@
-# Status, 16 December 2026 (Mumbai Lives)
+# Status, 16 December 2026 (0.3, first public preview)
 
-Branch `mumbai-lives`. `godot --path game` starts at `ui/title.tscn`; the game scene is `world/world.tscn`.
+Branch `main`. Live at https://glowstonesq1.github.io/City-of-Data/. `godot --path game` starts at `ui/title.tscn`; the game scene is `world/world.tscn`.
 
 ## Built
 - **City:** nine districts from one plan: Dadar, Koliwada, Sagar Face, Kapad Bazaar, Chawl Wadi, Vidya Nagar, Baug Circle, Girangaon, Glass Compound. 313 buildings.
@@ -30,10 +30,17 @@ playing at normal speed. How a teenager who has been harassed would feel about I
 - Nine stories. Expanded character creator. Trains cannot be boarded. Interiors beyond shopfronts.
 - Story dialogue, notes and journal are English only. Menus are in English, Hindi and Marathi.
 - Helpline numbers in Ira's story: left out until confirmed with an official source.
-- Web download is about 148 MB (was about 370). Still heavy for mobile data.
+- Web download is about 126 MB (was about 370). Still heavy for mobile data.
 
 ## Performance (Apple M6, 1600x900, high)
 Mostly 46 to 60 fps in play; lowest seen 42.
+
+## Review before release
+- Source review for secrets, personal data, network use and unsafe loading: no credentials or email addresses; the game makes no network calls and runs no
+  external programs. Some Blender sources and renders contain the local folder path they were saved from. Saves are plain JSON, parsed and range-checked.
+- Uncapped frame rate 136 to 196 fps at two busy spots; switching off any one script system made no difference above the noise, so no code was rewritten for speed.
+- Fixed: a second conversation could start on top of the first; starting a new game replaced a save without asking; changing character while seated or driving;
+  silent footsteps; browser progress saved only at chapter ends.
 
 ## After changing assets
 `godot --headless --path game --import`, `python3 tools/import_settings.py`, import again, `--script ../tools/build_materials.gd`, `--script ../tools/build_city.gd`.

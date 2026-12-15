@@ -104,14 +104,22 @@ func _ui() -> void:
 		looks.add_child(_button(Words.t(choice), func() -> void:
 			Game.style[choice] = int(Game.style[choice]) + 1
 			_actor.apply_style(Game.style)))
-	var play := _button(Words.t("play"), func() -> void: _go(false))
+	var play := _button(Words.t("continue" if Game.has_save() else "play"), func() -> void: _go(Game.has_save()))
 	play.add_theme_stylebox_override("normal", Look.plate(Look.MARIGOLD, Look.CREAM, 8, 12))
 	for state: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
 		play.add_theme_color_override(state, Look.INK)
 	play.add_theme_font_size_override("font_size", 24)
-	v.add_child(play)
-	if Game.has_save():
-		v.add_child(_button(Words.t("continue"), func() -> void: _go(true)))
+	if Game.has_save():  # carrying on is the easy thing to press; starting over asks twice
+		var again := _button(Words.t("new_game"), Callable())
+		again.pressed.connect(func() -> void:
+			if again.has_meta("sure"):
+				_go(false)
+			again.set_meta("sure", true)
+			again.text = Words.t("sure"))
+		v.add_child(play)
+		v.add_child(again)
+	else:
+		v.add_child(play)
 	var lang := HBoxContainer.new()
 	lang.add_theme_constant_override("separation", 8)
 	v.add_child(lang)
@@ -129,7 +137,8 @@ func _button(text: String, on_press: Callable) -> Button:
 	b.custom_minimum_size.y = 52
 	b.pressed.connect(func() -> void:
 		Sound.play("ui_tick")
-		on_press.call())
+		if on_press.is_valid():
+			on_press.call())
 	return b
 
 
