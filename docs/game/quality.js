@@ -2,11 +2,12 @@
    The simulation never reads any of this: lowering graphics changes pixels and shadows only, not gameplay. */
 
 /** pixelCap: max devicePixelRatio. shadowHalf: half-width in metres of the sun's shadow box (0 = no shadows). shadowMap: texels. minScale: lowest dynamic render scale. targetMs: frame budget the controller aims for. */
-/* detail: 2 = facade dressing drawn and casting shadows, 1 = drawn without shadows, 0 = hidden */
+/* detail: 2 = facade dressing drawn and casting shadows, 1 = drawn without shadows, 0 = hidden.
+   npcRange: how far away (m) pedestrians are drawn; npcShadows: whether they cast shadows. Each pedestrian is 6 meshes, drawn twice when shadowed, so this is the biggest draw-call lever. */
 export const PROFILES = {
-  high: { id: 'high', pixelCap: 2, shadowHalf: 55, shadowMap: 2048, minScale: 0.7, targetMs: 1000 / 58, detail: 2 },
-  medium: { id: 'medium', pixelCap: 1.5, shadowHalf: 38, shadowMap: 1024, minScale: 0.6, targetMs: 1000 / 40, detail: 1 },
-  low: { id: 'low', pixelCap: 1, shadowHalf: 0, shadowMap: 512, minScale: 0.5, targetMs: 1000 / 28, detail: 0 },
+  high: { id: 'high', pixelCap: 2, shadowHalf: 55, shadowMap: 2048, minScale: 0.7, targetMs: 1000 / 58, detail: 2, npcRange: 95, npcShadows: true },
+  medium: { id: 'medium', pixelCap: 1.5, shadowHalf: 38, shadowMap: 1024, minScale: 0.6, targetMs: 1000 / 40, detail: 1, npcRange: 70, npcShadows: false },
+  low: { id: 'low', pixelCap: 1, shadowHalf: 0, shadowMap: 512, minScale: 0.5, targetMs: 1000 / 28, detail: 0, npcRange: 45, npcShadows: false },
 };
 export const ORDER = ['high', 'medium', 'low'];
 

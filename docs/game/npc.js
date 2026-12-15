@@ -40,7 +40,8 @@ export function initNPCs(ctx) {
 
   /* ---------------- base NPC ---------------- */
   function make(look, name, role, x, z, y = 0) {
-    const h = buildHumanoid(look, 0.6);   // NPCs are seen at street distance: ~40% of the hero's triangles h.root.position.set(x, y, z); scene.add(h.root);
+    // NPCs are seen at street distance, so they use a reduced-detail humanoid (~40% of the hero's triangles)
+    const h = buildHumanoid(look, 0.6); h.root.position.set(x, y, z); scene.add(h.root);
     const n = { id: uid++, h, name, role, x, z, y, facing: Math.random() * 6, speed: 0, state: 'idle', anim: 'idle', vx: 0, vz: 0, path: null, pi: 0, wait: 0, lateral: (rng() - 0.5) * 1.4, hidden: false, t: Math.random() * 10, line: 0, nextBark: 6 + Math.random() * 10, r: 0.3, shelter: null, scare: 0 };
     npcs.push(n); return n;
   }
@@ -165,7 +166,9 @@ export function initNPCs(ctx) {
   const hidden = new THREE.Vector3();
   function applyAnim(n, dt, t, rain) {
     const P = ctx.player.pos, d = Math.hypot(n.x - P.x, n.z - P.z);
-    n.h.root.visible = !n.hidden && d < 95; if (n.hidden || d >= 95) return;
+    const range = ctx.profile ? ctx.profile.npcRange : 95;                   // graphics profile: how far pedestrians are drawn, and whether they cast shadows
+    const sh = !ctx.profile || ctx.profile.npcShadows; if (n._sh !== sh) { n._sh = sh; n.h.root.traverse(o => { if (o.isMesh) o.castShadow = sh; }); }
+    n.h.root.visible = !n.hidden && d < range; if (n.hidden || d >= range) return;
     // resolve against static colliders (walls, stalls), except role NPCs that stand in their stalls
     if (!n.fixed && n.state !== 'board' && n.state !== 'alight' && n.state !== 'wait2') { const r = W.resolve(n.x, n.z, 0.28, n.y || 0, 1.7); n.x = r.x; n.z = r.z; }
     if (!n.fixed && n.role !== 'commuter') n.y = W.groundAt(n.x, n.z, (n.y || 0) + 0.4);

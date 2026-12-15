@@ -155,6 +155,18 @@ await step('graphics profiles: low removes shadows and cuts triangles; medium sh
   const hi = await at('high'), md = await at('medium'), lo = await at('low');
   assert.ok(hi.sh && hi.half === 55 && md.sh && md.half === 38 && !lo.sh, JSON.stringify([hi, md, lo]));
   assert.ok(lo.t < hi.t * 0.7, `low ${lo.t} vs high ${hi.t}`); assert.equal(lo.saved, 'low'); await ev(() => { __game.ctx.setQuality('high', true); }); });
+await step('pedestrians are really in the scene: every simulated NPC is a child of the scene, and those near the player are visible and drawn', async () => {
+  const r = await ev(async () => { const G = __game, sys = G.ctx.systems.find(x => x.npcs), P = G.player.pos; G.player.teleport(0, 20); G.fastForward(1.0);
+    const all = sys.npcs, inScene = all.filter(n => { let o = n.h.root; while (o.parent) o = o.parent; return o === G.scene; }).length;
+    const near = all.filter(n => !n.hidden && Math.hypot(n.x - G.player.pos.x, n.z - G.player.pos.z) < 60), vis = near.filter(n => n.h.root.visible).length;
+    let meshes = 0; for (const n of near) n.h.root.traverse(o => { if (o.isMesh) meshes++; }); return { total: all.length, inScene, near: near.length, vis, meshes }; });
+  assert.ok(r.total > 20, 'NPCs exist: ' + JSON.stringify(r)); assert.equal(r.inScene, r.total, 'every NPC is attached to the scene: ' + JSON.stringify(r)); assert.ok(r.near > 3 && r.vis === r.near, 'nearby NPCs are visible: ' + JSON.stringify(r)); });
+await step('pedestrian cost follows the profile: shadows on High only, and the draw range shrinks on Medium and Low', async () => {
+  const r = await ev(async () => { const G = __game, sys = G.ctx.systems.find(x => x.npcs), out = {}; G.player.teleport(0, 20);
+    for (const q of ['high', 'medium', 'low']) { G.ctx.setQuality(q, true); G.fastForward(0.5); const vis = sys.npcs.filter(n => n.h.root.visible), cast = vis.filter(n => { let c = false; n.h.root.traverse(o => { if (o.isMesh && o.castShadow) c = true; }); return c; }).length; const far = sys.npcs.filter(n => n.h.root.visible && Math.hypot(n.x - G.player.pos.x, n.z - G.player.pos.z) > G.ctx.profile.npcRange).length; out[q] = { vis: vis.length, cast, far }; }
+    G.ctx.setQuality('high', true); return out; });
+  assert.ok(r.high.vis > 5 && r.high.cast === r.high.vis, 'high: pedestrians cast shadows ' + JSON.stringify(r)); assert.equal(r.medium.cast, 0, 'medium: none cast ' + JSON.stringify(r.medium)); assert.equal(r.low.cast, 0);
+  assert.ok(r.low.vis < r.medium.vis && r.medium.vis <= r.high.vis, 'range shrinks: ' + JSON.stringify(r)); assert.equal(r.low.far + r.medium.far + r.high.far, 0, 'nobody beyond the profile range is drawn'); });
 await step('surface detail: facade dressing and the far skyline exist; high draws and shadows them, medium draws without shadows, low hides them', async () => {
   const r = await ev(() => { const G = __game, W = G.W, out = {}; const st = q => { G.ctx.setQuality(q, true); const d = W.detailMeshes; return { n: d.length, vis: d.every(m => m.visible), none: d.every(m => !m.visible), cast: d.some(m => m.castShadow), tris: d.reduce((a, m) => a + m.geometry.attributes.position.count / 3, 0) }; };
     out.high = st('high'); out.medium = st('medium'); out.low = st('low'); G.ctx.setQuality('high', true);

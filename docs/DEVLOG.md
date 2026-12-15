@@ -49,3 +49,9 @@
 - Test discipline: the first "rows reachable" and "toast coverage" assertions did not discriminate. The toast limit survived a mutant until I tightened it from 45% to 25% on short screens (the real stack was 28-34%). Both now fail when the fix is removed. I also broke `ui.js` with a trailing `//` comment on a one-line method; the matrix timed out on page load, which is how I found it.
 - Measured, not claimed: software-GL frame rates at the six sizes are 1-15 fps and swing with pixel count and machine load; they say nothing about phones or GPUs. Draw calls 380-436, about 390-400k triangles on High at every size.
 - Not verified: physical devices, real GPUs, Safari/Firefox, thumb comfort, rotating a device mid-game.
+
+## NPC regression found and fixed
+- While trying to photograph a pedestrian I found none were being drawn. Cause: my own trailing `//` comment on the NPC-construction line (commit 845fdec) swallowed `scene.add`. Simulation and all tests were unaffected, so nothing failed. Details and corrected performance numbers: D-18.
+- New guard: playtest step asserting every NPC is in the scene graph (fails on the old code: 0 of 73). Second step: pedestrian shadows only on High, draw range 95/70/45 m by profile; both mutants (always shadow, fixed range) are caught.
+- Corrected costs with pedestrians: High 763 calls / 499k tris, Medium 430 / 360k, Low 268 / 177k (was 654 / 426k before the profile change).
+- Results: 96 Node tests, 49-step playtest, 17-step touch playtest, 18-check viewport matrix, 24 C# tests.

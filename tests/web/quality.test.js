@@ -6,6 +6,8 @@ const run = (d, ms, seconds) => { let dropped = false; for (let t = 0; t < secon
 test('profiles are ordered from heavy to light on every cost axis', () => {
   for (let i = 1; i < ORDER.length; i++) { const a = PROFILES[ORDER[i - 1]], b = PROFILES[ORDER[i]]; assert.ok(b.pixelCap <= a.pixelCap && b.shadowHalf <= a.shadowHalf && b.shadowMap <= a.shadowMap && b.minScale <= a.minScale && b.targetMs >= a.targetMs, ORDER[i]); }
   assert.equal(PROFILES.low.shadowHalf, 0, 'low has no shadows');
+  for (let i = 1; i < ORDER.length; i++) { const a = PROFILES[ORDER[i - 1]], b = PROFILES[ORDER[i]]; assert.ok(b.npcRange <= a.npcRange && b.detail <= a.detail && (a.npcShadows || !b.npcShadows), `${b.id} never asks for more pedestrian or detail work than ${a.id}`); }
+  assert.ok(PROFILES.high.npcShadows && !PROFILES.medium.npcShadows && !PROFILES.low.npcShadows, 'pedestrian shadows are a High-only cost');
 });
 
 test('detectProfile: phones never start on high; weak machines start low; a good desktop starts high', () => {
