@@ -1,0 +1,1 @@
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0). Selected skills copied unmodified. Chosen for a browser three.js game; the other engines and store-publishing skills are left out on purpose.
