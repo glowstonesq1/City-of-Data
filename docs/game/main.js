@@ -8,6 +8,7 @@ import { Sound } from './audio.js';
 import { loadSave, writeSave, clearSave, freshState } from './save.js';
 import { makeRng, clamp, dist2 } from './util.js';
 import { initSystems } from './systems.js';
+import { loadModels } from './models.js';
 
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -16,7 +17,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
 const weather = new Weather(scene, renderer);
-const W = buildWorld(scene);
+const W = buildWorld(scene, await loadModels());
 const input = new Input(canvas), ui = new UI(), sound = new Sound();
 const player = new Player(scene, W, camera, input);
 ui.buildMapImage(W, BOUNDS, W.station);

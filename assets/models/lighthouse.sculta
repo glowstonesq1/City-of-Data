@@ -1,0 +1,12 @@
+# Sagar Kinara lighthouse (fictional). Z-up, metres. 6 stacked bands, slit windows cut through, gallery ring, lantern.
+def r0(i) = 2.0 - i*0.2
+def band(i) = cone(2.0 - i*0.2, 1.8 - i*0.2, 2.4, segs=20, z0=i*2.4)
+white_a = band(0) | cut(box(0.45,1.2,0.7), at=(0,2.0,1.4)) | color(0.95,0.94,0.90)
+red_a   = band(1) | color(0.70,0.15,0.12)
+white_b = band(2) | cut(box(0.45,1.2,0.7), at=(0,1.6,6.2)) | color(0.95,0.94,0.90)
+red_b   = band(3) | color(0.70,0.15,0.12)
+white_c = band(4) | cut(box(0.45,1.2,0.7), at=(0,1.2,11.0)) | color(0.95,0.94,0.90)
+red_c   = band(5) | color(0.70,0.15,0.12)
+gallery = cyl(1.75,0.25,segs=20,z0=14.4) | add(pipe(1.65,1.5,0.9,z0=14.65)) | color(0.17,0.17,0.17)
+lantern = cyl(0.9,1.6,segs=12,z0=15.2) | mat("lamp",color=(1.0,0.95,0.78),emissive=(1.0,0.95,0.78))
+roof    = cone(1.35,0.05,1.3,segs=12,z0=16.8) | color(0.17,0.17,0.17)

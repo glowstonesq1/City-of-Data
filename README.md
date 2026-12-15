@@ -35,11 +35,17 @@ In the auto-rickshaw: `W/S` throttle and brake, `A/D` steer, `Space` handbrake, 
 
 ## Tests
 ```bash
-node --test tests/web/*.test.js          # 67 pure-logic tests: routing, regression, traffic safety, economy, story, jobs, transit, save migration (+ Mission 2 parity)
+node --test tests/web/*.test.js          # 71 tests: routing, regression, traffic safety, economy, story, jobs, transit, save migration, GLB model loading (+ Mission 2 parity)
 dotnet test -c Release                   # 24 C# core tests (mission schema, RouteSolver, VendorBias)
-NODE_PATH=$(npm root -g) node tests/web/playtest.mjs   # 40-step browser playtest; needs playwright + Chromium
+NODE_PATH=$(npm root -g) node tests/web/playtest.mjs   # 42-step browser playtest; needs playwright + Chromium. Run it alone: other suites in parallel starve it
 ```
 The playtest drives the real page: creator, walking, jumping, wall collision, traffic and pedestrians, driving the auto, all three activities, wardrobe, save/continue, story dialogue, jobs, a business day, sleeping, the estate office, transit, a v1→v2 save migration, console errors.
+
+## Modelled props (Sculta)
+Hard-surface props are written as text in `assets/models/*.sculta` and built to `docs/assets/*.glb` with [Sculta](https://github.com/wrong-nebula/sculta) (`node scripts/build-models.mjs`; needs `sculta` on PATH or network for `npx sculta-3d`). The GLBs are committed, so playing the game needs nothing extra. At boot `docs/game/models.js` loads them with the vendored `GLTFLoader` and bakes them into the city's merged vertex-coloured batches. If a GLB fails to load, the old procedural version is used. Only the Sagar Kinara lighthouse is modelled so far.
+
+## Agent skills
+`.claude/skills/` holds a selection of [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (Apache-2.0, licence in `_licenses/`): the router, the three.js skills, playtesting, camera, game feel, visuals, level design, performance, save systems, dialogue, audio, input, assets, AI, procedural generation, RPG and game-loop skills. Engine skills for Godot, Unity, Unreal and the store-publishing skills were left out on purpose.
 
 ## Repo map
 `docs/index.html` + `docs/game/*.js` the game (Three.js, vendored in `docs/vendor`, no build). `docs/lab/m2.html` the earlier form-based Mission 2 page, kept as an archive. `src/CityOfData.Core` engine-agnostic C# mission core (future Unity layer). `content/` mission JSON. See `docs/ARCHITECTURE.md`, `docs/DECISIONS.md` (D-10 explains the pivot), `docs/ROADMAP.md`, `docs/DEVLOG.md`.

@@ -39,10 +39,10 @@ class Batches {
   }
 }
 
-export function buildWorld(scene) {
+export function buildWorld(scene, models = {}) {
   const rng = makeRng(20241);
   const T = makeTextures(rng);
-  const W = { scene, T, colliders: [], ramps: [], grid: new Map(), anchors: {}, plots: [], lamps: [], poles: [], signalHeads: [], bounds: BOUNDS, shelters: [], trees: [], updaters: [], mapDraw: [], room: null };
+  const W = { scene, T, colliders: [], ramps: [], grid: new Map(), anchors: {}, plots: [], lamps: [], poles: [], signalHeads: [], bounds: BOUNDS, models, shelters: [], trees: [], updaters: [], mapDraw: [], room: null };
   const B = new Batches(scene);
 
   /* ---------------- materials ---------------- */

@@ -16,6 +16,7 @@ Open-world Mumbai game that teaches AI by play. Learning is the product; the cit
 - `tests/CityOfData.Core.Tests`: xunit. Run: `dotnet test -c Release`
 - `docs/index.html` + `docs/game/*.js`: **the game** (Three.js open-world browser slice, GitHub Pages source `/docs`, no build step). Pure logic (`ai.js`, `trafficsim.js`, `rng.js`, `economy.js`, `story.js`, `storydata.js`, `gigs.js`, `transit.js`, `save.js`) must stay free of three.js/DOM and be unit-tested. `docs/lab/m2.html` + `docs/m002.js` is the archived Mission 2 form page: a JS port of the C# `VendorBias`; parity via `content/fixtures/m002_golden.json` (regenerate only deliberately: `UPDATE_GOLDEN=1 dotnet test -c Release`).
 - The world is the product (D-10): no new forms, dashboards or quiz pages. Lessons are in-world, optional, and run the real algorithm.
+- `assets/models/*.sculta` → `docs/assets/*.glb` via `node scripts/build-models.mjs` (Sculta); `docs/game/models.js` loads and bakes them, always with a procedural fallback. `.claude/skills/` = vendored third-party gamedev skills (Apache-2.0, see `_licenses/`).
 - `content/missions`: mission JSON. Filename == mission id.
 - `unity/` (not created yet): thin Unity layer that consumes Core.
 - `docs/`: ARCHITECTURE, DECISIONS (ADRs), ROADMAP.

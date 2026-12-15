@@ -14,3 +14,11 @@
 - Added the two districts, interiors, dialogue, job board, businesses, transit, big map. The 25-step playtest still passes and 15 steps were added for the new systems.
 - Not verified: real-GPU frame rate on a 3.3× bigger map, audio, other browsers, any human play, economy balance.
 - Browser playtest: 40/40 on a quiet machine. An earlier 34/40 came from running other test suites at the same time (one flaky auto-drive step, then cascading failures) plus three real issues, fixed: NPC prompts beating the job board and the estate office, and a test that let a random shower overrule the day's rain. Mutation-checked in the browser (broken one at a time, each caught): sleep not closing the day, jobs not paying, story choices not setting flags, transit not charging a fare, the estate ignoring cash.
+
+## Sculta and gamedev-skills session
+- Read both repos before installing. Skills: copied a browser-relevant subset into `.claude/skills/` with licence files; Sculta: `sculta-3d` from npm (WASM), no Rust build needed.
+- Built the lighthouse in Sculta, rendered a preview, exported GLB, wrote `models.js`, tested the bake in Node against the real file, then in the browser.
+- Mutation checks: ignoring node transforms **survived** at first (Sculta bakes Y-up into vertices, so this GLB has identity transforms); added a synthetic transform test, then it was caught. Missing-file fallback, context-loss recovery and glow detection were caught.
+- First full run: 38/42. The unmodified baseline also failed the same three steps on this machine (37/40), so it was wall-clock sensitivity, not the change. Fixed in the tests (simulated time, peak speed). Final: 42/42, zero console errors, 71 Node tests, 24 C# tests.
+- My own new step first tripped the session-wide console check with a deliberate 404; moved that check to a Node test.
+

@@ -4,6 +4,7 @@
    Called from world.js before plots are built, so everything here merges into the same batched geometry. */
 import * as THREE from 'three';
 import { makeRng, paint, lerp, makeCanvas, canvasTexture } from './util.js';
+import { instanceModel } from './models.js';
 
 export const DISTRICTS = {
   ranade: { id: 'ranade', name: 'Ranade Nagar', x0: -127, x1: 127, z0: -97, z1: 148 },
@@ -192,7 +193,10 @@ export function buildDistricts(W) {
   bx(M.flat, 0, 0.35, 311, 5, 0.2, 26, 0x7a5532); walkCollider(-2.5, 2.5, 296, 324, 0.45, 'deck'); add(-2.9, -2.5, 297, 324, 0, 1.2, 'rail'); add(2.5, 2.9, 297, 324, 0, 1.2, 'rail');
   for (const s of [-1, 1]) for (let z = 298; z <= 322; z += 4) { cy(M.flat, s * 2.7, 0.7, z, 0.06, 0.06, 1.4, 0x5b3d22, 5); cy(M.flat, s * 2.7, -0.4, z, 0.14, 0.14, 1.4, 0x3d2a18, 6); }
   bx(M.flat, 0, 0.9, 322.8, 5.4, 0.1, 0.1, 0x5b3d22);
-  { const lx = 0, lz = 327; for (let i = 0; i < 6; i++) cy(M.flat, lx, 1.6 + i * 2.4, lz, 1.7 - i * 0.14, 1.85 - i * 0.14, 2.4, i % 2 ? 0xb3261e : 0xf2efe6, 14); cy(M.flat, lx, 15.1, lz, 1.6, 1.3, 0.5, 0x2a2a2a, 14); B.add(M.glow, paint(place(new THREE.CylinderGeometry(0.9, 0.9, 1.6, 12), lx, 16.2, lz), 0xfff2c8)); cy(M.flat, lx, 17.4, lz, 0.05, 1.3, 1.2, 0x2a2a2a, 12); add(lx - 1.9, lx + 1.9, lz - 1.9, lz + 1.9, 0, 18, 'lighthouse'); W.lamps.push({ x: lx, y: 16.2, z: lz }); }
+  { const lx = 0, lz = 327, lh = W.models.lighthouse;
+    if (lh) for (const p of instanceModel(lh, lx, lz)) B.add(p.glow ? M.glow : M.flat, p.geo);   // modelled in Sculta: assets/models/lighthouse.sculta
+    else { for (let i = 0; i < 6; i++) cy(M.flat, lx, 1.6 + i * 2.4, lz, 1.7 - i * 0.14, 1.85 - i * 0.14, 2.4, i % 2 ? 0xb3261e : 0xf2efe6, 14); cy(M.flat, lx, 15.1, lz, 1.6, 1.3, 0.5, 0x2a2a2a, 14); B.add(M.glow, paint(place(new THREE.CylinderGeometry(0.9, 0.9, 1.6, 12), lx, 16.2, lz), 0xfff2c8)); cy(M.flat, lx, 17.4, lz, 0.05, 1.3, 1.2, 0x2a2a2a, 12); }
+    add(lx - 2.1, lx + 2.1, lz - 2.1, lz + 2.1, 0, 18, 'lighthouse'); W.lamps.push({ x: lx, y: 16.2, z: lz }); }
   // moored boats and the fish landing
   const boat = (x, z, ry, col, big = 1) => { bx(M.flat, x, 0.1, z, 2.6 * big, 0.9, 7.5 * big, col, ry); bx(M.flat, x, 0.65, z, 2.2 * big, 0.2, 7 * big, 0xe8d8c0, ry); bx(M.flat, x - Math.sin(ry) * 1.2, 1.4, z - Math.cos(ry) * 1.2, 1.4 * big, 1.2, 1.8 * big, 0xf2efe6, ry); cy(M.flat, x, 3, z, 0.05, 0.05, 4.4, 0x5b3d22, 5); add(x - 1.3, x + 1.3, z - 3.5, z + 3.5, 0, 1.2, 'boat').noCam = true; };
   [[-92, 308, 0.1, 0x1f5fa8], [-76, 316, -0.15, 0xc0392b], [-58, 309, 0.05, 0x2e7d5b], [-40, 318, 0.2, 0xe0a100], [-24, 311, -0.1, 0x1f5fa8], [26, 312, 0.1, 0xc0392b], [44, 320, -0.1, 0x2e7d5b], [66, 310, 0.15, 0xe0a100], [90, 316, 0, 0x1f5fa8]].forEach(([x, z, ry, c]) => boat(x, z, ry, c, 1 + r() * 0.3));
