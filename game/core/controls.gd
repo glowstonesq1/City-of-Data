@@ -5,7 +5,7 @@ extends Node
 const ACTIONS := {  # name: [key, gamepad button or -1]
 	"forward": [KEY_W, -1], "back": [KEY_S, -1], "left": [KEY_A, -1], "right": [KEY_D, -1],
 	"sprint": [KEY_SHIFT, JOY_BUTTON_LEFT_STICK], "jump": [KEY_SPACE, JOY_BUTTON_A], "interact": [KEY_E, JOY_BUTTON_X], "vehicle": [KEY_F, JOY_BUTTON_Y],
-	"phone": [KEY_TAB, JOY_BUTTON_BACK], "horn": [KEY_H, JOY_BUTTON_RIGHT_SHOULDER], "camera": [KEY_C, JOY_BUTTON_RIGHT_STICK], "kick": [KEY_Q, JOY_BUTTON_B], "pause": [KEY_ESCAPE, JOY_BUTTON_START],
+	"phone": [KEY_TAB, JOY_BUTTON_BACK], "horn": [KEY_H, JOY_BUTTON_RIGHT_SHOULDER], "camera": [KEY_C, JOY_BUTTON_RIGHT_STICK], "kick": [KEY_Q, JOY_BUTTON_B], "pause": [KEY_ESCAPE, JOY_BUTTON_START], "hint": [KEY_G, JOY_BUTTON_DPAD_UP], "photo": [KEY_P, JOY_BUTTON_DPAD_DOWN],
 }
 
 var stick := Vector2.ZERO  ## touch joystick, -1..1

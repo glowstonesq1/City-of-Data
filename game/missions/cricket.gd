@@ -69,6 +69,8 @@ func _set_field() -> void:
 	var rig := _batter.rig
 	rig.override_view = Transform3D(Basis(), CENTRE + Vector3(1.35, 2.05, -12.6)).looking_at(CENTRE + Vector3(0, 0.8, 6), Vector3.UP)
 	rig.overriding = true
+	if hud.touch:
+		hud.touch.playing = true
 	rig.camera.global_transform = rig.override_view
 	_score()
 	await hud.fade(false)
@@ -277,6 +279,8 @@ func _result() -> void:
 	await hud.ask("Zoya", "%s By the end I was giving you %s. Guess why." % ["Fine. You won." if won else "%d short. Come back tomorrow." % (target - runs), KINDS[worst][3]], ["You were learning me."])
 	Game.discover("bandit")
 	_batter.rig.overriding = false
+	if hud.touch:
+		hud.touch.playing = false
 	_batter.set_physics_process(true)
 	_batter.mode = Player.Mode.WALK
 	_batter.actor.rotation.y = 0

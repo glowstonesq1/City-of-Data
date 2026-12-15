@@ -1,0 +1,332 @@
+{
+ "morning": [
+  "Aaji",
+  "Good, you are vertical. The college match is tonight and you have eaten what? Air? Listen, on your way back bring me haldi from Prakash. Ten rupees. My hands are in the rice.",
+  [
+   [
+    "I'll bring it, Aaji.",
+    "morning_yes",
+    "promised"
+   ],
+   [
+    "Aaji, I'm LATE.",
+    "morning_no",
+    "refused"
+   ]
+  ]
+ ],
+ "morning_yes": [
+  "Aaji",
+  "That is one promise. I am counting, because you are not. Go, eat something."
+ ],
+ "morning_no": [
+  "Aaji",
+  "You have been late since 2006. Go, eat something. The bus will wait for a hungry boy. It won't. But eat."
+ ],
+ "hungry": [
+  "Ira",
+  "Was that your stomach or the 169?"
+ ],
+ "fed": [
+  "Ira",
+  "You have chutney on your ID card. Good morning."
+ ],
+ "canteen": [
+  "Ira",
+  "So. The crossing project. Nobody in this city uses a zebra crossing, says everyone. Has anyone counted? We are counting. Half an hour, then charts, then it's due at four.",
+  [
+   [
+    "Easy.",
+    "canteen2"
+   ],
+   [
+    "Today today?",
+    "canteen2"
+   ]
+  ]
+ ],
+ "canteen2": [
+  "Ronnie",
+  "AARAV! Team meeting! Bhau wants feet on the mat at four. FOUR. Tonight is Ambewadi. They ate us last year. With chutney.",
+  [
+   [
+    "Four o'clock. Right. Hm.",
+    "canteen3"
+   ]
+  ]
+ ],
+ "canteen3": [
+  "Ira",
+  "You told me four. You told him four.",
+  [
+   [
+    "Project first. Then I'll run to practice.",
+    "canteen_charts",
+    "charts"
+   ],
+   [
+    "Practice first. I'll do the count after.",
+    "canteen_mat",
+    "mat"
+   ]
+  ]
+ ],
+ "canteen_charts": [
+  "Ronnie",
+  "Project. He said project. ...Fine. Come late, run laps. Bhau will enjoy it."
+ ],
+ "canteen_mat": [
+  "Ira",
+  "Okay. I'll start without you. I'm not angry. That's not a threat, I'm actually not. I just write it down."
+ ],
+ "count_how": [
+  "Ira",
+  "Stand here. Every time someone crosses away from the stripes, press the button. Thirty seconds. Only the ones off the stripes. Don't judge. Count.",
+  [
+   [
+    "Ready."
+   ]
+  ]
+ ],
+ "count_good": [
+  "Ira",
+  "You said {yours}. I counted {truth}. That's a dataset, Aarav. A small one with your fingerprints on it."
+ ],
+ "count_bad": [
+  "Ira",
+  "You said {yours}. I counted {truth}. See? Two people, one road, two answers. That's why you count twice."
+ ],
+ "count_alone": [
+  "Ira",
+  "I did the first half hour without you. Your turn. Stand here, press for everyone who crosses away from the stripes.",
+  [
+   [
+    "Sorry. Ready."
+   ]
+  ]
+ ],
+ "print": [
+  "Xerox uncle",
+  "Charts? One rupee a page, two rupees for colour, three rupees for the face you are making.",
+  [
+   [
+    "Black and white."
+   ]
+  ]
+ ],
+ "charts_in": [
+  "Ira",
+  "Submitted. Three fifty-eight. I'm coming tonight, by the way. I have never understood kabaddi, so I'm bringing a notebook."
+ ],
+ "charts_late": [
+  "Ira",
+  "Submitted. Twenty past five. Sir took it, with a look. Go win your match. I have to redo table two."
+ ],
+ "bhau_late": [
+  "Bhau",
+  "Late. Good. I like late. Late runs round the mat twice and then we talk."
+ ],
+ "bhau_time": [
+  "Bhau",
+  "On time. Who are you, and what have you done with Aarav? On the mat."
+ ],
+ "ronnie_tip": [
+  "Ronnie",
+  "You go the same way every time, you know that? Your feet tell me before you do."
+ ],
+ "practice_end": [
+  "Bhau",
+  "Feet good. Head, we'll see. Half past six, the Wadi court. If it rains, we play. If it pours, we play wet."
+ ],
+ "storm": [
+  "Ronnie",
+  "Bhai, it's coming down. Khadda Chowk is filling. Bhau says come anyway, and if Kaka has that big plastic sheet, bring it, or we play kabaddi in a tub."
+ ],
+ "sheet": [
+  "Prakash Kaka",
+  "The sheet? Take it. My brother's wedding was under that sheet. Also it rained. Also the marriage is fine. Who is playing? Ambewadi? Take TWO sheets.",
+  [
+   [
+    "Thank you, Kaka.",
+    "sheet_haldi"
+   ]
+  ]
+ ],
+ "sheet_haldi": [
+  "Prakash Kaka",
+  "And this is haldi for Aaji, she sent word. She knew you would forget. She said 'he will forget', and she was smiling."
+ ],
+ "sheet_lent": [
+  "Prakash Kaka",
+  "The sheet is already there! I sent it with six umbrellas. Learned my lesson about rain. Run!"
+ ],
+ "aaji_stuck": [
+  "Aaji",
+  "I only went for lemons. Now the road has become the Godavari. Don't stop for me, you have your match.",
+  [
+   [
+    "Hold my arm. We'll go slowly.",
+    "aaji_yes",
+    "help"
+   ],
+   [
+    "I'll send someone, I promise!",
+    "aaji_no",
+    "leave"
+   ]
+  ]
+ ],
+ "aaji_yes": [
+  "Aaji",
+  "Slowly is the only speed I have. In the mill canteen I crossed this road with forty kilos of rice, you know."
+ ],
+ "aaji_home": [
+  "Aaji",
+  "There. Dry as a papad. Now go and touch some people."
+ ],
+ "aaji_no": [
+  "Aaji",
+  "Another promise! My shelf is full. Go, go."
+ ],
+ "court_dry": [
+  "Bhau",
+  "Who brought the sheet? This one? Hm. The mat is dry because of this one. Nobody tell him I said that."
+ ],
+ "rivals": [
+  "Bhau",
+  "Listen. Ambewadi side lives beyond Kasara. Their last train is the nine-forty. So: four raids, then we see what the clock says."
+ ],
+ "scout": [
+  "Ira",
+  "I've been watching them warm up. They don't watch your hands. They watch which way you went last time. So maybe don't have a last time."
+ ],
+ "one_left": [
+  "Ambewadi captain",
+  "Nine-forty is the last train, and it won't hold for us. One more raid. Yours or ours, whatever the score says. Then we run for the station, winners or wet.",
+  [
+   [
+    "One more."
+   ]
+  ]
+ ],
+ "won": [
+  "Ronnie",
+  "{us}-{them}! DID YOU SEE, did everyone SEE, I taught him that! Bhau is crying! It's rain, he says it's rain!"
+ ],
+ "lost": [
+  "Ronnie",
+  "{us}-{them}. One raid. ONE. ...You went in for it, though. With the whole court shouting. Last year nobody even went in. Come. Chai."
+ ],
+ "chai_all": [
+  "Raju",
+  "On the house tonight! The house is a plank, but still. Who touched whom? Start from the beginning. Leave nothing out. Add a little."
+ ],
+ "notebook": [
+  "Chintu",
+  "I wrote every raid in my maths book. Page nine. Look: what they did, what YOU did, and which way you went. I drew arrows."
+ ],
+ "read_high": [
+  "Ira",
+  "Their defenders moved before you did. Watch: you went the same way again here, and here. From the arrows alone I could call your next move {read}% of the time. Guessing blind gets you thirty-three.",
+  [
+   [
+    "They were reading me?",
+    "why"
+   ],
+   [
+    "I'm that boring?",
+    "why"
+   ]
+  ]
+ ],
+ "read_low": [
+  "Ira",
+  "I tried to guess your next move from the arrows. {read}%. Blind guessing gets thirty-three. Either you're a genius or you have no plan.",
+  [
+   [
+    "Bit of both.",
+    "why"
+   ]
+  ]
+ ],
+ "why": [
+  "Ira",
+  "It isn't clever, what they did. It's only counting: after this, he usually does that. A phone could do it. A phone would be better at it than them, and worse at everything else.",
+  [
+   [
+    "So if I change...?",
+    "dare"
+   ]
+  ]
+ ],
+ "dare": [
+  "Ronnie",
+  "Mat's still wet. Nobody's home till eleven. One more raid. We'll stand exactly where we'd stand for the old you. Be somebody else.",
+  [
+   [
+    "One more raid.",
+    "",
+    "again"
+   ],
+   [
+    "My legs have resigned.",
+    "",
+    "home"
+   ]
+  ]
+ ],
+ "again_better": [
+  "Ira",
+  "{before}% before. This time, {after}%. You stopped being a pattern for half a minute. How did it feel?",
+  [
+   [
+    "Terrifying.",
+    "again_end"
+   ],
+   [
+    "Like cheating.",
+    "again_end"
+   ]
+  ]
+ ],
+ "again_same": [
+  "Ira",
+  "{before}% before, {after}% now. Habits are strong. You don't even notice you have them. I do the same thing with commas.",
+  [
+   [
+    "One day.",
+    "again_end"
+   ]
+  ]
+ ],
+ "again_end": [
+  "Ronnie",
+  "Now THAT is a raider. Same time tomorrow? Don't say four o'clock. Don't promise anyone anything."
+ ],
+ "home_haldi": [
+  "Aaji",
+  "Haldi. You remembered.",
+  [
+   [
+    "Kaka remembered.",
+    "home_end"
+   ],
+   [
+    "Of course.",
+    "home_lie"
+   ]
+  ]
+ ],
+ "home_lie": [
+  "Aaji",
+  "Of course! And who told Prakash to remind you? ...Eat. Then tell me about the last raid. Slowly. I have till morning."
+ ],
+ "home_end": [
+  "Aaji",
+  "Good. The truth keeps longer than haldi. Eat. Then tell me about the last raid. Slowly."
+ ],
+ "home_plain": [
+  "Aaji",
+  "I heard it from the steps. The whole road heard it. Eat first. Then tell me slowly, from the beginning."
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "wake": [
+  "Prakash Kaka",
+  "(Six o'clock. The road is empty, the shutter is stuck, and some genius has left three crates on the footpath. Good morning, Dadar.)",
+  [
+   [
+    "Up she goes."
+   ]
+  ]
+ ],
+ "crates": [
+  "Prakash Kaka",
+  "Bread, milk, and the box my nephew sends every year. Lift with the knees. The knees have written a letter of complaint."
+ ],
+ "c_chintu": [
+  "Chintu",
+  "Kaka, one toffee. On account.",
+  [
+   [
+    "Eleven already, chintu-sheth. Here's twelve.",
+    "c_chintu_y",
+    "kind"
+   ],
+   [
+    "The account is closed. The accountant is asleep.",
+    "c_chintu_n",
+    "firm"
+   ]
+  ]
+ ],
+ "c_chintu_y": [
+  "Chintu",
+  "When I play for India you'll get a pass. General stand."
+ ],
+ "c_chintu_n": [
+  "Chintu",
+  "Then I'm taking my business to... (looks at road) ...okay, one toffee, cash."
+ ],
+ "c_sunita": [
+  "Sunita Tai",
+  "Half litre, full cream, and the forty rupees from 2017.",
+  [
+   [
+    "Full cream. What forty rupees?",
+    "c_sunita_2",
+    "deny"
+   ],
+   [
+    "Full cream, and here. Forty. Frame it.",
+    "c_sunita_3",
+    "pay"
+   ]
+  ]
+ ],
+ "c_sunita_2": [
+  "Sunita Tai",
+  "Nine years he has asked me 'what forty rupees'. With the same face."
+ ],
+ "c_sunita_3": [
+  "Sunita Tai",
+  "...I don't know what to say. I had a whole speech. Prakash, are you well?"
+ ],
+ "c_aaji": [
+  "Aaji",
+  "The usual. You remember the usual.",
+  [
+   [
+    "Poha, jaggery, one Parle.",
+    "c_aaji_y",
+    "right"
+   ],
+   [
+    "Rice and... soap?",
+    "c_aaji_n",
+    "wrong"
+   ],
+   [
+    "Everyone's usual is different, Aaji.",
+    "c_aaji_n",
+    "wrong"
+   ]
+  ]
+ ],
+ "c_aaji_y": [
+  "Aaji",
+  "Thirty years and he still gets it right. My knee is paining, Prakash. Not stairs pain. Sky pain. Order something."
+ ],
+ "c_aaji_n": [
+  "Aaji",
+  "Poha, jaggery, one Parle! What is happening to this road? ...My knee is paining, Prakash. Sky pain. Order something."
+ ],
+ "ledger": [
+  "Prakash Kaka",
+  "(Monsoon before last I threw forty breads to the crows. Last monsoon I ran out by seven and they went to the supermarket. The SUPERMARKET. Tonight I'm going to get it right. Let me ask the road.)"
+ ],
+ "ask_raju": [
+  "Raju",
+  "When it rains the trains are late, when the trains are late everybody comes out together, and when everybody comes out together, I need a second kettle. You'll need a second everything.",
+  [
+   [
+    "How many is 'everything'?",
+    "ask_raju2"
+   ]
+  ]
+ ],
+ "ask_raju2": [
+  "Raju",
+  "More than usual and less than you'll panic and buy."
+ ],
+ "ask_shinde": [
+  "Havaldar Shinde",
+  "If it's drizzle, they'll come. If it's proper rain, they'll come faster. If Khadda Chowk goes under, Kaka, they won't come at all. I'll be standing in it. I'll wave.",
+  [
+   [
+    "Does it go under often?",
+    "ask_shinde2"
+   ]
+  ]
+ ],
+ "ask_shinde2": [
+  "Havaldar Shinde",
+  "When the tide is in and the drains are full of chips packets. Nobody writes that in your notebook, do they?"
+ ],
+ "ask_aaji": [
+  "Aaji",
+  "The radio says some rain. The radio has no knee. This is the big one, Prakash. The one with a name.",
+  [
+   [
+    "Big big?",
+    "ask_aaji2"
+   ]
+  ]
+ ],
+ "ask_aaji2": [
+  "Aaji",
+  "I have taken the pickles in."
+ ],
+ "nephew": [
+  "Nephew, on the phone",
+  "Kaka! I put your ledger in the laptop. Forty-two evenings. It drew a line: every time there's more rain, you sell more. It's beautiful, Kaka. It says for tonight...",
+  [
+   [
+    "Wait. Let me look at it on paper.",
+    "nephew2"
+   ]
+  ]
+ ],
+ "nephew2": [
+  "Nephew, on the phone",
+  "Okay but it's only seen what you wrote down. Has it ever seen a REAL storm? ...No, highest is 'umbrella weather'. Should still be fine! Lines go on!"
+ ],
+ "order": [
+  "Prakash Kaka",
+  "(So. The notebook says one number. My stomach says another. The laptop says a third. And three people told me things that aren't in any of them.)",
+  [
+   [
+    "Sit down and write the order."
+   ]
+  ]
+ ],
+ "to_bazaar": [
+  "Prakash Kaka",
+  "Wholesale is in Kapad Bazaar, second lane. My scooter is by the bike corner. And look at that sky. That sky has a lawyer."
+ ],
+ "haggle": [
+  "Wholesaler",
+  "Kaka! For you, special price. Everyone wants bread today. Ten percent over list.",
+  [
+   [
+    "Ten over? I taught you to DRIVE. List price.",
+    "haggle_mid",
+    "list"
+   ],
+   [
+    "Fine, fine. It's going to rain.",
+    "haggle_pay",
+    "over"
+   ],
+   [
+    "I'll walk to the next shop. Slowly.",
+    "haggle_walk",
+    "walk"
+   ]
+  ]
+ ],
+ "haggle_mid": [
+  "Wholesaler",
+  "You failed me twice! ...List price. And you never tell anyone I hit the dog. The dog was fine."
+ ],
+ "haggle_pay": [
+  "Wholesaler",
+  "Pleasure. I'll load it myself."
+ ],
+ "haggle_walk": [
+  "Wholesaler",
+  "Kaka. Kaka! Come back. Five under. My wife will kill me. Five under."
+ ],
+ "carry_back": [
+  "Prakash Kaka",
+  "Now home before the sky signs the papers. If the chowk is under, go round, or the bread becomes soup."
+ ],
+ "soaked": [
+  "Prakash Kaka",
+  "(Straight through the water. {lost} breads have become pudding. Very good, Prakash. Excellent.)"
+ ],
+ "dry": [
+  "Prakash Kaka",
+  "(Not one drop. Thirty-one years of telling people to go round puddles. I finally listened.)"
+ ],
+ "open": [
+  "Prakash Kaka",
+  "(Here it comes. Six o'clock. Lamps on, shutter up, stomach in.)"
+ ],
+ "stuck": [
+  "Young mother with a school bag",
+  "Uncle, I have the child, and it's... I left my purse at home. Is there any umbrella I could, I'd bring it back tomorrow...",
+  [
+   [
+    "Take it. Take two. Bring back whichever you like.",
+    "stuck_lend",
+    "lend"
+   ],
+   [
+    "One-eighty, beta. I also have a shop to run.",
+    "stuck_sell",
+    "sell"
+   ],
+   [
+    "Stand inside till it slows. Chintu will entertain the child.",
+    "stuck_wait",
+    "shelter"
+   ]
+  ]
+ ],
+ "stuck_lend": [
+  "Young mother with a school bag",
+  "Really? You don't even know my name!"
+ ],
+ "stuck_sell": [
+  "Young mother with a school bag",
+  "...No, it's all right. We'll run."
+ ],
+ "stuck_wait": [
+  "Chintu",
+  "Do you know about VOLCANOES?"
+ ],
+ "dark": [
+  "Prakash Kaka",
+  "(And the lights go. Whole road. Naturally.)",
+  [
+   [
+    "Candles from under the counter. One each, free.",
+    "dark_give",
+    "give"
+   ],
+   [
+    "Candles! Five rupees! Who wants candles!",
+    "dark_sell",
+    "sell"
+   ]
+  ]
+ ],
+ "dark_give": [
+  "Sunita Tai",
+  "Prakash is giving something free. Somebody write down the date."
+ ],
+ "dark_sell": [
+  "Sunita Tai",
+  "Even God charges less for light, Prakash. ...Give me four."
+ ],
+ "count_in": [
+  "Nephew, on the phone",
+  "Kaka! How did we do? How did MY LINE do?"
+ ],
+ "count_flood": [
+  "Prakash Kaka",
+  "Your line said {model} breads. {wanted} people asked. The road was a swimming pool, beta. Your line doesn't know about swimming pools."
+ ],
+ "count_dry": [
+  "Prakash Kaka",
+  "Your line said {model} breads. {wanted} people asked. The drains were open, the road was a road. Your line was lucky. Or somebody with a bucket was good."
+ ],
+ "count_best": [
+  "Prakash Kaka",
+  "So tonight the closest was {best}. Tomorrow it'll be someone else. That's the trouble with closest."
+ ],
+ "count_you": [
+  "Nephew, on the phone",
+  "And you?"
+ ],
+ "count_you2": [
+  "Prakash Kaka",
+  "I ordered {yours}. Profit, ₹{profit}. Don't tell your aunty."
+ ],
+ "whatif": [
+  "Nephew, on the phone",
+  "Want to try it again? On paper. Pretend something was different.",
+  [
+   [
+    "Pretend the drains were clear.",
+    "",
+    "drains"
+   ],
+   [
+    "Pretend it only drizzled.",
+    "",
+    "drizzle"
+   ],
+   [
+    "Pretend I'd believed only the laptop.",
+    "",
+    "laptop"
+   ],
+   [
+    "No. I know what happened. Good night.",
+    "",
+    "stop"
+   ]
+  ]
+ ],
+ "whatif_drains": [
+  "Nephew, on the phone",
+  "If the chowk had stayed dry: {wanted} breads wanted, not {was}. The line would have been off by {off}."
+ ],
+ "whatif_drizzle": [
+  "Nephew, on the phone",
+  "Drizzle: {wanted} wanted. The line says {model}. That's the weather it grew up in."
+ ],
+ "whatif_laptop": [
+  "Nephew, on the phone",
+  "Laptop's order, tonight's water: {left} left over, profit ₹{profit}. You made ₹{yours}."
+ ],
+ "note": [
+  "Nephew, on the phone",
+  "So we add a column. 'Water at Khadda.' Next year it'll know.",
+  [
+   [
+    "Next year something else will happen.",
+    "note2"
+   ]
+  ]
+ ],
+ "note2": [
+  "Nephew, on the phone",
+  "...Then we'll add a column for that. Good night, Kaka."
+ ],
+ "end_sold": [
+  "Aaji",
+  "Sold out? In this? Prakash, you listened to my knee."
+ ],
+ "end_left": [
+  "Aaji",
+  "So much bread! Good. Send it to the Wadi court, the boys have been playing in the rain. Nothing is waste if you know who's hungry."
+ ],
+ "end_seven": [
+  "Prakash Kaka",
+  "(Seven umbrellas. I lent six. I have counted three times. Explain that with your laptop.)"
+ ]
+}

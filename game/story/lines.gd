@@ -51,12 +51,33 @@ const TALK := {
 		"any": ["Teekha? Medium? 'Medium' is for people who have given up.", "The pav must be soft, the vada must be loud, the chutney must have opinions."],
 		"rain": ["Rain plus vada pav. God's own combo meal."],
 		"night": ["Oil is off. Come tomorrow. Come hungry."]},
+	"meera": {"any": ["Sorry, I have a test. I always have a test.", "Six letters, 'waits at corners'. It's either 'bus' with extra letters or my sister."], "rain": ["The mogra is happy. I am not the mogra."], "night": ["Home time. Good night."]},
+	"kadam": {"any": ["169 in four minutes. 171 when it feels like it.", "Nineteen years. I have never once missed a bus. Think about that.", "Lost something? Found someone? Either way, this window."], "rain": ["Buses are slow, umbrellas are fast. Stand under my roof."], "night": ["The light stays on. That is most of the job."]},
+	"bhau": {"any": ["Stand straight. No, that is leaning with ambition.", "Kabaddi is simple. Go, touch, come home. Everything else is fear.", "That chimney? I could tell you the shift by the smoke."], "rain": ["Mud is a mat."], "night": ["Sleep. Muscles are made at night. So are regrets."]},
 	"aarav": {"any": ["Sorry, long day. Which platform is this? There's no platform? Very long day."], "rain": ["My notes are now soup."], "night": ["Assignment due at midnight. Started at eleven. Classic."]},
 }
 const STRANGERS := ["Station is straight, then left at the bookshop.", "Bhai, do you have change for five hundred? Nobody has change for five hundred.", "Is it going to rain? My phone says one thing, the crows say another.", "Vada pav first, questions after.", "Arre, sorry, sorry, sorry.", "This footpath used to be wider. Or I used to be thinner.", "The 169 bus? It comes when you stop waiting."]
 
 
+static var _chats := {}
+static var _told := {}  ## memory lines already used today
+
+
+static func chats() -> Dictionary:
+	if _chats.is_empty():
+		_chats = JSON.parse_string(FileAccess.get_file_as_string("res://story/chats.json"))
+	return _chats
+
+
+## What someone remembers comes first, once a day each; then whatever the hour and the weather suggest.
 static func pick(id: String) -> String:
+	if Game.lives.lives.has(id):
+		var memories: Dictionary = Game.lives.lives[id].profile.memories
+		for flag: String in memories:
+			var key := "%s %s %d" % [id, flag, Game.pulse.day]
+			if Game.city.has(flag) and not _told.has(key):
+				_told[key] = true
+				return memories[flag]
 	if not TALK.has(id):
 		return STRANGERS[randi() % STRANGERS.size()]
 	var t: Dictionary = TALK[id]

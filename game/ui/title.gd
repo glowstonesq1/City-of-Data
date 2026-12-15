@@ -2,13 +2,14 @@ extends Node3D
 ## Title and character choice, set in the actual street at golden hour.
 
 const CAST := ["aarav", "ira", "ronnie", "kabir", "prakash_kaka", "sunita_tai", "aaji", "vitthal", "raju", "zoya", "chintu", "shinde"]
-const BIO := {"aarav": "College student. New in Dadar, always five minutes behind.", "ira": "Codes, sketches, notices everything.", "ronnie": "Raunak to his mother. Ronnie to the street.", "kabir": "Working professional. The 8:12 owes him an apology.", "prakash_kaka": "Driving school, opinions, mirrors.", "sunita_tai": "Society secretary. Undefeated at bargaining.",
+const BIO := {"aarav": "College student. New in Dadar, always five minutes behind.", "ira": "Codes, sketches, notices everything.", "ronnie": "Raunak to his mother. Ronnie to the street.", "kabir": "Working professional. The 8:12 owes him an apology.", "prakash_kaka": "Shopkeeper. Taught half of Dadar to drive. Regrets a quarter.", "sunita_tai": "Society secretary. Undefeated at bargaining.",
 	"aaji": "Forty years in the chawl. Her knee predicts rain.", "vitthal": "Dabbawala. Four hands, no mistakes. Almost.", "raju": "Cutting chai, full news.", "zoya": "Fast bowler. State trials next month.", "chintu": "Captain, age eleven. It is his bat.", "shinde": "Traffic havaldar. The whistle is an extension of the man."}
 
 var index := 0
 var _actor: Actor
 var _name := Look.label("", 44, Look.CREAM, true)
 var _bio := Look.label("", 20)
+var _story := Look.label("", 17, Look.MARIGOLD, true)
 var _turn := 0.35
 var _camera := Camera3D.new()
 
@@ -74,6 +75,7 @@ func _ui() -> void:
 	_bio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_bio.custom_minimum_size = Vector2(400, 56)
 	v.add_child(_bio)
+	v.add_child(_story)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	v.add_child(row)
@@ -136,6 +138,8 @@ func _show() -> void:
 	Game.cast_id = CAST[index]
 	_name.text = preload("res://crowd/crowd.gd").NAMES[CAST[index]]
 	_bio.text = BIO[CAST[index]]
+	var arc: Dictionary = Game.lives.lives[CAST[index]].profile.arc
+	_story.text = "★  %s" % arc.title if arc.status == "playable" else "Free life. Their story comes later: %s" % arc.title
 
 
 func _input(event: InputEvent) -> void:

@@ -188,6 +188,7 @@ PARKED = [("scooter", -7.9, -11, E), ("scooter", -8.0, -12.2, E), ("motorbike", 
           ("auto", 85.7, 12, 180), ("auto", 85.7, 15.5, 180), ("auto", 85.7, 19, 180), ("auto", -5.6, 17, 0), ("car_sedan", 22, -33, 90), ("car_hatch", 22, -37, 90), ("bicycle", -20.5, 6.6, 85), ("bicycle", 94, 6.5, 0), ("scooter", -58.5, -6.4, 0),
           ("auto", -5.7, -147, 0), ("auto", -5.7, -151, 0), ("scooter", -30, -101, 90), ("scooter", -30, -102.2, 90), ("bicycle", -32, -101, 80), ("motorbike", -30, -103.4, 90), ("taxi", 5.8, -120, 180), ("car_hatch", 5.8, -170, 180),
           ("scooter", -201.6, -40, 0), ("car_sedan", -201.5, -52, 0), ("taxi", -201.5, 40, 0), ("auto", -201.6, 47, 0), ("auto", -201.6, 51, 0), ("motorbike", -123, 132, 40), ("scooter", -122, 134, 30), ("bus", -5.2, 190, 0), ("car_sedan", 46, 112, 90), ("car_sedan", 46, 115, 90), ("car_hatch", 52, 112, 90), ("taxi", 5.8, 150, 180)]
+TREES = [t for t in TREES if not any(p[0] in ("bus_shelter", "booth", "gate", "bhel_cart", "chai_stall", "vadapav_stall") and abs(p[1] - t[1]) < 3.4 and abs(p[2] - t[2]) < 5.0 for p in PROPS)]
 
 
 def lanes():

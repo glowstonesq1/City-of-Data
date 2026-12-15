@@ -3,22 +3,7 @@ extends Node3D
 
 const NAMES := {"aarav": "Aarav", "ira": "Ira", "ronnie": "Ronnie", "prakash_kaka": "Prakash Kaka", "sunita_tai": "Sunita Tai", "aaji": "Aaji", "kabir": "Kabir", "vitthal": "Vitthal", "raju": "Raju", "shinde": "Havaldar Shinde", "zoya": "Zoya", "chintu": "Chintu"}
 const TINTS: Array[Color] = [Color.WHITE, Color(1, 0.72, 0.60), Color(0.65, 0.85, 1.0), Color(0.75, 1.0, 0.72), Color(1.0, 0.92, 0.58), Color(0.85, 0.72, 1.0), Color(0.62, 0.62, 0.68), Color(1.0, 0.65, 0.78)]
-const CROWD_CAST := ["kabir", "ira", "sunita_tai", "aarav", "prakash_kaka", "raju", "ronnie", "aaji", "kabir", "ira", "vitthal", "sunita_tai"]
-## id: [[from hour, spot or position, yaw degrees, clip], ...]
-const ROUTINES := {
-	"prakash_kaka": [[6.0, Vector3(-28.6, 0.63, 8.86), 180.0, "sit_talk"], [9.0, Vector3(61.5, 0.17, 6.5), 180.0, "talk"], [18.0, Vector3(-15.9, 0.17, 9.4), 90.0, "talk"], [22.5, null, 0.0, ""]],
-	"sunita_tai": [[7.0, Vector3(44.2, 0.17, 73.4), 180.0, "idle"], [9.5, Vector3(41.0, 0.17, 29.2), 20.0, "talk"], [17.0, Vector3(43.4, 0.17, 72.6), 160.0, "talk"], [21.5, null, 0.0, ""]],
-	"aaji": [[5.5, Vector3(-39.4, 0.17, -31.6), 90.0, "idle"], [11.0, Vector3(-40.9, 0.17, -29.0), 20.0, "idle"], [22.0, null, 0.0, ""]],
-	"ronnie": [[10.0, Vector3(34.0, 0.17, -5.6), 10.0, "fold_arms"], [23.0, null, 0.0, ""]],
-	"kabir": [[7.5, Vector3(8.5, 0.17, -18.2), -90.0, "phone"], [10.0, null, 0.0, ""], [18.2, Vector3(84.6, 0.17, -6.9), 90.0, "phone"], [22.0, null, 0.0, ""]],
-	"vitthal": [[8.0, Vector3(92.4, 0.17, 5.6), -90.0, "idle"], [20.0, null, 0.0, ""]],
-	"raju": [[5.0, Vector3(-13.5, 0.17, 7.75), 180.0, "interact"], [23.5, null, 0.0, ""]],
-	"shinde": [[7.0, Vector3(-8.6, 0.17, -7.2), 45.0, "call"], [22.0, null, 0.0, ""]],
-	"zoya": [[6.0, Vector3(-36.8, 0.18, 48.0), 170.0, "fold_arms"], [20.0, null, 0.0, ""]],
-	"chintu": [[7.0, Vector3(-43.2, 0.18, 26.8), 0.0, "bat_idle"], [20.0, null, 0.0, ""]],
-	"ira": [[8.0, Vector3(-40.6, 0.63, 8.86), 180.0, "sit"], [21.0, null, 0.0, ""]],
-}
-
+const STREET := ["x_student", "x_clerk", "x_elder", "x_worker", "x_girl", "x_aunty", "x_nurse", "x_student", "x_clerk", "x_worker", "x_girl", "x_boy"]  ## faces that belong to nobody with a name
 var named := {}
 var strangers: Array[Person] = []
 var limit := 34
@@ -30,24 +15,39 @@ var _sport_time := 0.0
 var _ball: Node3D
 var _football: RigidBody3D
 var sport_paused := false
+var kabaddi_paused := false
+var guests: Array[Person] = []  ## people a story has put in the road, so drivers brake for them too
 
 
 func _ready() -> void:
 	add_to_group(&"crowd")
-	limit = {"low": 12, "medium": 22}.get(Quality.level(), 34)
-	for id: String in ROUTINES:
-		if id == Game.cast_id:
-			continue
-		var p := _make(id)
-		p.id = id
-		p.display = NAMES[id]
-		p.role = "named"
-		named[id] = p
+	limit = {"low": 14, "medium": 24}.get(Quality.level(), 36)
+	for id: String in Game.lives.lives:
+		if id != Game.cast_id:
+			add_resident(id)
+	Game.lives.met.connect(_overhear)
 	_vendors()
 	_sports()
 	for i in limit:
 		_stranger(false)
-	_routines(true)
+
+
+func add_resident(id: String) -> Person:
+	var p := _make(id)
+	p.id = id
+	p.display = Game.lives.lives[id].profile.name
+	p.role = "named"
+	named[id] = p
+	p.global_position = Game.lives.lives[id].pos
+	if Game.styles.get(id) is Dictionary:
+		p.actor.apply_style(Game.styles[id])
+	return p
+
+
+func remove_resident(id: String) -> void:
+	if named.has(id):
+		named[id].queue_free()
+		named.erase(id)
 
 
 func _make(cast: String, tint := Color.WHITE) -> Person:
@@ -58,11 +58,11 @@ func _make(cast: String, tint := Color.WHITE) -> Person:
 
 
 func _vendors() -> void:
-	var cast := ["raju", "sunita_tai", "vitthal", "prakash_kaka"]
+	var cast := ["x_worker", "x_aunty", "x_clerk", "x_elder"]
 	var i := 0
-	for kind: StringName in [&"vadapav_stall", &"fruit_cart", &"veg_cart", &"cloth_cart", &"flower_stall"]:
+	for kind: StringName in [&"vadapav_stall", &"bhel_cart", &"flower_stall", &"cloth_cart", &"veg_cart", &"fruit_cart"]:
 		for stall: Node3D in get_tree().get_nodes_in_group(kind):
-			if kind != &"vadapav_stall" and i > limit * 0.5:
+			if kind != &"vadapav_stall" and i > limit:
 				break
 			var mark := stall.find_child("Vendor", true, false) as Node3D
 			if mark == null:
@@ -81,9 +81,7 @@ func _vendors() -> void:
 ## Cricket in the middle, kabaddi on the mat, a football kickabout by the goal.
 func _sports() -> void:
 	var c := Vector3(-40, 0.18, 36)
-	for s: Array in [["bowler", "zoya", Vector3(0.4, 0, 12.5), 180.0], ["keeper", "chintu", Vector3(0.2, 0, -12.6), 0.0], ["fielder", "aarav", Vector3(13, 0, 4), -100.0], ["fielder", "ronnie", Vector3(-12, 0, 7), 110.0], ["fielder", "chintu", Vector3(10, 0, -9), -60.0], ["batter", "aarav", Vector3(-0.35, 0, -9.3), 0.0]]:
-		if s[1] == Game.cast_id and s[0] != "fielder":
-			s[1] = "chintu"
+	for s: Array in [["bowler", "x_student", Vector3(0.4, 0, 12.5), 180.0], ["keeper", "x_boy", Vector3(0.2, 0, -12.6), 0.0], ["fielder", "x_worker", Vector3(13, 0, 4), -100.0], ["fielder", "x_student", Vector3(-12, 0, 7), 110.0], ["fielder", "x_boy", Vector3(10, 0, -9), -60.0], ["batter", "x_student", Vector3(-0.35, 0, -9.3), 0.0]]:
 		var p := _make(s[1], Color(0.75, 0.86, 1.0) if s[0] != "batter" else Color(1, 0.9, 0.6))
 		p.role = s[0]
 		p.post(c + s[2], deg_to_rad(s[3]), &"idle")
@@ -103,7 +101,7 @@ func _sports() -> void:
 		w.global_position = c + Vector3(0, 0, end)
 	var k := Vector3(-24, 0.24, 62)
 	for i in 5:
-		var p := _make(["ronnie", "kabir", "raju", "aarav", "kabir"][i], TINTS[2] if i else TINTS[1])
+		var p := _make(["x_worker", "x_student", "x_clerk", "x_worker", "x_student"][i], TINTS[2] if i else TINTS[1])
 		p.role = "raider" if i == 0 else "defender"
 		p.post(k + (Vector3(1.2, 0, 0) if i == 0 else Vector3(-3.4 + absf(i - 2.5) * 0.5, 0, (i - 2.5) * 1.9)), PI / 2 * (-1.0 if i == 0 else 1.0), &"crouch")
 		p.set_meta("home", p.global_position)
@@ -128,12 +126,12 @@ func _sports() -> void:
 
 
 func _stranger(from_train: bool) -> void:
-	var cast: String = CROWD_CAST[randi() % CROWD_CAST.size()]
+	var cast: String = STREET[randi() % STREET.size()]
 	var p := _make(cast, TINTS[randi() % TINTS.size()])
-	p.base_pace = randf_range(1.05, 1.55) * (0.72 if cast == "aaji" else 1.0)
+	p.base_pace = randf_range(1.05, 1.55) * (0.72 if cast == "x_elder" else 1.0)
 	p.pace = p.base_pace
 	p.role = ["shopper", "commuter", "student", "walker"][randi() % 4]
-	var at := Vector3(94, 0.17, randf_range(-12, 12)) if from_train else Game.planner.graph.get_point_position(randi() % Game.planner.graph.get_point_count())
+	var at := Vector3(94, 0.17, randf_range(-12, 12)) if from_train else _corner(_viewer(), 30.0, 85.0)
 	p.global_position = at
 	_send(p)
 	if not from_train and not p.path.is_empty():
@@ -142,17 +140,30 @@ func _stranger(from_train: bool) -> void:
 	strangers.append(p)
 
 
+func _viewer() -> Vector3:
+	return Game.player.global_position if Game.player else Vector3(-15, 0, 11)
+
+
+## A footpath corner between these distances from a point. The city is large, so strangers live near the camera.
+func _corner(from: Vector3, near: float, far: float) -> Vector3:
+	var g := Game.planner.graph
+	for k in 24:
+		var at := g.get_point_position(randi() % g.get_point_count())
+		var d := at.distance_to(from)
+		if d > near and d < far:
+			return at
+	return g.get_point_position(g.get_closest_point(from + Vector3(near, 0, 0)))
+
+
 func _send(p: Person) -> void:
-	var goal := Vector3.ZERO
-	match p.role:
-		"shopper":
-			goal = Game.spot("market") + Vector3(randf_range(-14, 14), 0, randf_range(-10, 12))
-		"commuter":
-			goal = Game.spot("station") if randf() < 0.5 else Vector3(randf_range(-70, 80), 0, randf_range(-70, 70))
-		"student":
-			goal = [Game.spot("chai"), Game.spot("vadapav"), Game.spot("maidan"), Game.spot("cafe")][randi() % 4]
-		_:
-			goal = Vector3(randf_range(-70, 80), 0, randf_range(-70, 70))
+	var goal := _corner(p.global_position, 20.0, 90.0)
+	if randf() < 0.45:  # somewhere worth going: a stall, a stop, a temple
+		var best := INF
+		for id: String in Game.plan.places:
+			var d := Game.place(id).distance_to(p.global_position) * randf_range(0.6, 1.6)
+			if d > 14.0 and d < best and id not in ["kirana_counter", "chai_counter", "signal"]:
+				best = d
+				goal = Game.place(id)
 	var ids := Game.planner.ids(p.global_position, goal)
 	p.travel(Game.planner.graph.get_point_path(ids[0], ids[-1]) if ids.size() else PackedVector3Array(), ids)
 
@@ -161,6 +172,9 @@ func in_the_road() -> Array[Vector3]:
 	var out: Array[Vector3] = []
 	for p in strangers:
 		if p.in_road:
+			out.append(p.global_position)
+	for p in guests:
+		if is_instance_valid(p) and absf(p.global_position.x) < 8.5:
 			out.append(p.global_position)
 	return out
 
@@ -177,6 +191,7 @@ func _process(delta: float) -> void:
 	var rain := Game.pulse.rain
 	for p in strangers:
 		_walk(p, delta, viewer, rain)
+	_residents(delta, viewer)
 	_play_sports(delta, viewer)
 	_tick -= delta
 	if _tick > 0.0:
@@ -188,9 +203,9 @@ func _process(delta: float) -> void:
 		p.actor.animate(p.global_position.distance_to(viewer) < 70.0)
 		p.actor.set_detail(p.global_position.distance_to(viewer) < 16.0)
 	for p in _posts:
+		p.visible = p.global_position.distance_to(viewer) < 80.0
 		p.actor.animate(p.global_position.distance_to(viewer) < 45.0)
 		p.actor.set_detail(p.global_position.distance_to(viewer) < 12.0)
-	_routines(false)
 	_population(viewer, rain)
 
 
@@ -241,33 +256,89 @@ func _population(viewer: Vector3, rain: float) -> void:
 	elif strangers.size() > want:
 		for p: Person in strangers:
 			if p.global_position.distance_to(viewer) > 55.0:
-				strangers.erase(p)
-				p.queue_free()
+				_drop(p)
 				break
+	for p: Person in strangers.duplicate():  # left behind: someone else turns up nearer
+		if p.global_position.distance_to(viewer) > 115.0:
+			_drop(p)
 
 
-func _routines(force: bool) -> void:
-	var h := Game.pulse.hour()
+func _drop(p: Person) -> void:
+	strangers.erase(p)
+	p.visible = false
+	get_tree().create_timer(0.3).timeout.connect(p.queue_free)  # not in the frame that hid it: the renderer objects
+
+
+## Draw the Lives simulation: walk people who are walking, stand people where they stand.
+func _residents(delta: float, viewer: Vector3) -> void:
 	for id: String in named:
-		if not ROUTINES.has(id):
+		if not Game.lives.lives.has(id):
 			continue
 		var p: Person = named[id]
-		var now: Array = ROUTINES[id][-1]
-		for entry: Array in ROUTINES[id]:
-			if h >= entry[0]:
-				now = entry
-		if now[1] == null:
-			p.visible = false
-			p.gone = true
-			p.global_position = Vector3(0, -20, 0)
-			p.set_meta("slot", -1)
+		var l: LivesSim.Life = Game.lives.lives[id]
+		if l.held or p.talking_to_player:
 			continue
-		p.gone = false
-		if p.get_meta("slot", -2) != now[0] or force:
-			p.set_meta("slot", now[0])
-			p.visible = true
-			var clip := StringName(now[3])
-			p.post(now[1] - (Vector3.UP * 0.47 if str(clip).begins_with("sit") else Vector3.ZERO), deg_to_rad(now[2]), clip)
+		p.gone = l.state == "in"
+		var near := l.pos.distance_to(viewer) < 110.0
+		p.visible = near and not p.gone
+		if not p.visible:
+			p.global_position = l.pos
+			p.set_meta("post", "")
+			continue
+		if l.state == "going":
+			p.set_meta("post", "")
+			_step_to(p, l.pos, delta)
+			continue
+		var mates := Game.lives.company(l.place)
+		var slot := mates.find(id)
+		var key := "%s %s %d %d" % [l.place, l.entry.clip, slot, mates.size()]
+		if p.get_meta("post", "") == key:
+			continue
+		var spot: Array = Game.plan.places[l.place]
+		var yaw := deg_to_rad(spot[3])
+		var seated := str(l.entry.clip).begins_with("sit")
+		var at := l.pos
+		if seated:
+			at += Vector3(cos(yaw), 0, -sin(yaw)) * [0.0, 0.62, -0.62, 1.2][slot % 4]
+		elif mates.size() > 1:
+			var a := TAU * slot / mates.size() + 0.7
+			var r := clampf(0.45 * mates.size(), 0.6, 1.5)
+			at += Vector3(sin(a), 0, cos(a)) * r
+			yaw = a + PI  # talk to the middle of the group
+		elif float(spot[4]) > 0.0:
+			at += Vector3(randf_range(-0.4, 0.4), 0, randf_range(-0.4, 0.4))
+		if p.global_position.distance_to(at) > 0.35 and p.global_position.distance_to(at) < 9.0:
+			_step_to(p, at, delta)
+			p.set_meta("aim", at)
+			if p.global_position.distance_to(at) > 0.35:
+				continue
+		p.set_meta("post", key)
+		p.post(at, yaw, StringName(l.entry.clip))  # the sitting clips already sit at bench height
+
+
+func _step_to(p: Person, at: Vector3, delta: float) -> void:
+	var to := at - p.global_position
+	to.y = 0.0
+	if to.length() > 12.0:
+		p.global_position = at
+		return
+	var v := clampf(to.length() * 1.6, 0.0, 2.2)
+	if to.length() > 0.12:
+		p.face(at, delta, 8.0)
+		p.global_position += to.normalized() * minf(v * delta, to.length())
+	p.global_position.y = 0.17
+	p.actor.locomote(v if to.length() > 0.12 else 0.0)
+
+
+## Two friends met and the player is near enough to catch it.
+func _overhear(a: String, b: String, place: String) -> void:
+	var chats: Dictionary = Lines.chats()
+	var key := LivesSim.pair(a, b)
+	if not chats.has(key) or Game.cast_id in [a, b] or _viewer().distance_to(Game.place(place)) > 13.0 or Game.goal.get("busy", false):
+		return
+	for line: Array in chats[key]:
+		Game.say(line[0], line[1])
+		await get_tree().create_timer(1.6 + str(line[1]).length() * 0.055, false).timeout
 
 
 ## A loop of small plays: run-up, ball, shot, chase; raid and retreat.
@@ -275,7 +346,7 @@ func _play_sports(delta: float, viewer: Vector3) -> void:
 	var near := viewer.distance_to(Vector3(-38, 0, 45)) < 75.0
 	var on := Game.pulse.rain < 0.35 and Game.pulse.hour() > 6.5 and Game.pulse.hour() < 19.2
 	for p in _players:
-		p.visible = on and near and not (sport_paused and p.role in ["bowler", "keeper", "fielder", "batter"])
+		p.visible = on and near and not (sport_paused and p.role in ["bowler", "keeper", "fielder", "batter"]) and not (kabaddi_paused and p.role in ["raider", "defender"])
 	_ball.visible = _ball.visible and on and near and not sport_paused
 	if not (on and near):
 		return

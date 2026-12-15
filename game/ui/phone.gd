@@ -6,8 +6,8 @@ static var _concepts: Dictionary
 
 var _root := Control.new()
 var _body := VBoxContainer.new()
-var _tabs := HBoxContainer.new()
-var _tab := "journal"
+var _tabs := HFlowContainer.new()
+var _tab := "story"
 var _open_concept := ""
 var _waiting_key := ""
 
@@ -36,7 +36,8 @@ func _ready() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 12)
 	frame.add_child(column)
-	_tabs.add_theme_constant_override("separation", 8)
+	_tabs.add_theme_constant_override("h_separation", 6)
+	_tabs.add_theme_constant_override("v_separation", 6)
 	column.add_child(_tabs)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -87,7 +88,7 @@ func _draw_tab() -> void:
 		c.queue_free()
 	for c in _body.get_children():
 		c.queue_free()
-	for id: String in ["journal", "pulse", "map", "people", "settings"]:
+	for id: String in ["story", "people", "map", "journal", "notes", "pulse", "settings"]:
 		var b := Button.new()
 		b.text = Words.t(id)
 		b.custom_minimum_size.y = 44
@@ -217,26 +218,90 @@ func _tab_pulse() -> void:
 func _tab_map() -> void:
 	var m := Minimap.new()
 	m.full = true
-	m.span = 100.0
+	m.span = 215.0
 	m.custom_minimum_size = Vector2(0, 560)
 	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var hud := get_tree().get_first_node_in_group(&"hud_map") as Minimap
 	if hud:
-		m.markers = hud.markers
+		m.markers = hud.markers.duplicate()
 		m.routes = hud.routes
-	for s: Array in [["station", "S"], ["maidan", "M"], ["market", "B"], ["temple", "T"], ["chai", "C"], ["vadapav", "V"]]:
-		m.markers.append({"at": Game.spot(s[0]), "color": Look.CREAM, "icon": s[1]})
+	for s: Array in [["station", "S"], ["maidan", "M"], ["market", "B"], ["temple", "T"], ["chai", "C"], ["quad", "V"], ["garden", "G"], ["koli_lane", "K"], ["promenade", "P"], ["cloth_lane", "Z"], ["court", "W"], ["mill_gate", "L"], ["plaza", "O"]]:
+		m.markers.append({"at": Game.place(s[0]), "color": Look.CREAM, "icon": s[1]})
 	_body.add_child(m)
-	_text("S station   M maidan   B bhaji market   T mandir   C chai   V vada pav", 16, Color(Look.CREAM, 0.7))
+	_text("S station   M maidan   B bhaji market   T mandir   C chai   V Vidya Nagar college   G Baug Circle   K Koliwada   P Sagar Face   Z Kapad Bazaar   W Chawl Wadi   L Girangaon mill   O Glass Compound", 16, Color(Look.CREAM, 0.7))
+
+
+func _button(text: String, on_press: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size.y = 48
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.pressed.connect(on_press)
+	_body.add_child(b)
+	return b
+
+
+func _tab_story() -> void:
+	var world := get_parent()
+	var me: Dictionary = Game.lives.lives[Game.cast_id].profile
+	_text(me.name, 30, Look.MARIGOLD, true)
+	_text(me.occupation, 17, Color(Look.CREAM, 0.75))
+	_text("Wants: %s\nBut: %s" % [me.goal, me.problem], 18)
+	var arc: Dictionary = me.arc
+	var saved: Dictionary = Game.stories.get(Game.cast_id, {})
+	_text("%s.  %s" % [arc.title, arc.logline], 21, Look.CREAM, true)
+	if arc.status != "playable":
+		_text("This story is written but not playable yet. You can still live this life: walk, work, play, talk to people.", 17, Color(Look.CREAM, 0.75))
+	else:
+		for i in arc.chapters.size():
+			var now := int(saved.get("chapter", 0))
+			_text("%s   %s" % ["✓" if i < now or saved.get("done", false) else ("▸" if i == now else "·"), arc.chapters[i]], 18, Look.MARIGOLD if i == now and not saved.get("done", false) else Look.CREAM)
+		if world.story:
+			_text("Now:  %s" % Game.goal.get("text", ""), 19, Look.MARIGOLD)
+			if Game.goal.get("hint", ""):
+				_text("Hint: %s" % Game.goal.hint, 16, Color(Look.CREAM, 0.8))
+			if not Game.goal.get("busy", false):
+				_button(Words.t("aside"), func() -> void:
+					toggle()
+					world.story.put_aside())
+		elif world.mission == null:
+			_button(Words.t("start"), func() -> void:
+				toggle()
+				world.start_story())
+	if Game.heard.size():
+		_text("What people just said", 17, Color(Look.CREAM, 0.6), true)
+		for line: Array in Game.heard.slice(-8):
+			_text("%s:  %s" % line, 16, Color(Look.CREAM, 0.85))
+
+
+func _tab_notes() -> void:
+	var all := CityNotes.all()
+	if Game.notes.is_empty():
+		_text("True things about the city turn up here as you find them. Stand somewhere interesting.", 20, Color(Look.CREAM, 0.7))
+	for id: String in all:
+		if Game.notes.has(id):
+			_text(all[id].title, 21, Look.MARIGOLD, true)
+			_text(all[id].text, 18)
+			_text("Source: " + all[id].source, 13, Color(Look.CREAM, 0.5))
+	_text("%d / %d" % [Game.notes.size(), all.size()], 16, Color(Look.CREAM, 0.5))
 
 
 func _tab_people() -> void:
-	var names: Dictionary = preload("res://crowd/crowd.gd").NAMES
-	for id: String in names:
+	var world := get_parent()
+	for id: String in Game.lives.lives:
+		var me: Dictionary = Game.lives.lives[id].profile
 		if id == Game.cast_id:
 			continue
 		var warmth := float(Game.friends.get(id, 0.0))
-		_text("%s     %s" % [names[id], "a stranger, for now" if warmth == 0.0 else ("knows your face" if warmth < 0.35 else ("knows your chai order" if warmth < 0.75 else "family"))], 19)
+		_text("%s   ·   %s" % [me.name, "a stranger, for now" if warmth == 0.0 else ("knows your face" if warmth < 0.35 else ("knows your chai order" if warmth < 0.75 else "family"))], 20, Look.MARIGOLD, true)
+		if warmth > 0.0 or Game.lives.lives[Game.cast_id].profile.relationships.has(id):
+			_text("%s. Right now: %s (%s)." % [me.occupation, Game.lives.doing(id), Game.lives.where(id)], 16, Color(Look.CREAM, 0.85))
+		else:
+			_text(me.occupation + ".", 16, Color(Look.CREAM, 0.85))
+		if preload("res://crowd/crowd.gd").NAMES.has(id) and world.mission == null and not Game.goal.get("busy", false):
+			_button("%s %s%s" % [Words.t("be"), me.name, "   ★ %s" % me.arc.title if me.arc.status == "playable" else ""], func() -> void:
+				toggle()
+				world.become(id))
 
 
 func _tab_settings() -> void:

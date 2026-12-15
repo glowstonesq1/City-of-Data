@@ -127,6 +127,23 @@ CAST = {
         targets={"head/head-rectangular": .4, "nose/nose-scale-vert-incr": .3, "chin/chin-width-incr": .3},
         skin=("young_caucasian_male", "#8d5c3a"), hair=("short03", "#17110e"), brows="eyebrow009", stubble=.6,
         wear=[("male_casualsuit05", dict(top=None, bottom=None, tint_top="#4b4f55", inner=plain("#8f8f8a"))), ("shoes03", {})]),
+    # ---- the street: eight strangers, so nobody with a name is ever in two places
+    "x_student": dict(about="Passer-by.", stature=1.71, macro=macro(1, .46, .45, .38, .5), targets={"head/head-triangular": .4, "nose/nose-scale-vert-incr": .3, "ears/*-ear-wing-incr": .3},
+        skin=("young_caucasian_male", "#7a4c30"), hair=("culturalibre_hair_02", "#14100d"), brows="eyebrow012", stubble=.1, wear=[("male_casualsuit04", dict(top=plain("#7d2f3a"), bottom=plain("#2c3340"))), ("shoes05", {})]),
+    "x_clerk": dict(about="Passer-by.", stature=1.68, macro=macro(1, .60, .45, .58, .45), targets={"head/head-round": .4, "stomach/stomach-pregnant-incr": .2, "nose/nose-scale-horiz-incr": .3},
+        skin=("middleage_caucasian_male", "#8a5a3b"), hair=("short01", "#1c1714"), brows="eyebrow009", stubble=.1, moustache=dict(color="#1a1411", width=1.2, thick=.005), wear=[("male_casualsuit03", dict(top=plain("#b9c7a8"), bottom=plain("#3a3430"))), ("shoes03", {})]),
+    "x_elder": dict(about="Passer-by.", stature=1.64, macro=macro(1, .86, .35, .42, .42), targets={"head/head-age-incr": .3, "nose/nose-hump-incr": .3, "cheek/*-cheek-volume-decr": .4},
+        skin=("middleage_caucasian_male", "#7e5033"), hair=("short04", "#b8b3aa"), brows="eyebrow010", brow_color="#8d877e", stubble=.2, glasses=("spamrakuen_tbm_glasses_frames_01", "#2a2018"), custom=["chappals"], wear=[("male_casualsuit03", dict(top=plain("#f0ece0"), bottom=plain("#d8d2c2")))]),
+    "x_worker": dict(about="Passer-by.", stature=1.66, macro=macro(1, .56, .68, .42, .45), targets={"head/head-rectangular": .3, "cheek/*-cheek-bones-incr": .4},
+        skin=("young_caucasian_male", "#5f3a24"), hair=("short03", "#120e0c"), brows="eyebrow001", stubble=.7, custom=["chappals", "gamcha"], wear=[("male_casualsuit04", dict(top=plain("#3f6ea3"), bottom=plain("#5a5347")))]),
+    "x_girl": dict(about="Passer-by.", stature=1.60, macro=macro(0, .45, .42, .40, .48, cup=.42), targets={"head/head-round": .3, "nose/nose-point-up": .25, "eyes/*-eye-scale-incr": .3},
+        skin=("young_caucasian_female", "#9a6a46"), hair=("long01", "#1a110c"), brows="eyebrow001", lips="#8a4238", wear=[("female_casualsuit01", dict(top=plain("#2f7d6b"), bottom=plain("#e4ddca"))), ("shoes06", {})]),
+    "x_aunty": dict(about="Passer-by.", stature=1.55, macro=macro(0, .68, .35, .64, .42, .4, cup=.6), targets={"head/head-oval": .4, "nose/nose-hump-incr": .2, "neck/neck-double-incr": .2},
+        skin=("middleage_caucasian_female", "#7c4d31"), hair=("rehmanpolanski_hair_bun_brown", "#2a2320"), brows="eyebrow010", lips="#7a342e", custom=["saree"], saree=dict(cloth=saree("#b5402f", "#1f4a3a", "#e0b04a", "#f2d9a0"), blouse=plain("#1f4a3a")), jewels=True),
+    "x_nurse": dict(about="Passer-by.", stature=1.58, macro=macro(0, .55, .42, .50, .45, cup=.5), targets={"head/head-oval": .3, "chin/chin-triangle": .3},
+        skin=("middleage_caucasian_female", "#93603f"), hair=("rehmanpolanski_hair_bun_brown", "#120d0a"), brows="eyebrow004", lips="#8a3f38", custom=["saree"], saree=dict(cloth=saree("#c9d6e6", "#3a5f8a", "#e8eef4", "#3a5f8a", booti=False), blouse=plain("#3a5f8a"))),
+    "x_boy": dict(about="Passer-by.", stature=1.44, macro=macro(1, .32, .45, .38, .5), targets={"head/head-oval": .4, "mouth/mouth-angles-up": .3},
+        skin=("young_caucasian_male", "#70452b"), hair=("short03", "#130e0b"), brows="eyebrow012", stubble=0, wear=[("male_casualsuit04", dict(top=plain("#d7a328"), bottom=plain("#4a3a2c"))), ("shoes05", {})]),
 }
 
 

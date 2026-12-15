@@ -15,6 +15,17 @@ var _prompt_text := RichTextLabel.new()
 var _job := Look.panel(Look.plate(Look.CREAM, Look.RED, 4, 12, 3))
 var _job_title := Look.label("", 17, Look.RED, true)
 var _job_detail := Look.label("", 16, Look.INK)
+var _right := VBoxContainer.new()  ## the story goal, and under it whatever job is running
+var _goal := Look.panel(Look.plate(Color(Look.INK, 0.80), Color(Look.MARIGOLD, 0.8), 8, 12, 2))
+var _goal_who := Look.label("", 13, Look.MARIGOLD, true)
+var _goal_text := Look.label("", 18, Look.CREAM, true)
+var _goal_steps := Look.label("", 15, Look.CREAM)
+var _goal_hint := Look.label("", 14, Color(Look.CREAM, 0.75))
+var _goal_age := 0.0
+var _hint_asked := false
+var _district := ""
+var _news := ""
+var _district_age := 0.0
 var _speech := Look.panel(Look.plate(Color(Look.INK, 0.86), Color(Look.MARIGOLD, 0.8), 12, 16))
 var _speaker := Look.label("", 17, Look.MARIGOLD, true)
 var _words := Look.label("", 21)
@@ -39,7 +50,14 @@ func _ready() -> void:
 	Game.money_changed.connect(func(v: int) -> void: _money.text = "₹ %d" % v)
 	Game.objective_changed.connect(objective)
 	Game.concept_found.connect(_found)
-	Game.pulse.happened.connect(func(_kind: StringName, text: String) -> void: toast(text, true))
+	Game.goal_changed.connect(_show_goal)
+	Game.note_found.connect(func(id: String) -> void:
+		Sound.play("discover", Vector3.INF, -12.0)
+		toast("%s: %s" % [Words.t("note"), CityNotes.all()[id].title], true))
+	Game.pulse.happened.connect(func(kind: StringName, text: String) -> void:
+		if kind in [&"rain", &"water", &"match"] and text != _news:  # the rest is in the phone, under Pulse
+			_news = text
+			toast(text, true))
 	_money.text = "₹ %d" % Game.money
 	get_viewport().size_changed.connect(_layout)
 	_layout()
@@ -78,8 +96,28 @@ func _build() -> void:
 	lines.add_child(_job_title)
 	lines.add_child(_job_detail)
 	_job.add_child(lines)
-	_pin(_job, Control.PRESET_TOP_RIGHT, Vector2(-22, 20), Vector2(-1, 1))
+	var ask := VBoxContainer.new()
+	ask.add_theme_constant_override("separation", 1)
+	for l: Label in [_goal_who, _goal_text, _goal_steps, _goal_hint]:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = 290
+		ask.add_child(l)
+	_goal.add_child(ask)
+	_goal.mouse_filter = Control.MOUSE_FILTER_STOP  # tapping the goal asks for a hint
+	_goal.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed or e is InputEventScreenTouch and e.pressed:
+			_hint_asked = true)
+	_right.add_theme_constant_override("separation", 8)
+	_right.add_child(_goal)
+	_right.add_child(_job)
+	for c: Control in [_goal, _job]:
+		c.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_pin(_right, Control.PRESET_TOP_RIGHT, Vector2(-22, 20), Vector2(-1, 1))
+	_goal.visible = false
 	_job.visible = false
+	var way := Waypoint.new()
+	_root.add_child(way)
+	way.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_prompt_text.bbcode_enabled = true
 	_prompt_text.fit_content = true
 	_prompt_text.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -127,7 +165,8 @@ func _layout() -> void:
 	map.custom_minimum_size = Vector2(side, side)
 	map.size = Vector2(side, side)
 	_words.custom_minimum_size.x = minf(640.0, view.x * 0.62)
-	_job_detail.custom_minimum_size.x = 220.0 if narrow else 290.0
+	for l: Label in [_job_detail, _goal_who, _goal_text, _goal_steps, _goal_hint]:
+		l.custom_minimum_size.x = 190.0 if view.x < 700.0 else (220.0 if narrow else 290.0)
 	for c: Control in _root.get_children():
 		if not c.has_meta("at"):
 			continue
@@ -139,8 +178,14 @@ func _layout() -> void:
 			c.offset_right = c.offset_left + side
 			c.offset_bottom = c.offset_top + side
 			continue
-		if c == _job and Controls.touch_mode:
-			at = Vector2(-side - 40, 20)
+		if c == _right and Controls.touch_mode:
+			at = Vector2(-22, side + 34) if view.x < view.y else Vector2(-side - 40, 20)
+		if c == _toasts and view.x < view.y:
+			at = Vector2(22, side + 34)
+		if c == _speech and view.x < view.y:
+			at = Vector2(0, -300)  # above the thumbs
+		if c == _prompt and view.x < view.y:
+			at = Vector2(0, -330)
 		var inset := Vector2(safe.position.x if at.x > 0 else (-(view.x - safe.end.x) if at.x < 0 else 0.0), safe.position.y if at.y > 0 else (-(view.y - safe.end.y) if at.y < 0 else 0.0))
 		var shift := at + inset
 		c.offset_left = shift.x
@@ -154,6 +199,15 @@ func _process(delta: float) -> void:
 	_clock.text = pulse.clock_text()
 	var sky := "Heavy rain" if pulse.rain > 0.6 else ("Rain" if pulse.rain > 0.12 else ("Cloudy" if pulse.cloud > 0.6 else "Clear"))
 	_weather.text = "Day %d  ·  %s" % [pulse.day, sky]
+	_goal_age += delta
+	var hint: String = Game.goal.get("hint", "")
+	_goal_hint.visible = hint != "" and (_hint_asked or _goal_age > 45.0)
+	if Input.is_action_just_pressed("hint"):
+		_hint_asked = true
+	_district_age -= delta
+	if _district_age <= 0.0:
+		_district_age = 1.0
+		_name_district()
 	if _speech_left > 0.0 and not _asking:
 		_speech_left -= delta
 		if _speech_left <= 0.0:
@@ -180,6 +234,41 @@ func show_prompt(target: Interactable, vehicle: Node3D) -> void:
 func _key(action: String) -> String:
 	var k := Controls.key_name(action)
 	return "" if k == "" else "[bgcolor=#f5a524][color=#15120f][b]  %s  [/b][/color][/bgcolor]   " % k
+
+
+func _show_goal(g: Dictionary) -> void:
+	_goal.visible = not g.is_empty()
+	if g.is_empty():
+		return
+	var fresh: bool = _goal_text.text != g.text
+	_goal_who.text = "%s  ·  %s" % [str(g.who).to_upper(), g.title]
+	_goal_text.text = g.text
+	_goal_steps.text = "\n".join(g.steps.map(func(s: Array) -> String: return ("✓  " if s[1] else "○  ") + s[0]))
+	_goal_steps.visible = not g.steps.is_empty()
+	_goal_hint.text = "Hint: " + str(g.hint)
+	if fresh:
+		_goal_age = 0.0
+		_hint_asked = false
+		_goal.modulate = Color(1.6, 1.5, 1.2)
+		create_tween().tween_property(_goal, "modulate", Color.WHITE, 0.8)
+		_layout.call_deferred()
+
+
+## Say where we are when we cross into somewhere new.
+func _name_district() -> void:
+	var p := Game.player
+	if p == null:
+		return
+	for key: String in Game.plan.districts:
+		var d: Array = Game.plan.districts[key]
+		for b: String in d[3]:
+			var r: Array = Game.plan.blocks[b]
+			if p.global_position.x > r[0] and p.global_position.x < r[2] and p.global_position.z > r[1] and p.global_position.z < r[3]:
+				if key != _district:
+					if _district != "" and not _asking:
+						toast("%s  ·  %s\n%s" % [d[1], d[0], d[2]])
+					_district = key
+				return
 
 
 func objective(title: String, detail: String) -> void:
@@ -218,6 +307,7 @@ func _say(speaker: String, text: String, seconds: float) -> void:
 	if not Game.settings.subtitles and not _asking:
 		return
 	_speaker.text = speaker
+	Game.remember_line(speaker, text)
 	_words.text = text
 	_speech.visible = true
 	_speech.reset_size()

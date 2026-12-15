@@ -4,6 +4,7 @@ extends Node3D
 
 var label := ""
 var radius := 1.9
+var pull := 0.0  ## story prompts win over everyday ones standing in the same spot
 var action: Callable
 var available: Callable
 

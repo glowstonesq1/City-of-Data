@@ -83,6 +83,8 @@ func _walk(delta: float) -> void:
 	var top := SPRINT if Controls.held("sprint") else (JOG if stick.length() > 0.72 else WALK)
 	if carrying:
 		top = minf(top, JOG)
+	if Game.pulse.water > 0.15 and Vector2(global_position.x - Game.plan.flood[0], global_position.z - Game.plan.flood[1]).length() < Game.plan.flood[2]:
+		top *= lerpf(1.0, 0.42, Game.pulse.water)  # knee deep
 	var speed := top * stick.length()
 	var grounded := is_on_floor()
 	var grip := (11.0 if grounded else 2.6) * lerpf(1.0, 0.72, Game.pulse.rain)  # wet tiles
@@ -145,7 +147,7 @@ func _find_targets() -> void:
 			var d := to.length()
 			if d > i.radius or not i.can_use():
 				continue
-			var score := d - 0.6 * facing.dot(to.normalized() if d > 0.01 else facing)
+			var score := d - i.pull - 0.6 * facing.dot(to.normalized() if d > 0.01 else facing)
 			if score < best_score:
 				best_score = score
 				best = i

@@ -1,0 +1,417 @@
+{
+ "club": [
+  "Ira",
+  "(Four o'clock light. Club starts late because the projector is 'warming up'. Three sketches. Draw what people do, not what they look like.)",
+  [
+   [
+    "Go."
+   ]
+  ]
+ ],
+ "s_canteen": [
+  "Ira",
+  "Five people, four chairs. The fifth has been about to leave for twenty minutes."
+ ],
+ "s_stop": [
+  "Ira",
+  "Everyone at a bus stop stands exactly one arm apart. Except when someone doesn't let them."
+ ],
+ "s_band": [
+  "Ira",
+  "Nine trees, one bandstand, six lamps. All six dead. The path is empty by seven. Nobody decided that. It just got decided."
+ ],
+ "notice": [
+  "Ira",
+  "The girl with the braid moved to the end of the shelter. He moved too. She moved back. So did he. Everyone else is reading their phone very hard."
+ ],
+ "stop": [
+  "Ira",
+  "She hasn't asked for anything. She has looked up twice. What do I do?",
+  [
+   [
+    "Stand next to her. 'Is this right for the 169?'",
+    "side",
+    "beside"
+   ],
+   [
+    "Ask her quietly if she's okay.",
+    "side",
+    "ask"
+   ],
+   [
+    "Get the controller from her booth first.",
+    "booth_first",
+    "booth"
+   ],
+   [
+    "Wait a bit. Maybe it's nothing.",
+    "wait",
+    "wait"
+   ]
+  ]
+ ],
+ "wait": [
+  "Man at the stop",
+  "Arre, why so serious? I'm only talking. Smile a little.",
+  [
+   [
+    "That's enough waiting.",
+    "stop2"
+   ]
+  ]
+ ],
+ "stop2": [
+  "Ira",
+  "She's holding her bag in front of her now. Nobody else has looked up.",
+  [
+   [
+    "Stand next to her. 'Is this right for the 169?'",
+    "side",
+    "beside"
+   ],
+   [
+    "Ask her quietly if she's okay.",
+    "side",
+    "ask"
+   ],
+   [
+    "Get the controller from her booth.",
+    "booth_first",
+    "booth"
+   ]
+  ]
+ ],
+ "side": [
+  "Meera",
+  "...It is. It's late. (quietly) I don't know him. Could you just stand here?",
+  [
+   [
+    "Of course.",
+    "side2"
+   ],
+   [
+    "As long as you like.",
+    "side2"
+   ]
+  ]
+ ],
+ "side2": [
+  "Meera",
+  "Thank you. You don't have to say anything to him. I'd really rather you didn't.",
+  [
+   [
+    "Then I won't. What would you like to do?",
+    "choose"
+   ]
+  ]
+ ],
+ "booth_first": [
+  "Ira",
+  "(She's forty metres away. Quick, then.)",
+  [
+   [
+    "Go."
+   ]
+  ]
+ ],
+ "kadam_call": [
+  "Kadam Madam",
+  "At my stop? Show me. No running, no shouting. We ask her first, not him.",
+  [
+   [
+    "This way."
+   ]
+  ]
+ ],
+ "after_booth": [
+  "Meera",
+  "You told someone.",
+  [
+   [
+    "I did. I should have asked you first.",
+    "after_booth2",
+    "sorry"
+   ],
+   [
+    "I didn't know what else to do.",
+    "after_booth2",
+    "honest"
+   ]
+  ]
+ ],
+ "after_booth2": [
+  "Meera",
+  "It's all right. It's... better than everybody's phone. Madam, I'm fine. I'd like to not stand here, though.",
+  [
+   [
+    "Where would you like to go?",
+    "choose"
+   ]
+  ]
+ ],
+ "leaves": [
+  "Man at the stop",
+  "...My bus is from the other side, I think."
+ ],
+ "choose": [
+  "Meera",
+  "My sister's home. It's twelve minutes if I walk. I was waiting for the bus because I didn't want to walk it alone. Would you walk with me? As far as the booth, even. There's always a light there.",
+  [
+   [
+    "All the way, if you want.",
+    "",
+    "all"
+   ],
+   [
+    "To the booth, and then you decide.",
+    "",
+    "booth"
+   ]
+  ]
+ ],
+ "routes": [
+  "Ira",
+  "The phone has two ideas. Through the garden lane, four minutes shorter. Or down Gokhale Marg and round, past the booth and the shops. The phone has circled the lane. 'Best route.'"
+ ],
+ "lane": [
+  "Meera",
+  "Not the lane. Please. It's shorter, I know it's shorter.",
+  [
+   [
+    "The road, then.",
+    "lane_ok",
+    "road"
+   ],
+   [
+    "It's only four minutes.",
+    "lane_no",
+    "push"
+   ]
+  ]
+ ],
+ "lane_ok": [
+  "Meera",
+  "Thanks for not asking why."
+ ],
+ "lane_no": [
+  "Meera",
+  "Then you take it, and I'll see you at the booth. I know how that sounds. I'm still taking the road.",
+  [
+   [
+    "No, I'm coming with you. Sorry.",
+    "lane_ok"
+   ]
+  ]
+ ],
+ "walk1": [
+  "Meera",
+  "People always ask what I was wearing, what time it was. Nobody asks who designed the bus stop."
+ ],
+ "walk2": [
+  "Meera",
+  "You draw, no? I've seen you. You drew my umbrella once. It was a good umbrella."
+ ],
+ "booth": [
+  "Kadam Madam",
+  "Sit. Water is there, phone is there, I am there. Nineteen years I'm there. Beta, do you want to tell me something, or do you want to just sit?"
+ ],
+ "booth2": [
+  "Meera",
+  "I don't know. If I make a complaint, is it a whole thing?",
+  [
+   [
+    "It's yours to decide. I can say what I saw, if you want it said.",
+    "report_ask",
+    "offer"
+   ],
+   [
+    "You don't have to do anything tonight.",
+    "report_ask",
+    "space"
+   ],
+   [
+    "You have to report it. Otherwise nothing changes.",
+    "report_push",
+    "push"
+   ]
+  ]
+ ],
+ "report_ask": [
+  "Meera",
+  "...Write the place, and the time. And that nobody looked up. Not my name.",
+  [
+   [
+    "Not your name.",
+    "kadam_writes",
+    "written"
+   ]
+  ]
+ ],
+ "kadam_writes": [
+  "Kadam Madam",
+  "The register is for places, not for girls. 'Campus stop, six fifty, harassment, two lamps dead behind shelter.' I'll put my own name under it. Let them come and ask me."
+ ],
+ "report_push": [
+  "Meera",
+  "Have to? I had a 'have to' at the bus stop already. No. Not today.",
+  [
+   [
+    "You're right. That was wrong of me.",
+    "report_none",
+    "none"
+   ]
+  ]
+ ],
+ "report_none": [
+  "Kadam Madam",
+  "That's an answer, and it's a good one. The window's open tomorrow also. And the day after. It's a window."
+ ],
+ "home": [
+  "Meera",
+  "This is me. Third floor, sister's at the window, see, she's pretending not to be. I'm Meera, by the way. Four months on the same bus.",
+  [
+   [
+    "Ira. I drew the umbrella.",
+    "home2"
+   ],
+   [
+    "Ira. Text me when you're upstairs?",
+    "home2"
+   ]
+  ]
+ ],
+ "home2": [
+  "Meera",
+  "Seven across today was 'Keeps off the rain and other people.' Eight letters. I couldn't get it. Good night, Ira."
+ ],
+ "think": [
+  "Ira",
+  "(UMBRELLA. ...She already knew.)"
+ ],
+ "club2": [
+  "Aarav",
+  "So we make an app! Safe Route! It colours the streets. Green is safe, red is not safe. Done. Where do I get the red?",
+  [
+   [
+    "From complaints? The depot keeps a register.",
+    "club3"
+   ],
+   [
+    "What does 'safe' mean, though?",
+    "club3b"
+   ]
+  ]
+ ],
+ "club3": [
+  "Meera",
+  "I'll tell you what's in that register. Things that happened near the register."
+ ],
+ "club3b": [
+  "Meera",
+  "It means different things at different hours. To different people. Don't write 'safe'. Nobody can promise that. Write what you know: is there a lamp, are there people, is there someone to ask."
+ ],
+ "open": [
+  "Ira",
+  "Meera's right. Let's see what it looks like, though. Open it. Try feeding it different things. And decide what we're allowed to keep about people who never said yes.",
+  [
+   [
+    "Open the laptop."
+   ]
+  ]
+ ],
+ "lab_reports": [
+  "Kadam Madam",
+  "You've painted my booth RED? Red! I have given this window nineteen years! People complain HERE because someone is here to complain TO!"
+ ],
+ "lab_good": [
+  "Sunita Tai",
+  "So the lane with no complaints is the worst one. Because who would stand in the dark and fill a form? ...I have written nine letters about those lamps. NINE. Nobody needed a map for the first one."
+ ],
+ "lab_mixed": [
+  "Sunita Tai",
+  "It's a nice map. I can't tell what it wants me to do, but it's a nice map."
+ ],
+ "lab_blur": [
+  "Meera",
+  "You've hidden the small squares. Good. If three people walk somewhere at night, that's not data, that's three people."
+ ],
+ "lab_noblur": [
+  "Meera",
+  "That square says four people, Tuesday, 9 pm. One of those is me. Anybody who knows my Tuesday knows that. Take it out before anyone else sees it.",
+  [
+   [
+    "Taking it out now. I should have asked.",
+    "",
+    "fixed"
+   ]
+  ]
+ ],
+ "meeting": [
+  "Sunita Tai",
+  "The ward office man is coming at seven. He will give us ten minutes and one thing. What's the one thing?",
+  [
+   [
+    "The lamps. Two dead circuits, six poles. Here's the map.",
+    "meet_lamps",
+    "lamps"
+   ],
+   [
+    "The app. It tells everyone which way to walk.",
+    "meet_app",
+    "app"
+   ]
+  ]
+ ],
+ "meet_lamps": [
+  "Ward officer",
+  "Six lamps? You came with a computer for six lamps? ...Give me the pole numbers. People never have the pole numbers."
+ ],
+ "poles": [
+  "Ira",
+  "Pole numbers. Right. They're on the poles."
+ ],
+ "meet_app": [
+  "Ward officer",
+  "An app! Excellent. Very modern. We will put it in the newsletter. Any other problem? No? Excellent."
+ ],
+ "lit": [
+  "Meera",
+  "They're on. They're actually on. I was going to say something clever."
+ ],
+ "lit2": [
+  "Ira",
+  "Look. There's a man selling peanuts. He wasn't in the model."
+ ],
+ "dark": [
+  "Meera",
+  "The app says: take the main road. I was already taking the main road. Now I have an app that agrees with me."
+ ],
+ "dark2": [
+  "Ira",
+  "It's a good app. It routes everyone round the problem. The problem is very comfortable.",
+  [
+   [
+    "We could still ask for the lamps.",
+    "dark_fix",
+    "fix"
+   ],
+   [
+    "It's something. Leave it for now.",
+    "",
+    "leave"
+   ]
+  ]
+ ],
+ "dark_fix": [
+  "Sunita Tai",
+  "Tomorrow. Seven. Bring pole numbers. I'll bring the tenth letter."
+ ],
+ "end": [
+  "Ira",
+  "(What did we make? A map that was wrong about the booth. A rule about what we won't keep. And one boring form with six pole numbers on it. I know which one she walks home under.)"
+ ],
+ "end_app": [
+  "Ira",
+  "(What did we make? A map that was wrong about the booth, and an app that is right about the road. And a lane that's exactly as dark as it was.)"
+ ]
+}

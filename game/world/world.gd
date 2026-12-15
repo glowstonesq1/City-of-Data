@@ -3,7 +3,13 @@ extends Node3D
 
 const JOBS := {"vitthal": preload("res://missions/dabba.gd"), "anand": preload("res://missions/vadapav.gd"), "shinde": preload("res://missions/signal.gd"), "chintu": preload("res://missions/cricket.gd"), "zoya": preload("res://missions/cricket.gd")}
 
+const STORIES := {"aarav": preload("res://stories/aarav_story.gd"), "ira": preload("res://stories/ira_story.gd"), "prakash_kaka": preload("res://stories/kaka_story.gd")}
+const STARTS := {"aarav": "chawl_steps", "ira": "quad", "prakash_kaka": "kirana"}
+
 var mission: Mission
+var story: Story
+var street := StreetLife.new()
+var _door: Interactable  ## where the player's own story begins
 var use_learned_signal := false
 var _train: Node3D
 var _train_z := 400.0
@@ -27,21 +33,97 @@ func _ready() -> void:
 	_make_train()
 	_places()
 	player.prompt_changed.connect(hud.show_prompt)
+	street.world = self
+	add_child(street)
 	for p: Person in crowd.named.values():
 		_greetable(p)
 	var at: Variant = get_meta("start") if has_meta("start") else null
-	player.global_position = at + Vector3.UP * 0.2 if at is Vector3 else Vector3(-15.6, 0.4, 11.5)
+	player.global_position = at + Vector3.UP * 0.2 if at is Vector3 else _front_door()
 	player.rig.snap(0.0)
 	air.set_now(Game.pulse.hour(), Game.pulse.rain, Game.pulse.cloud, Game.pulse.rain)
 	if not Controls.touch_mode and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Game.discover.call_deferred("ai") if Game.concepts.is_empty() and has_meta("seen_chain") else null
 	Game.pulse.happened.connect(_noticed)
+	_offer_story()
+
+
+func _front_door() -> Vector3:
+	if Game.cast_id == "aarav":
+		return Vector3(-15.6, 0.4, 11.5)
+	return Game.place(STARTS.get(Game.cast_id, StreetLife.HOMES.get(Game.cast_id, "chai"))) + Vector3(0.9, 0.2, 0.9)
+
+
+# ---------------------------------------------------------------- stories
+
+
+func start_story() -> void:
+	if story or mission or not STORIES.has(Game.cast_id):
+		return
+	_door_shut()
+	story = STORIES[Game.cast_id].new()
+	story.world = self
+	story.hud = hud
+	add_child(story)
+	story.ended.connect(func(_r: Dictionary) -> void:
+		story = null
+		_offer_story())
+	story.begin()
+
+
+## The player's own story waits at a place, like everything else here. Nothing starts until they go.
+func _offer_story() -> void:
+	_door_shut()
+	if not STORIES.has(Game.cast_id) or story:
+		return
+	var saved: Dictionary = Game.stories.get(Game.cast_id, {})
+	if saved.get("done", false):
+		return
+	var arc: Dictionary = Game.lives.lives[Game.cast_id].profile.arc
+	var chapter := int(saved.get("chapter", 0))
+	var at := Game.place(STARTS[Game.cast_id])
+	_door = Interactable.make(self, at, "%s: %s" % [arc.title, arc.chapters[chapter]], start_story, 2.6, func() -> bool: return story == null and mission == null)
+	_door.pull = 3.0
+	Game.set_goal({"who": Game.lives.lives[Game.cast_id].profile.name, "title": arc.title, "text": "Whenever you like: %s" % Game.plan.places[STARTS[Game.cast_id]][0], "at": at, "steps": [], "hint": "This is your own story. There is no hurry. The phone (%s) has it too." % Controls.key_name("phone")})
+
+
+func _door_shut() -> void:
+	if is_instance_valid(_door):
+		_door.queue_free()
+	_door = null
+
+
+## Live someone else's day. The person you were goes back to their own.
+func become(id: String) -> void:
+	if id == Game.cast_id or mission:
+		return
+	if story:
+		story.put_aside()
+	await hud.fade(true, Game.lives.lives[id].profile.name)
+	var before := Game.cast_id
+	var l: LivesSim.Life = Game.lives.lives[id]
+	var at: Vector3 = crowd.named[id].global_position
+	Game.styles[before] = Game.style.duplicate()
+	Game.cast_id = id
+	Game.style = Game.styles.get(id, {"outfit": 0, "skin": 0, "hair": 0, "height": 0}).duplicate()
+	if l.state == "in":
+		at = _front_door()
+	var old_at := player.global_position
+	crowd.remove_resident(id)
+	Game.lives.release(before, old_at)
+	_greetable(crowd.add_resident(before))
+	player.dress()
+	player.global_position = at + Vector3.UP * 0.2
+	player.velocity = Vector3.ZERO
+	street.move_home()
+	_offer_story()
+	Game.save_game()
+	await hud.fade(false)
 
 
 func _greetable(p: Person) -> void:
 	var label := func() -> String: return "%s %s" % [Words.t("talk"), p.display]
-	var i := Interactable.make(p, p.global_position, label.call(), func() -> void: _talk(p), 2.5, func() -> bool: return not p.gone and mission == null)
+	var i := Interactable.make(p, p.global_position, label.call(), func() -> void: _talk(p), 2.5, func() -> bool: return not p.gone and mission == null and not (Game.lives.lives.has(p.id) and Game.lives.lives[p.id].held))
 	i.position = Vector3.ZERO
 
 
@@ -64,6 +146,8 @@ func _places() -> void:
 
 
 func _talk(p: Person) -> void:
+	if await street.hand_back(p.id):
+		return
 	p.talking_to_player = true
 	player.mode = Player.Mode.BUSY
 	var before := p.activity
@@ -124,6 +208,16 @@ func _start(script: GDScript) -> void:
 	mission.hud = hud
 	add_child(mission)
 	player.mode = Player.Mode.WALK
+	mission.ended.connect(func(_r: Dictionary) -> void: mission = null)
+	mission.begin()
+
+
+func play_at(court: Vector3) -> void:
+	mission = preload("res://missions/kabaddi.gd").new()
+	mission.court = court
+	mission.world = self
+	mission.hud = hud
+	add_child(mission)
 	mission.ended.connect(func(_r: Dictionary) -> void: mission = null)
 	mission.begin()
 

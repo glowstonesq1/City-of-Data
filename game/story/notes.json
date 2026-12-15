@@ -1,0 +1,149 @@
+{
+ "chawl": {
+  "title": "The corridor is the living room",
+  "places": [
+   "chawl_steps",
+   "courtyard",
+   "court"
+  ],
+  "when": "",
+  "text": "Chawls were put up for people who came to work in Mumbai's ports and textile mills. Small rooms open on to one long shared gallery, so the gallery became the place to wash, cook over, argue, dry chillies and bring up everybody's children.",
+  "source": "Sahapedia, 'Visual tour through the Mumbai chawls'; Architizer, 'Mumbai's Chawls'"
+ },
+ "dabba": {
+  "title": "An address made of paint",
+  "places": [
+   "dabba"
+  ],
+  "when": "",
+  "text": "A dabba's lid carries a few painted marks: where it started, which station it goes to, and which building and floor gets it. The box changes hands several times on the way, and nobody needs to read a full address. Harvard Business School wrote a case study about it in 2010.",
+  "source": "Wikipedia, 'Dabbawala'; HBS case 'The Dabbawala System: On-Time Delivery, Every Time' (2010)"
+ },
+ "rail": {
+  "title": "The 3:30 to Thane",
+  "places": [
+   "station"
+  ],
+  "when": "",
+  "text": "India's first passenger train left Bori Bunder, in Bombay, for Thane on 16 April 1853. It had fourteen carriages and about four hundred passengers. It ran about 34 kilometres. No record of what they said about the crowd.",
+  "source": "Free Press Journal, 'On This Day: India's 1st Passenger Train'; Wikipedia, 'Bori Bunder railway station'"
+ },
+ "walk": {
+  "title": "How the city really gets to work",
+  "places": [
+   "bus_dadar",
+   "bus_campus",
+   "bus_mill"
+  ],
+  "when": "",
+  "text": "In a 2019 survey of Greater Mumbai, walking was the main way to work for 39 in every 100 employed women and 28 in every 100 men. Women were more likely to walk or use public transport, and less likely to ride a two-wheeler.",
+  "source": "World Bank, 'Closing the Gap: Gender, Transport, and Employment in Mumbai' (2021), p. 7, Table 1"
+ },
+ "bowl": {
+  "title": "Why this corner drowns",
+  "places": [
+   "khadda"
+  ],
+  "when": "",
+  "text": "The junction in this game is invented, but the reason it floods is not. Near Dadar, the Hindmata area sits in a dip, and water from Parel, Lalbaug and Dadar runs into it. When heavy rain meets a high tide, the drains cannot empty into the sea.",
+  "source": "Free Press Journal and DNA reports on Hindmata, 2018 to 2025"
+ },
+ "islands": {
+  "title": "Seven islands, one puddle",
+  "places": [
+   "promenade",
+   "boats"
+  ],
+  "when": "",
+  "text": "Mumbai was made by filling in the sea between seven islands. The city's own climate study gives that as one of the main reasons it floods: the average high tide reaches 2.5 metres, and a lot of the ground is not much higher.",
+  "source": "BMC, Vulnerability Assessment, Mumbai Climate Action Plan, p. 11"
+ },
+ "heat": {
+  "title": "Two streets, two summers",
+  "places": [
+   "garden",
+   "quad"
+  ],
+  "when": "",
+  "text": "Stand here, then stand on the main road. Metal roofs, concrete and asphalt throw heat back; trees and water soak it up. The city's study found crowded informal settlements nearly 5 degrees warmer at the surface than the neighbourhoods beside them.",
+  "source": "BMC, Vulnerability Assessment, Mumbai Climate Action Plan, p. 21"
+ },
+ "crossing": {
+  "title": "Small corners, big numbers",
+  "places": [
+   "signal"
+  ],
+  "when": "",
+  "text": "Junctions take up little of Mumbai's road space, but from 2014 to 2017 they accounted for 30 in every 100 pedestrian deaths in the city. Shorter crossings, islands to wait on and slower turns are ordinary engineering. They save people no app can.",
+  "source": "WRI India, 'Safer Streets in Mumbai' (2025), p. 91"
+ },
+ "deco": {
+  "title": "Curves, courtesy of the thirties",
+  "places": [
+   "bus_sea",
+   "bhel"
+  ],
+  "when": "",
+  "text": "Rounded balconies, speed lines, eyebrows over the windows: Mumbai is often said to have more Art Deco buildings than any city except Miami. The group opposite the Oval Maidan became a World Heritage Site in 2018.",
+  "source": "Wikipedia, 'Art Deco in Mumbai'; UNESCO World Heritage nomination documents"
+ },
+ "suburb": {
+  "title": "Streets drawn on purpose",
+  "places": [
+   "udupi",
+   "bandstand"
+  ],
+  "when": "",
+  "text": "Dadar, Matunga, Wadala and Sion were laid out from 1899 and 1900 as Bombay's first planned suburb, after plague swept the crowded centre. That is why there are gardens, and why the trees look as if somebody meant them.",
+  "source": "Wikipedia, 'Matunga' and 'Dadar Parsi Colony'; TIFR, 'Dadar, Matunga, Wadala, Sion'"
+ },
+ "mills": {
+  "title": "The day the looms stopped",
+  "places": [
+   "mill_gate",
+   "mill_yard"
+  ],
+  "when": "",
+  "text": "On 18 January 1982 roughly a quarter of a million textile workers in Bombay went on strike. Many mills never reopened. Towers, offices and malls stand on a lot of that land now. People who worked there still live next door.",
+  "source": "Wikipedia, 'Great Bombay textile strike' and 'Girangaon'. Sources differ on the exact numbers"
+ },
+ "koli": {
+  "title": "First, the fishers",
+  "places": [
+   "koli_lane",
+   "fish_yard"
+  ],
+  "when": "",
+  "text": "The Kolis are counted among the first people of these islands. At Narali Purnima, the full moon late in the monsoon, they offer a coconut to the sea and the boats go out again.",
+  "source": "All India Radio News, 'Fishermen community celebrate Narali Purnima'; Jio Institute, 'Varuna's Blessings'"
+ },
+ "listen": {
+  "title": "Say that again?",
+  "places": [
+   "market",
+   "cloth_lane"
+  ],
+  "when": "",
+  "text": "Try dictating a message here. India's national AI library has a set of Marathi recordings made specially to be noisy, for testing speech recognition, because software that does well in a quiet room can come apart in a bazaar.",
+  "source": "AIKosh (IndiaAI), 'Marathi ASR benchmark dataset for noisy speech recognition'"
+ },
+ "kabaddi": {
+  "title": "Thirty seconds, one breath",
+  "places": [
+   "mat",
+   "gym"
+  ],
+  "when": "",
+  "text": "A men's kabaddi mat is 13 metres by 10. A raid lasts 30 seconds: cross the line, touch someone, get home. The raider used to prove it was one breath by chanting the name of the game the whole way.",
+  "source": "Olympics.com, 'Kabaddi: How to play'; Pro Kabaddi, 'Understanding the game of kabaddi'"
+ },
+ "terrace": {
+  "title": "The second city, upstairs",
+  "places": [
+   "terrace"
+  ],
+  "when": "",
+  "text": "Up here: tanks, dishes, washing, a cricket ball that never came down. Look for metal roofs and for green. That is the heat map of the city, and you did not need a satellite.",
+  "source": "Observation, with BMC Vulnerability Assessment, p. 21, on roofs and vegetation"
+ }
+}

@@ -14,6 +14,8 @@ func _init() -> void:
 	_demand_model()
 	_learner(plan)
 	_routes(plan)
+	_report_map(plan)
+	_kirana()
 	print("FAILED: %d" % _failures if _failures else "ALL PASSED")
 	quit(1 if _failures else 0)
 
@@ -222,3 +224,40 @@ func _routes(plan: Dictionary) -> void:
 			check(false, "optimum <= 2-opt <= greedy")
 		beat += 1 if lg > lx * 1.02 else 0
 	check(beat > 0, "greedy is beatable on %d of 12 rounds, so the mission has something to teach" % beat)
+
+
+func _report_map(plan: Dictionary) -> void:
+	print("report map")
+	var m := ReportMap.new(plan)
+	var lane := ReportMap.cell_at(45, -126)
+	var booth := ReportMap.cell_at(-7.9, -93.6)
+	var only := m.score(true, false, false)
+	var full := m.score(true, true, true)
+	check(m.cells[lane].truth > m.cells[booth].truth, "more really happens in the dark lane (%d) than at the booth (%d)" % [m.cells[lane].truth, m.cells[booth].truth])
+	check(only[booth] > only[lane], "but a map made of reports blames the booth (%.2f, lane %.2f)" % [only[booth], only[lane]])
+	check(full[lane] > full[booth], "add lamps and people and it finds the lane (%.2f, booth %.2f)" % [full[lane], full[booth]])
+	print("       worst five found: reports %d, lamps %d, people %d, reports+lamps %d, all %d" % [m.found(only), m.found(m.score(false, true, false)), m.found(m.score(false, false, true)), m.found(m.score(true, true, false)), m.found(full)])
+	check(m.found(full) >= m.found(only) + 2, "of the five worst squares, reports alone find %d, all three together %d" % [m.found(only), m.found(full)])
+	check(lane in m.hidden(10) and booth not in m.hidden(10), "hiding small groups also hides the lane, which is the price of privacy")
+	var fixed := ReportMap.new(plan, true)
+	check(fixed.cells[lane].truth < m.cells[lane].truth * 0.6, "lamps do more than the map did (%d, then %d)" % [m.cells[lane].truth, fixed.cells[lane].truth])
+
+
+func _kirana() -> void:
+	print("kirana")
+	var k := KiranaSim.new()
+	var book := k.ledger()
+	k.learn(book)
+	var off := {"average": 0.0, "model": 0.0, "kaka": 0.0}
+	for item: String in KiranaSim.GOODS:
+		for rain: float in [0.0, 0.2, 0.4, 0.55]:
+			var g := k.guesses(item, book, rain, false)
+			for who: String in off:
+				off[who] += absf(g[who] - KiranaSim.demand(item, rain, 0.0, false))
+	check(off.model < off.kaka and off.kaka < off.average, "on evenings like the ones it has seen: model, then Kaka, then the average (off by %.0f, %.0f, %.0f)" % [off.model, off.kaka, off.average])
+	var storm := k.guesses("bread", book, 1.0, false)
+	var dry_road := KiranaSim.demand("bread", 1.0, 0.0, false)
+	var flooded := KiranaSim.demand("bread", 1.0, 0.9, false)
+	check(storm.model > flooded * 1.8, "in a flood it is badly wrong: it says %.0f, %.0f people get through" % [storm.model, flooded])
+	check(absf(storm.model - dry_road) < 14.0, "and if somebody had cleared the drains it would have been nearly right (%.0f)" % dry_road)
+	check(KiranaSim.settle("bread", 80, 40).profit < KiranaSim.settle("bread", 45, 40).profit, "unsold bread costs money")
