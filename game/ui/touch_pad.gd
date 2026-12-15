@@ -9,7 +9,11 @@ var _stick_id := -1
 var _origin := Vector2.ZERO
 var _at := Vector2.ZERO
 var _look_id := -1
-var playing := false  ## a sport is on, so the action buttons stay up
+var playing := false:  ## a sport is on, so the action buttons stay up
+	set(on):
+		playing = on
+		_show.interact = on
+		queue_redraw()
 var _pressed := {}  ## touch index -> action
 var _show := {"interact": false, "vehicle": false, "horn": false, "sprint": true, "jump": true, "phone": true}
 

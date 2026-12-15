@@ -10,10 +10,10 @@ signal goal_changed(goal: Dictionary)  ## who, text, steps, at, hint. Empty when
 signal note_found(id: String)
 signal settings_changed
 
-const SAVE_PATH := "user://save.json"
 const SETTINGS_PATH := "user://settings.json"
 const SAVE_VERSION := 1
 
+var save_path := "user://save.json"  ## automated runs switch to their own file, never the player's
 var pulse := PulseSim.new()
 var plan: Dictionary
 var planner: RoutePlanner
@@ -42,7 +42,7 @@ var heard: Array[Array] = []  ## the last things anyone said, newest last
 var _total := 0.0
 var _water_shown := 0.0
 var settings := {
-	"quality": "auto", "language": "en", "subtitles": true, "text_scale": 1.0, "camera_motion": 1.0, "sensitivity": 1.0, "invert_y": false, "master": 0.9, "ambience": 0.8, "effects": 0.9, "music": 0.5, "depth": "everyday",
+	"quality": "auto", "language": "en", "subtitles": true, "text_scale": 1.0, "camera_motion": 1.0, "sensitivity": 1.0, "invert_y": false, "master": 0.6, "ambience": 0.45, "effects": 0.9, "music": 0.5, "depth": "everyday",
 }
 
 
@@ -54,6 +54,8 @@ func _enter_tree() -> void:
 	_practise_history()
 	city.changed.connect(func(_flag: String) -> void: city.apply_to(pulse))
 	for arg in OS.get_cmdline_user_args():
+		if arg.get_slice("=", 0) in ["--playtest", "--uitest", "--missions", "--stories"]:
+			save_path = "user://automated_test_save.json"
 		if arg.begins_with("--playtest="):
 			var tester: Node = load("res://dev/play_test.gd").new()
 			tester.dir = arg.trim_prefix("--playtest=")
@@ -159,24 +161,24 @@ func save_game() -> bool:
 	var at := player.global_position if player else spot("home")
 	var data := {"version": SAVE_VERSION, "pulse": pulse.to_dict(), "learner": learner.to_dict(), "cast": cast_id, "style": style, "money": money, "concepts": concepts, "missions": missions,
 		"friends": friends, "found": found, "stories": stories, "notes": notes, "styles": styles, "city": city.to_dict(), "lives": lives.to_dict(), "position": [at.x, at.y, at.z]}
-	var tmp := SAVE_PATH + ".tmp"  # write beside, then swap, so a crash cannot leave half a save
+	var tmp := save_path + ".tmp"  # write beside, then swap, so a crash cannot leave half a save
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(data))
 	f.close()
-	return DirAccess.rename_absolute(tmp, SAVE_PATH) == OK
+	return DirAccess.rename_absolute(tmp, save_path) == OK
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(save_path)
 
 
 ## Returns the saved position, or null. A damaged file is ignored rather than trusted.
 func load_game() -> Variant:
 	if not has_save():
 		return null
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path))
 	if not data is Dictionary or int(data.get("version", 0)) != SAVE_VERSION:
 		return null
 	if data.get("pulse") is Dictionary:

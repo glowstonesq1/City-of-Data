@@ -16,6 +16,7 @@ var _scale := 1.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Game.settings_changed.connect(apply)
+	get_tree().root.size_changed.connect(fit_interface)
 	apply()
 
 
@@ -43,7 +44,15 @@ func apply() -> void:
 		env.ssr_enabled = p[4]
 		env.glow_enabled = p[5]
 		air.sun.directional_shadow_max_distance = p[1]
-	get_tree().root.content_scale_factor = clampf(float(Game.settings.text_scale), 0.8, 1.6)
+	fit_interface()
+
+
+## Words keep a readable size when the screen is narrow or held in one hand.
+func fit_interface() -> void:
+	var root := get_tree().root
+	var shape := float(root.size.x) / maxf(1.0, root.size.y)
+	var grow := 2.0 if shape < 0.62 else (1.55 if shape < 1.0 else (1.22 if Controls.touch_mode and shape > 1.6 else 1.0))
+	root.content_scale_factor = clampf(float(Game.settings.text_scale), 0.8, 1.6) * grow
 
 
 func _process(delta: float) -> void:

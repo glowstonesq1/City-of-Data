@@ -4,17 +4,19 @@ extends Node3D
 const CAST := ["aarav", "ira", "ronnie", "prakash_kaka", "sunita_tai", "aaji", "kabir", "vitthal", "raju", "shinde", "zoya", "chintu"]
 const POSES := {"aarav": &"walk", "ira": &"phone", "ronnie": &"fold_arms", "prakash_kaka": &"talk", "sunita_tai": &"talk", "aaji": &"idle", "kabir": &"phone",
 	"vitthal": &"carry", "raju": &"consume", "shinde": &"call", "zoya": &"throw", "chintu": &"bat_idle"}
+const NEW := ["meera", "kadam", "bhau", "bystander", "x_student", "x_clerk", "x_elder", "x_worker", "x_girl", "x_aunty", "x_nurse", "x_boy"]
 var _actors: Array[Actor] = []
+var _cast: Array = NEW if "--new" in OS.get_cmdline_user_args() else CAST
 
 
 func _ready() -> void:
-	for i in CAST.size():
+	for i in _cast.size():
 		var a := Actor.new()
-		a.cast_id = CAST[i]
+		a.cast_id = _cast[i]
 		add_child(a)
 		a.position = Vector3((i - 5.5) * 0.95, 0, 0.35 if i % 2 else -0.35)
-		a.play(POSES[CAST[i]])
-		a.talking = POSES[CAST[i]] == &"talk"
+		a.play(POSES.get(_cast[i], [&"idle", &"talk", &"fold_arms", &"phone"][i % 4]))
+		a.talking = POSES.get(_cast[i]) == &"talk"
 		_actors.append(a)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--shots="):

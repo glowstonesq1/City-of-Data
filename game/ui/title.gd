@@ -2,7 +2,7 @@ extends Node3D
 ## Title and character choice, set in the actual street at golden hour.
 
 const CAST := ["aarav", "ira", "ronnie", "kabir", "prakash_kaka", "sunita_tai", "aaji", "vitthal", "raju", "zoya", "chintu", "shinde"]
-const BIO := {"aarav": "College student. New in Dadar, always five minutes behind.", "ira": "Codes, sketches, notices everything.", "ronnie": "Raunak to his mother. Ronnie to the street.", "kabir": "Working professional. The 8:12 owes him an apology.", "prakash_kaka": "Shopkeeper. Taught half of Dadar to drive. Regrets a quarter.", "sunita_tai": "Society secretary. Undefeated at bargaining.",
+const BIO := {"aarav": "College student. Five minutes behind since birth.", "ira": "Codes, sketches, notices everything.", "ronnie": "Raunak to his mother. Ronnie to the street.", "kabir": "Working professional. The 8:12 owes him an apology.", "prakash_kaka": "Shopkeeper. Taught half of Dadar to drive. Regrets a quarter.", "sunita_tai": "Society secretary. Undefeated at bargaining.",
 	"aaji": "Forty years in the chawl. Her knee predicts rain.", "vitthal": "Dabbawala. Four hands, no mistakes. Almost.", "raju": "Cutting chai, full news.", "zoya": "Fast bowler. State trials next month.", "chintu": "Captain, age eleven. It is his bat.", "shinde": "Traffic havaldar. The whistle is an extension of the man."}
 
 var index := 0
@@ -48,27 +48,41 @@ func _ui() -> void:
 	shade.anchor_right = 0.55
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(shade)
+	var v_box := VBoxContainer.new()
 	var side := MarginContainer.new()
 	side.set_anchors_preset(Control.PRESET_LEFT_WIDE)
 	side.custom_minimum_size.x = 520
+	var fit := func() -> void:  # tall screens: the words sit under the person instead of beside them
+		var view := get_viewport().get_visible_rect().size
+		var tall := view.x < view.y
+		v_box.alignment = BoxContainer.ALIGNMENT_END if tall else BoxContainer.ALIGNMENT_CENTER
+		shade.anchor_right = 1.0 if tall else 0.55
+		_camera.look_at_from_position(Vector3(-13.15, 1.45, 5.0 + 11.3), Vector3(-13.75, 0.25, 10.8) if tall else Vector3(-14.3, 1.22, 10.8))
+		_camera.fov = 52.0 if tall else 38.0
+		if v_box.has_node("Motto"):  # short screens keep the buttons and lose the poetry
+			(v_box.get_node("Motto") as Control).visible = view.y > 800.0
+		v_box.add_theme_constant_override("separation", 10 if view.y > 800.0 else 5)
 	for m: String in ["left", "top", "bottom"]:
-		side.add_theme_constant_override("margin_" + m, 48)
+		side.add_theme_constant_override("margin_" + m, 48 if m == "left" else 22)
 	root.add_child(side)
-	var v := VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	var v := v_box
 	v.add_theme_constant_override("separation", 10)
 	side.add_child(v)
+	get_tree().root.size_changed.connect(fit)
+	fit.call()
 	var plate := Look.panel(Look.plate(Look.ENAMEL, Look.CREAM, 16, 20, 6))
 	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var words := VBoxContainer.new()
 	words.add_theme_constant_override("separation", -12)
-	words.add_child(Look.label("मुंबई", 84, Look.CREAM, true))
-	words.add_child(Look.label("MUMBAI UNLOCKED", 38, Look.MARIGOLD, true))
+	words.add_child(Look.label("मुंबई", 62, Look.CREAM, true))
+	words.add_child(Look.label("MUMBAI UNLOCKED", 30, Look.MARIGOLD, true))
 	plate.add_child(words)
 	v.add_child(plate)
-	v.add_child(Look.label("The city is your playground.", 20))
+	var motto := Look.label("The city is your playground.", 20)
+	motto.name = "Motto"
+	v.add_child(motto)
 	var gap := Control.new()
-	gap.custom_minimum_size.y = 14
+	gap.custom_minimum_size.y = 4
 	v.add_child(gap)
 	v.add_child(Look.label(Words.t("who"), 18, Look.MARIGOLD, true))
 	v.add_child(_name)
@@ -105,6 +119,7 @@ func _ui() -> void:
 		lang.add_child(_button(l[0], func() -> void:
 			Game.set_setting("language", l[1])
 			get_tree().reload_current_scene()))
+	fit.call()
 	play.grab_focus.call_deferred()
 
 
@@ -139,7 +154,7 @@ func _show() -> void:
 	_name.text = preload("res://crowd/crowd.gd").NAMES[CAST[index]]
 	_bio.text = BIO[CAST[index]]
 	var arc: Dictionary = Game.lives.lives[CAST[index]].profile.arc
-	_story.text = "★  %s" % arc.title if arc.status == "playable" else "Free life. Their story comes later: %s" % arc.title
+	_story.text = "◊  %s" % arc.title if arc.status == "playable" else "Free life. Their story comes later: %s" % arc.title
 
 
 func _input(event: InputEvent) -> void:

@@ -19,7 +19,7 @@ Quality="*res://core/quality.gd"
 window/size/viewport_width=1600
 window/size/viewport_height=900
 window/stretch/mode="canvas_items"
-window/handheld/orientation=4
+window/handheld/orientation=6
 window/stretch/aspect="expand"
 
 [physics]

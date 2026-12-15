@@ -105,6 +105,11 @@ func _run() -> void:
 	Game.pulse.weather_locked = true
 	Game.pulse.rain = 0.0
 	Game.pulse.minute = 1000.0
+	if "--street" in OS.get_cmdline_user_args():
+		await _living_street()
+		print("FAILED: %d" % _failures if _failures else "ALL PASSED")
+		get_tree().quit(1 if _failures else 0)
+		return
 	await _small_things()
 	await _dabba()
 	await _signal()
@@ -113,6 +118,115 @@ func _run() -> void:
 	await _saving()
 	print("FAILED: %d" % _failures if _failures else "ALL PASSED")
 	get_tree().quit(1 if _failures else 0)
+
+
+## Everything the open world offers outside missions. `--missions=/abs/dir --street`
+func _living_street() -> void:
+	print("people have days")
+	Game.pulse.weather_locked = true
+	Game.pulse.rain = 0.0
+	var found := {}
+	for hour: float in [7.2, 12.4, 17.9, 20.2]:
+		Game.skip_to(hour * 60.0)
+		await wait(0.4)
+		for id: String in ["ronnie", "ira", "kabir", "aaji", "zoya", "prakash_kaka", "chintu"]:
+			found.get_or_add(id, {})[Game.lives.where(id)] = true
+		for spot: String in {7.2: ["chai"], 12.4: ["canteen"], 17.9: ["katta"], 20.2: ["promenade"]}[hour]:
+			var at := Game.place(spot)
+			await go(at + Vector3(2.6, 0.1, 2.6))
+			p.rig.yaw = 0.75
+			await wait(1.4)
+			var here: Array = world.crowd.named.values().filter(func(q: Person) -> bool: return q.visible and q.global_position.distance_to(at) < 7.0).map(func(q: Person) -> String: return q.display)
+			print("     %s at %s: %s" % [Game.plan.places[spot][0], Game.pulse.clock_text(), ", ".join(here)])
+			await shot("day_%02d_%s" % [int(hour), spot])
+	check(found.values().all(func(v: Dictionary) -> bool: return v.size() >= 2), "everyone checked was in at least two places")
+	print("city notes")
+	Game.notes.clear()
+	await go(Game.place("koli_lane") + Vector3(0.5, 0, 0))
+	await wait(1.2)
+	check(Game.notes.has("koli"), "standing in Koliwada finds its note")
+	await shot("koliwada")
+	print("drains")
+	for g: Vector3 in StreetLife.GRATES:
+		await go(g + Vector3(0.7, 0, 0.4))
+		await use("Clear the drain")
+		await wait(0.2)
+		await until(func() -> bool: return p.mode == Player.Mode.WALK, 5.0)
+	check(Game.city.has("drains_clear") and Game.pulse.drains == 1.0, "five grates cleared, and the simulation knows")
+	print("bus")
+	await go(Game.place("bus_dadar"))
+	var purse := Game.money
+	var clock := Game.pulse.day * 1440.0 + Game.pulse.minute
+	check(await use("Wait for a bus"), "the stop offers a bus")
+	await answer(1)
+	await wait(3.5)
+	check(p.global_position.distance_to(Game.place("bus_sea")) < 5.0 and Game.money == purse - 6, "six rupees to the sea face")
+	check(Game.pulse.day * 1440.0 + Game.pulse.minute > clock + 10.0, "and it took some of the day")
+	print("somebody else's auto")
+	var trust := Game.city.trust
+	for back: bool in [false, true]:
+		var at := Vector3(85.7, 0.3, 15.5) if back else Vector3(85.7, 0.3, 12.0)
+		await go(at + Vector3(-1.6, 0, 0))
+		await wait(0.4)
+		if p.near_vehicle:
+			p.enter_vehicle(p.near_vehicle)
+		await wait(0.6)
+		check(not world.street._ride.is_empty(), "the owner notices")
+		if not back:
+			await shot("joyride")
+			p.vehicle.global_position += Vector3(0, 0, -70)
+		await wait(0.3)
+		p.vehicle.velocity = Vector3.ZERO
+		p.vehicle.speed = 0.0
+		p.leave_vehicle()
+		if back:
+			await wait(0.6)
+			check(Game.city.has("returned_auto"), "bringing it back is remembered")
+		else:
+			await wait(16.0)
+			check(Game.city.has("helped_joyride") and Game.city.trust < trust, "dumping it costs trust and a fine")
+	print("lost property")
+	world.street._lose_something()
+	if world.street._lost == null:
+		world.street._lose_something()
+	if world.street._lost:
+		await go(world.street._lost.global_position + Vector3(0.5, 0, 0.3))
+		await use("Somebody dropped")
+		await wait(1.0)
+		var owner_id: String = StreetLife.LOST[world.street._carrying][0]
+		check(world.street._carrying >= 0, "picked up something of %s's" % owner_id)
+		Game.skip_to(1030.0)
+		await wait(0.5)
+		if not world.crowd.named[owner_id].gone:
+			var warm := float(Game.friends.get(owner_id, 0.0))
+			await greet(owner_id)
+			await answer(0)
+			check(world.street._carrying < 0 and float(Game.friends[owner_id]) > warm, "and gave it back")
+	print("terrace, photograph, home")
+	await go(Vector3(8.6, 0.2, 30.6))
+	check(await use("Up to the terrace"), "the stairs are open")
+	await wait(2.0)
+	check(p.global_position.y > 20.0 and p.is_on_floor() and Game.notes.has("terrace"), "standing on a roof (%.1f m up)" % p.global_position.y)
+	p.rig.yaw = 1.9
+	await wait(0.5)
+	await shot("terrace")
+	var snaps := [0]
+	world.street.photographed.connect(func(_s: Array) -> void: snaps[0] += 1)
+	await press("photo")
+	await wait(0.6)
+	check(snaps[0] == 1 and world.hud._root.visible, "a photograph, and the screen comes back")
+	await use("Back down")
+	await wait(1.5)
+	await go(Game.place("chawl_steps") + Vector3(0.2, 0, 0.5))
+	world.street._indoors()
+	await answer(0)
+	await wait(2.5)
+	check(absf(Game.pulse.minute - 390.0) < 12.0, "slept till half past six (%s)" % Game.pulse.clock_text())
+	print("other lives")
+	for id: String in ["zoya", "aaji", "aarav"]:
+		await world.become(id)
+		await wait(0.6)
+		check(Game.cast_id == id and p.actor.cast_id == id and not world.crowd.named.has(id) and p.is_on_floor(), "lived a moment as %s, at %s" % [id, p.global_position.snapped(Vector3.ONE)])
 
 
 func _small_things() -> void:

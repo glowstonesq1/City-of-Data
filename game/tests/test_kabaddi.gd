@@ -82,56 +82,63 @@ func _rules() -> void:
 	check(s.score[0] == 3 and s.active(s.them).size() == 5, "all out is two extra, and they come back")
 
 
-## A simple honest player: go for the nearest, touch, run.
-func bot(s: KabaddiSim, r: RandomNumberGenerator, weave := 0.0) -> Array:
+## A plain player with human hands: sees, decides and taps five times a second, no faster.
+const REACTION := 0.2
+
+
+func bot(s: KabaddiSim) -> Array:
 	var me := s.chosen
 	if s.side == 1:
 		if s.tags() > 0 or s.clock < 8.0:
-			return [Vector2(-1, -0.1 * me.pos.y), &"hand" if s.holders() and r.randf() < 0.14 else &""]
+			return [Vector2(-1, -0.1 * me.pos.y), &"hand" if s.holders() else &""]
 		var near: KabaddiSim.Body = null
 		for d in s.defenders():
 			if near == null or d.pos.distance_to(me.pos) < near.pos.distance_to(me.pos):
 				near = d
 		var to := near.pos - me.pos
-		return [(to.normalized() + Vector2(0, weave * sin(s.clock * 3.0))).limit_length(1.0), &"foot" if to.length() < 1.35 else &""]
+		return [(to.normalized() + Vector2(0, 0.5 * sin(s.clock * 3.0))).limit_length(1.0), &"foot" if to.length() < 1.35 else &""]
 	var to_raider := s.raider.pos - me.pos
 	return [Vector2(clampf(-4.5 - me.pos.x, -1, 1), clampf(to_raider.y, -1, 1)), &"hand" if to_raider.length() < 1.2 and s.raider.vel.x > 0.5 else &""]
 
 
 func _matches() -> void:
-	print("matches")
-	var margins := {}
-	for level: float in [0.15, 0.4, 0.65, 0.9]:
-		var margin := 0.0
-		var scored := 0
-		var caught := 0
+	print("matches, with human reactions")
+	var wins := {}
+	var rate := {}
+	for level: float in [0.2, 0.35, 0.55, 0.65, 0.9]:
+		var ours := 0
 		var theirs := 0
-		for m in 40:
-			var r := RandomNumberGenerator.new()
-			r.seed = m + 1
+		var won := 0
+		for m in 80:
 			var s := KabaddiSim.new(100 + m)
 			s.skill = level
-			for raid in 10:
+			for raid in 5:
 				s.start_raid(raid % 2 == 0)
+				var plan := [Vector2.ZERO, &""]
+				var until := 0.0
 				var guard := 0
 				while s.live and guard < 2400:
-					var a := bot(s, r)
-					s.step(1.0 / 60.0, a[0], a[1])
 					guard += 1
+					until -= 1.0 / 60.0
+					var act := &""
+					if until <= 0.0:
+						until = REACTION
+						plan = bot(s)
+						act = plan[1]
+					s.step(1.0 / 60.0, plan[0], act, s.side == 1 and s.tags() > 0)
 				if s.live:
 					check(false, "a raid never ended")
 					return
-				if s.side == 1:
-					scored += 1 if s.last.home and s.last.gained > 0 else 0
-					caught += 0 if s.last.home else 1
-				else:
-					theirs += 1 if s.last.home and s.last.gained > 0 else 0
-			margin += (s.score[0] - s.score[1]) / 40.0
-		margins[level] = margin
-		print("       skill %.2f: raids scored %d%%, caught %d%%, their raids scored %d%%, average margin %+.1f" % [level, scored * 100 / 200, caught * 100 / 200, theirs * 100 / 200, margin])
-		if level == 0.4:
-			check(scored > 90 and scored < 170 and caught > 20 and theirs > 40 and theirs < 150, "at practice strength both sides sometimes score and sometimes do not")
-	check(margins[0.15] > margins[0.9], "sharper opponents are harder to beat")
+				var good: bool = s.last.home and s.last.gained > 0
+				ours += 1 if good and s.side == 1 else 0
+				theirs += 1 if good and s.side == -1 else 0
+			won += 1 if s.score[0] > s.score[1] else 0
+		rate[level] = ours * 100 / 240
+		wins[level] = won * 100 / 80
+		print("       skill %.2f: our raids score %d%%, theirs %d%%, matches won %d%%" % [level, rate[level], theirs * 100 / 160, wins[level]])
+	check(rate[0.35] >= 50 and rate[0.35] <= 85, "practice is kind but not free")
+	check(wins[0.65] >= 45 and wins[0.65] <= 88 and wins[0.9] <= 50, "the story's match leans your way but can be lost, and the top level is hard")
+	check(wins[0.2] > wins[0.9] + 20, "sharper opponents are harder to beat")
 
 
 func _habits() -> void:

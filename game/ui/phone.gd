@@ -140,7 +140,7 @@ func _tab_journal() -> void:
 			row.add_child(b)
 		_text(c[Game.settings.depth], 21)
 		Game.concepts[_open_concept] = Game.settings.depth
-		if _open_concept in ["optimise", "regression", "reward"]:
+		if _open_concept in ["optimise", "regression", "reward", "prediction", "forecast"]:
 			_evidence(_open_concept)
 		var back := Button.new()
 		back.text = "‹  " + Words.t("back")
@@ -189,6 +189,21 @@ func _evidence(id: String) -> void:
 			chart.bars = [["You", r.yours, Look.MARIGOLD], ["Fixed timer", r.timer, Color("8fb3d9")], ["After practice", r.learned, Look.GREEN]]
 			chart.unit = " waiting"
 			chart.decimals = 1
+		"prediction":
+			var me: Dictionary = Game.stories.get("aarav", {})
+			var reads := int(me.get("reads", 0))
+			if reads < 3:
+				return
+			chart.bars = [["They guessed your move", 100.0 * int(me.hits) / reads, Look.MARIGOLD], ["Blind luck", 33.3, Color("8fb3d9")]]
+			chart.unit = "%%  of %d" % reads
+		"forecast":
+			if not Game.stories.get("prakash_kaka", {}).has("off"):
+				return
+			var off: Dictionary = Game.stories.prakash_kaka.off
+			chart.bars = []
+			for k: String in off:
+				chart.bars.append([k.capitalize(), float(off[k]), Look.GREEN if off[k] == off.values().min() else Color("8fb3d9")])
+			chart.unit = " breads off"
 	_body.add_child(chart)
 
 
@@ -255,7 +270,7 @@ func _tab_story() -> void:
 	else:
 		for i in arc.chapters.size():
 			var now := int(saved.get("chapter", 0))
-			_text("%s   %s" % ["✓" if i < now or saved.get("done", false) else ("▸" if i == now else "·"), arc.chapters[i]], 18, Look.MARIGOLD if i == now and not saved.get("done", false) else Look.CREAM)
+			_text("%s   %s" % ["√" if i < now or saved.get("done", false) else ("›" if i == now else "·"), arc.chapters[i]], 18, Look.MARIGOLD if i == now and not saved.get("done", false) else Look.CREAM)
 		if world.story:
 			_text("Now:  %s" % Game.goal.get("text", ""), 19, Look.MARIGOLD)
 			if Game.goal.get("hint", ""):
@@ -276,6 +291,10 @@ func _tab_story() -> void:
 
 func _tab_notes() -> void:
 	var all := CityNotes.all()
+	_button(Words.t("photo") + "  ", func() -> void:
+		toggle()
+		await get_tree().create_timer(0.4).timeout
+		get_parent().street.snap_photo())
 	if Game.notes.is_empty():
 		_text("True things about the city turn up here as you find them. Stand somewhere interesting.", 20, Color(Look.CREAM, 0.7))
 	for id: String in all:
@@ -299,7 +318,7 @@ func _tab_people() -> void:
 		else:
 			_text(me.occupation + ".", 16, Color(Look.CREAM, 0.85))
 		if preload("res://crowd/crowd.gd").NAMES.has(id) and world.mission == null and not Game.goal.get("busy", false):
-			_button("%s %s%s" % [Words.t("be"), me.name, "   ★ %s" % me.arc.title if me.arc.status == "playable" else ""], func() -> void:
+			_button("%s %s%s" % [Words.t("be"), me.name, "   ◊ %s" % me.arc.title if me.arc.status == "playable" else ""], func() -> void:
 				toggle()
 				world.become(id))
 
@@ -333,7 +352,7 @@ func _tab_settings() -> void:
 	_body.add_child(row)
 	var save := Button.new()
 	save.text = Words.t("save")
-	save.pressed.connect(func() -> void: save.text = "✓" if Game.save_game() else "Could not save")
+	save.pressed.connect(func() -> void: save.text = "√" if Game.save_game() else "Could not save")
 	row.add_child(save)
 	if not OS.has_feature("web") and not OS.has_feature("mobile"):
 		var quit := Button.new()

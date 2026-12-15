@@ -243,7 +243,7 @@ func _show_goal(g: Dictionary) -> void:
 	var fresh: bool = _goal_text.text != g.text
 	_goal_who.text = "%s  ·  %s" % [str(g.who).to_upper(), g.title]
 	_goal_text.text = g.text
-	_goal_steps.text = "\n".join(g.steps.map(func(s: Array) -> String: return ("✓  " if s[1] else "○  ") + s[0]))
+	_goal_steps.text = "\n".join(g.steps.map(func(s: Array) -> String: return ("√  " if s[1] else "•  ") + s[0]))
 	_goal_steps.visible = not g.steps.is_empty()
 	_goal_hint.text = "Hint: " + str(g.hint)
 	if fresh:

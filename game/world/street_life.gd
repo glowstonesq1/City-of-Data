@@ -47,12 +47,19 @@ func player() -> Player:
 	return Game.player as Player
 
 
+## Stand still and do it.
+func _act(clip: StringName, speed := 1.2) -> void:
+	player().mode = Player.Mode.BUSY
+	await player().actor.play_once(clip, speed)
+	player().mode = Player.Mode.WALK
+
+
 func _bhel() -> void:
 	if Game.money < 30:
 		Game.say("Bhelwala", "Thirty. The sunset is free, the bhel is not.")
 		return
 	Game.earn(-30)
-	await player().actor.play_once(&"consume", 0.8)
+	await _act(&"consume", 0.8)
 	Game.say("Bhelwala", "Medium spicy means your medium or my medium? ...Too late.")
 
 
@@ -87,7 +94,7 @@ func _ride_bus(from: String) -> void:
 	var to := Game.place(Game.plan.stops[ids[pick]])
 	var took := bus_minutes(here, to)
 	player().mode = Player.Mode.BUSY
-	await world.hud.fade(true, "%s  →  %s" % [Game.plan.districts[from][1], Game.plan.districts[ids[pick]][1]])
+	await world.hud.fade(true, "%s  »  %s" % [Game.plan.districts[from][1], Game.plan.districts[ids[pick]][1]])
 	Game.pulse.advance(took)
 	player().global_position = to + Vector3(0, 0.2, 0.8)
 	player().velocity = Vector3.ZERO
@@ -226,7 +233,7 @@ func refresh_drains() -> void:
 
 
 func _clear(litter: Node3D) -> void:
-	await player().actor.play_once(&"pickup", 1.2)
+	await _act(&"pickup", 1.2)
 	litter.visible = false
 	Sound.play("splash_1", litter.global_position)
 	var left := _grates.filter(func(g: Node3D) -> bool: return g.visible).size()
@@ -261,7 +268,7 @@ func _lose_something() -> void:
 		_carrying = i
 		_lost.queue_free()
 		_lost = null
-		await player().actor.play_once(&"pickup", 1.4)
+		await _act(&"pickup", 1.4)
 		var who: String = LOST[i][0]
 		Game.toast.emit("It's %s. %s's, by the look of it. Try %s." % [LOST[i][1], Game.lives.lives[who].profile.name, Game.lives.where(who)]), 1.7, _free)
 

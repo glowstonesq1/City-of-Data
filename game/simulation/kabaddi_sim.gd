@@ -10,6 +10,7 @@ const BAULK := 3.75
 const BONUS := 4.75
 const BREATH := 30.0
 const PLAYERS := 5
+const HOLD := 2.6  ## how long one pair of hands must keep him; more hands, less time
 
 
 class Body:
@@ -45,6 +46,7 @@ var rng := RandomNumberGenerator.new()
 var _sample := 0.0
 var _stamina := 1.0
 var _aim := 0.0
+var _turning := 0.0  ## their raider has to stop and turn before he can run
 
 
 func _init(seed_value := 0) -> void:
@@ -96,6 +98,7 @@ func start_raid(for_us: bool) -> void:
 	live = true
 	_sample = 0.7
 	_stamina = 1.0
+	_turning = 0.75 - 0.35 * skill
 	_aim = rng.randf_range(-2.5, 2.5)
 	events.append(["raid", side])
 
@@ -150,9 +153,9 @@ func _move_raider(dt: float, stick: Vector2, act: StringName, burst: bool) -> vo
 	if r.reach > 0.0:
 		top *= 0.45 if r.long else 0.75
 	if holders():
-		top *= [1.0, 0.34, 0.16, 0.06, 0.03, 0.0][holders()]
+		top *= [1.0, 0.46, 0.22, 0.08, 0.03, 0.0][holders()]
 		if act != &"":  # fight for the line
-			r.pos.x -= 0.24 * side / float(holders())
+			r.pos.x -= 0.26 * side / float(holders())
 			events.append(["struggle", holders()])
 	elif act != &"" and r.reach <= 0.0 and r.rest <= 0.0:
 		r.long = act == &"foot"
@@ -179,7 +182,7 @@ func _raid_by_itself(dt: float) -> void:
 			target = d
 	var home := clock < 9.0 or tags() > 0 or target == null or (crossed and rng.randf() < dt * 0.10)
 	if home:
-		want = Vector2(-side, -r.pos.y * 0.06).normalized() * (4.9 + 0.5 * skill)
+		want = Vector2(-side, -r.pos.y * 0.06).normalized() * (3.7 + 0.6 * skill)
 	elif r.pos.x * side < 2.2:
 		_aim += rng.randf_range(-6.0, 6.0) * dt
 		want = Vector2(side, (clampf(_aim, -2.8, 2.8) - r.pos.y) * 0.5).limit_length(1.0) * 2.8
@@ -191,10 +194,18 @@ func _raid_by_itself(dt: float) -> void:
 			r.reach = 0.3
 			r.rest = 1.1 - 0.4 * skill
 			events.append(["reach", r.long])
+	if tags() > 0 and _turning > 0.0:
+		_turning -= dt
+		want *= 0.12
 	if holders():
 		want *= [1.0, 0.30, 0.10, 0.04, 0.02, 0.0][holders()]
 	r.pos.y = clampf(r.pos.y, -SIDE + 0.35, SIDE - 0.35)
 	_drive(r, want, dt)
+
+
+## How quick the defending side is, 0..1.
+func _sharp() -> float:
+	return 0.20 + 0.60 * skill if side == 1 else 0.95 - 0.45 * skill  # a better raider makes the same defence look slower
 
 
 ## Hold a shallow arc, close the side they expect, give ground when he comes, spring when his back is turned.
@@ -203,7 +214,7 @@ func _defend(b: Body, dt: float) -> void:
 		_drive(b, Vector2.ZERO, dt)
 		return
 	var back := float(side)  # the direction of our own end line, seen from the middle
-	var sharp := 0.35 + 0.55 * skill if side == 1 else 0.30 - 0.25 * skill  # a better raider makes the same defence look slower
+	var sharp := _sharp()
 	var line := defenders()
 	var i := line.find(b)
 	var slot := (i - (line.size() - 1) / 2.0) * (6.6 / maxf(1.0, line.size() - 1.0)) if line.size() > 1 else 0.0
@@ -223,11 +234,11 @@ func _defend(b: Body, dt: float) -> void:
 	var keen := 0.0
 	if raider.pos.x * back > 0.8 and b.rest <= 0.0:
 		if holders() > 0 and d < 3.0:
-			keen = 3.2
+			keen = 0.5 + 1.5 * sharp
 		elif b.tagged and d < 2.4:
-			keen = 2.6 + 3.4 * sharp  # touched, and the only way back in is to stop him getting home
+			keen = 1.2 + 3.0 * sharp  # touched, and the only way back in is to stop him getting home
 		elif d < 1.9:
-			keen = (1.9 if leaving else 0.55) * (0.5 + sharp) * (1.7 if raider.rest > 0.15 and raider.reach <= 0.0 else 1.0)
+			keen = (1.5 if leaving else (0.22 if side == 1 else 0.75)) * (0.4 + sharp) * (1.7 if raider.rest > 0.15 and raider.reach <= 0.0 else 1.0)
 		if absf(raider.pos.y) > 2.9 and d < 2.2:
 			keen += 0.8  # trapped against the line
 	if rng.randf() < keen * dt:
@@ -261,6 +272,8 @@ func _touches() -> void:
 	for d in defenders():
 		if not d.tagged and not d.holding and d.pos.distance_to(raider.pos) < far:
 			d.tagged = true
+			for other in defenders():  # a touch takes a moment to sink in, and that moment is the raider's
+				other.rest = maxf(other.rest, (0.75 if other == d else 0.55) - 0.30 * _sharp())
 			events.append(["touch", d])
 
 
@@ -293,7 +306,7 @@ func _referee() -> void:
 			_finish(false, "never crossed the baulk line")
 		else:
 			_finish(true, "")
-	elif held > 2.1:
+	elif held > HOLD:
 		_finish(false, "held")
 	elif clock <= 0.0:
 		_finish(false, "out of breath")

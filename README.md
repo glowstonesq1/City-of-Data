@@ -1,3 +1,15 @@
+# Mumbai Unlocked
+
+This repository holds two versions of the game.
+
+**The Godot version** (`game/`, `art/`, `tools/`; branch `mumbai-lives`) is where new work happens: a third-person open world in a fictionalised central
+Mumbai, with twelve playable people who have lives of their own and three full stories. Needs Godot 4.8: `godot --path game`.
+See `docs/status.md` for what works, `docs/design/` for how, and `docs/research/mumbai-lives/` for where the facts come from.
+
+**The earlier browser version** (`docs/index.html`, `docs/game/`) is what GitHub Pages serves. Its description follows unchanged.
+
+---
+
 # Mumbai Unlocked: City of Data
 
 An open-world, third-person game set in a fictional central-Mumbai neighbourhood during the monsoon. You choose a character, then simply live in the place: walk to the station, watch the local arrive, buy chai, drive an auto-rickshaw, climb a chawl roof. Some of the things you meet quietly run real AI algorithms, and an optional phone explains them at three depths (Everyday / Student / Engineer). **The world is the product; the curriculum is a thing you can stumble into.**

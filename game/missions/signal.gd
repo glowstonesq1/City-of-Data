@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 	var ew := sim.queue("EW")
 	_waiting += (ns + ew) * delta
 	if Engine.get_process_frames() % 8 == 0:
-		Game.objective_changed.emit("सिग्नल · %d seconds" % int(maxf(0, SHIFT - _clock)), "Gokhale Marg: %d waiting%s\nStation Road: %d waiting%s" % [ns, "   ● green" if sim.light_for("NS") == "green" else "", ew, "   ● green" if sim.light_for("EW") == "green" else ""])
+		Game.objective_changed.emit("सिग्नल · %d seconds" % int(maxf(0, SHIFT - _clock)), "Gokhale Marg: %d waiting%s\nStation Road: %d waiting%s" % [ns, "   • green" if sim.light_for("NS") == "green" else "", ew, "   • green" if sim.light_for("EW") == "green" else ""])
 
 
 func _copy(seed_value: int) -> TrafficSim:

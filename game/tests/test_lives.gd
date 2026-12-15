@@ -13,6 +13,7 @@ func _init() -> void:
 	_meetings()
 	_saving()
 	_water()
+	_letters()
 	print("FAILED: %d" % _failures if _failures else "ALL PASSED")
 	quit(1 if _failures else 0)
 
@@ -181,3 +182,19 @@ func _water() -> void:
 	var wet: int = wading.call()
 	planner.set_water(Vector3(-75, 0, 26), 0.0)
 	check(dry > 0 and wet < dry and wading.call() == dry, "walkers go round deep water and come back when it dries (%d, then %d paces in it)" % [dry, wet])
+
+
+## Browsers have no system fonts to fall back on, so every character we show must be in ours.
+func _letters() -> void:
+	print("letters")
+	var font: FontFile = load("res://ui/fonts/Mukta-Regular.ttf")
+	var missing := {}
+	for dir: String in ["res://ui", "res://world", "res://missions", "res://stories", "res://sport", "res://story", "res://story/dialogue", "res://story/lives"]:
+		for file in DirAccess.get_files_at(dir):
+			if file.get_extension() in ["gd", "json"]:
+				for line in FileAccess.get_file_as_string(dir.path_join(file)).split("\n"):
+					for c in line.get_slice("##", 0):
+						var code := c.unicode_at(0)
+						if code > 126 and code != 0x200D and not font.has_char(code):
+							missing[c] = file
+	check(missing.is_empty(), "our font can draw every character we use %s" % [missing])

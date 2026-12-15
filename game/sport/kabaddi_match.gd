@@ -168,7 +168,7 @@ func _process(delta: float) -> void:
 func _board() -> void:
 	var full := int(ceilf(sim.clock / KabaddiSim.BREATH * 12.0))
 	var state := "%d holding you: push for the line, keep tapping!" % sim.holders() if sim.holders() and sim.side == 1 else ("%d holding. Hang on!" % sim.holders() if sim.holders() else ("%d touched. Get home!" % sim.tags() if sim.tags() and sim.side == 1 else ("Cross the baulk line (first white line)" if sim.side == 1 and not sim.crossed else "")))
-	Game.objective_changed.emit("कबड्डी · %d – %d%s" % [sim.score[0], sim.score[1], "    raid %d of %d" % [raids_done, raids_total] if raids_total else ""], "Breath  %s%s\n%s%s" % ["█".repeat(full), "░".repeat(12 - full), state, "\n" + shown if shown and sim.side == 1 else ""])
+	Game.objective_changed.emit("कबड्डी · %d – %d%s" % [sim.score[0], sim.score[1], "    raid %d of %d" % [raids_done, raids_total] if raids_total else ""], "Breath  %s%s\n%s%s" % ["|".repeat(full * 2), "·".repeat(12 - full), state, "\n" + shown if shown and sim.side == 1 else ""])
 
 
 func _listen() -> void:

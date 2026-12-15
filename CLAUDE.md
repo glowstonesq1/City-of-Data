@@ -44,11 +44,30 @@ godot --path game -- --shots="$PWD/docs/reviews/<date>-streetlamp"              
 
 ## The game
 - Autoloads: `Game` (session, saving), `Controls` (all input), `Sound`, `Quality`. Simulation never touches nodes; views read it.
-- People: `art/characters/cast.py` (looks), `game/crowd/crowd.gd` (routines), `game/story/lines.gd` (talk).
-- City: edit `art/environment/layout.py`, run it, then `streets.py` in Blender, then `tools/build_city.gd`.
-- New mission: extend `missions/mission.gd`, register in `world/world.gd` JOBS, add its steps to `dev/mission_test.gd`.
-- Learning content is optional and unlocks from play. Numbers shown to the player must come from their own run.
+- **City:** `art/environment/layout.py` is the only plan (blocks, buildings, lamps, lanes, footpaths, named PLACES). Run it, then `streets.py` in
+  Blender, then `tools/build_city.gd`. It refuses to write if buildings overlap, block a road or bury a footpath.
+- **People:** looks in `art/characters/cast.py`; lives in `game/story/lives/<id>.json` (home, schedule, relationships, memories, arc), run by
+  `simulation/lives_sim.gd`, drawn by `crowd/crowd.gd`. `x_*` models are strangers: never use a named person's model for a passer-by.
+- **What happened:** `Game.city` (`WorldState`) holds flags and trust. Stories `mark()` them, schedules (`"when"`) and `memories` read them.
+- **Stories:** extend `stories/story.gd`, list chapters, one function each, talk in `story/dialogue/<id>.json`. Borrow people with `bring()`,
+  return them with `give_back()`. Every wait goes through the base class so a story can be put aside. Register in `world/world.gd` STORIES.
+- **Jobs** anyone can do: extend `missions/mission.gd`, register in `world/world.gd` JOBS.
+- **Learning:** live the problem, try something, see it fail, then name the idea. Numbers shown must come from the player's own run. A model must be
+  able to be wrong. Do not call rules or arithmetic AI. House rules for sensitive scenes: `docs/design/narrative-bible.md`.
+- **City Notes** need a source in `docs/research/mumbai-lives/sources.md` before they go in `story/notes.json`.
+- Only use characters that exist in Mukta: browsers have no fallback font. `test_lives.gd` checks.
 - Third-party content is CC0 or OFL only and listed in `docs/PROVENANCE.md`.
+
+## Testing the game
+```sh
+for t in test_simulation test_lives test_kabaddi test_streetlamp; do godot --headless --path game --script res://tests/$t.gd; done
+godot --path game -- --stories=/abs/dir [--who=ira]        # plays the stories through real prompts
+godot --path game -- --missions=/abs/dir [--street]        # original jobs; --street for everything else in the open world
+godot --path game -- --touch --uitest=/abs/dir             # four screen shapes, overlaps, touch
+godot --path game -- --playtest=/abs/dir                   # walking, driving, frame rate
+tools/build_web.sh                                         # slim browser build in build/web
+```
+These use `user://automated_test_save.json`, never the player's own save.
 
 ## Two versions in this repository
 - `game/`, `art/`, `tools/`: the Godot game. All new work goes here.

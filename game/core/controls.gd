@@ -43,7 +43,7 @@ func key_name(action: String) -> String:
 		return ""
 	for e in InputMap.action_get_events(action):
 		if e is InputEventKey:
-			return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(e.physical_keycode)) if DisplayServer.get_name() != "headless" else OS.get_keycode_string(e.physical_keycode)
+			return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(e.physical_keycode)) if DisplayServer.get_name() not in ["headless", "web"] else OS.get_keycode_string(e.physical_keycode)
 	return "?"
 
 

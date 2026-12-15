@@ -337,6 +337,8 @@ func _overhear(a: String, b: String, place: String) -> void:
 	if not chats.has(key) or Game.cast_id in [a, b] or _viewer().distance_to(Game.place(place)) > 13.0 or Game.goal.get("busy", false):
 		return
 	for line: Array in chats[key]:
+		if _viewer().distance_to(Game.place(place)) > 16.0 or Game.goal.get("busy", false):
+			return  # out of earshot
 		Game.say(line[0], line[1])
 		await get_tree().create_timer(1.6 + str(line[1]).length() * 0.055, false).timeout
 
