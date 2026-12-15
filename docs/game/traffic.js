@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { TrafficSim } from './trafficsim.js';
 import { paint, clamp, damp, dampAng, angNorm } from './util.js';
+import { CAM_WALK } from './player.js';
 
 /* ---------- vehicle geometry (merged, vertex coloured; front is +z) ---------- */
 const col = h => new THREE.Color(h);
@@ -123,7 +124,7 @@ export function initTraffic(ctx) {
   function exit() {
     auto.driving = false; auto.v = 0; const p = ctx.player, side = auto.h + Math.PI / 2; let tx = auto.x + Math.sin(side) * 1.7, tz = auto.z + Math.cos(side) * 1.7;
     let r = ctx.W.resolve(tx, tz, 0.4, 0); if (Math.hypot(r.x - tx, r.z - tz) > 0.2) { tx = auto.x - Math.sin(side) * 1.7; tz = auto.z - Math.cos(side) * 1.7; r = ctx.W.resolve(tx, tz, 0.4, 0); }
-    p.mode = 'walk'; p.distT = 5.4; p.teleport(r.x, r.z); p.camInit = true; p.facing = auto.h; p.human.root.rotation.y = auto.h; ctx.sound.engine(0, false);
+    p.mode = 'walk'; p.distT = CAM_WALK; p.teleport(r.x, r.z); p.camInit = true; p.facing = auto.h; p.human.root.rotation.y = auto.h; ctx.sound.engine(0, false);
   }
   ctx.enterAuto = enter; ctx.exitAuto = exit;
 

@@ -160,6 +160,21 @@ await step('auto graphics adapts to a slow device: render scale drops, and a low
   const ok = await until(() => __game.ctx.dyn.scale < 1 || __game.ctx.profile.id !== 'high', 40000);
   const r = await ev(() => ({ scale: __game.ctx.dyn.scale, id: __game.ctx.profile.id, pr: __game.renderer.getPixelRatio() })); await ev(() => { __game.ctx.setQuality('high', true); localStorage.removeItem('cityofdata.q'); });
   assert.ok(ok, JSON.stringify(r)); });
+await step('camera: over-the-shoulder framing puts the character left of centre, and the camera is never inside a building (96 wall/angle samples)', async () => {
+  const fr = await ev(async () => { const G = __game; G.player.teleport(0, 20); G.player.yaw = Math.PI; G.fastForward(1.5); const v = G.player.pos.clone(); v.y += 1.0; v.project(G.camera); return { x: v.x, y: v.y, dist: G.camera.position.distanceTo(G.player.pos) }; });
+  assert.ok(fr.x < -0.04 && fr.x > -0.5, 'character on the left third: ndc x=' + fr.x); assert.ok(fr.dist > 2.4 && fr.dist < 4.2, 'follow distance ' + fr.dist);
+  const r = await ev(async () => { const G = __game, W = G.W, out = { n: 0, inside: [], tooClose: [], tooHigh: [] };
+    const walls = W.colliders.filter(c => c.tag === 'bld' && c.x1 - c.x0 > 6 && c.z1 - c.z0 > 6 && c.y1 > 5 && c.z0 > -90 && c.z1 < 140 && c.x0 > -120 && c.x1 < 120).slice(0, 12);
+    for (const c of walls) for (const side of [0, 1, 2, 3]) for (const yawOff of [-0.7, 0.7]) {
+      const mx = (c.x0 + c.x1) / 2, mz = (c.z0 + c.z1) / 2, d = 0.7; const px = side === 0 ? c.x0 - d : side === 1 ? c.x1 + d : mx, pz = side === 2 ? c.z0 - d : side === 3 ? c.z1 + d : mz;
+      const ground = W.groundAt(px, pz, 50); if (W.colliders.some(k => px > k.x0 - 0.3 && px < k.x1 + 0.3 && pz > k.z0 - 0.3 && pz < k.z1 + 0.3 && ground < k.y1 - 0.5 && k.walk !== true)) continue;
+      const faceYaw = side === 0 ? Math.PI / 2 : side === 1 ? -Math.PI / 2 : side === 2 ? 0 : Math.PI;   // the camera trails behind the player, so these yaws put the wall BEHIND the camera: the worst case for a spring arm
+      G.player.teleport(px, pz); G.player.yaw = faceYaw + yawOff; G.player.camInit = false; G.fastForward(1.2); out.n++;
+      const p = G.camera.position; const hit = W.colliders.find(k => k.walk !== true && p.x > k.x0 + 0.02 && p.x < k.x1 - 0.02 && p.z > k.z0 + 0.02 && p.z < k.z1 - 0.02 && p.y > k.y0 && p.y < k.y1);
+      if (hit) out.inside.push([hit.tag, +p.x.toFixed(1), +p.y.toFixed(1), +p.z.toFixed(1)]); if (p.distanceTo(G.player.pos) < 0.6) out.tooClose.push([+p.x.toFixed(1), +p.z.toFixed(1)]);
+      if (p.y - G.player.pos.y > 3.2) out.tooHigh.push([+p.y.toFixed(1), +G.player.pos.y.toFixed(1)]); }   // a camera that is not pulled in gets lifted onto the roof by the ground clamp: not inside a wall, but wrong
+    return out; });
+  assert.ok(r.n >= 40, 'enough samples ran: ' + r.n); assert.deepEqual(r.inside, [], 'camera inside solid geometry'); assert.deepEqual(r.tooClose, [], 'camera collapsed into the character'); assert.deepEqual(r.tooHigh, [], 'camera thrown up onto a roof instead of being pulled in'); });
 await step('WebGL context loss and restore: the city is still drawn afterwards (three.js skill check)', async () => {
   const ok = await ev(async () => { const r = __game.renderer, ext = r.getContext().getExtension('WEBGL_lose_context'); if (!ext) return 'no-ext';
     const once = n => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('missing ' + n)), 8000); r.domElement.addEventListener(n, () => { clearTimeout(t); res(); }, { once: true }); });

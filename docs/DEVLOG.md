@@ -29,3 +29,8 @@
 - Mutation checks: 6 of 7 touch mutants caught first time; the survivor (horn visible when walking) led to a new assertion. All touch-maths and quality mutants caught.
 - Results: 85 Node tests, 45-step desktop playtest, 17-step touch playtest, all green; emulation only.
 
+
+## Cross-device direction, increment 3 (camera)
+- Over-the-shoulder camera: the aim point sits 0.62 m to the camera's right (cut back by a ray test when a wall is there, removed in vehicles and interiors), so the character stands left of centre and the street shows past them. Walking distance 3.3 m (`CAM_WALK`), pitch 0.17. Portrait widens vertical FOV (58 to 78 below aspect 1.2); sprint adds 5 degrees.
+- Mutation check found a weak test. Disabling the spring arm survived twice: first because the yaws I chose put the wall in front rather than behind the camera, then, after fixing that, because the ground clamp treats rooftops as ground and lifted the un-shortened camera on top of the roof (y=10.35), outside the wall box. The "inside a building" assertion could not see it. Added a camera-height assertion (no more than 3.2 m above the character); the mutant now fails, clean code passes.
+- Not verified: how it feels on a phone in hand, narrow-gully behaviour beyond the sampled walls, real-GPU frame time.

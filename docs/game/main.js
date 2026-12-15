@@ -153,10 +153,10 @@ function frame(now) {
   ctx.t += sdt;
   if (ctx.mode === 'menu') {
     previewSpin += dt; const h = player.human; if (h) { h.root.rotation.y = Math.sin(previewSpin * 0.6) * 0.5; animate(h, dt, 'idle', 0, previewSpin); }
-    const off = innerWidth > 760 ? 0.55 : 0; camera.position.set(-3.6, 1.55, -22.6); camera.lookAt(-4 - off * 1.5, 1.5, -30); camera.fov = 46; camera.updateProjectionMatrix();
+    const off = innerWidth > 760 ? 0.55 : 0; camera.position.set(-3.6, 1.55, -22.6); camera.lookAt(-4 - off * 1.5, 1.5, -30); camera.fov = 46; camera.updateProjectionMatrix(); ctx.menuCam = true;
     weather.update(dt, new THREE.Vector3(-4, 0, -29)); W.update(dt, weather.env); W.station.update(dt); ctx.systems.forEach(s => s.menu && s.menu(ctx, dt));
   } else {
-    if (camera.fov !== 58) { camera.fov = 58; camera.updateProjectionMatrix(); }
+    if (ctx.menuCam) { ctx.menuCam = false; camera.fov = player.fov = 58; camera.updateProjectionMatrix(); }
     ctx.interact.length = 0; ctx.markers.length = 0;
     if (sdt > 0) stepWorld(sdt);
     ctx.touch.update();

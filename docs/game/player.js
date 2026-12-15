@@ -24,6 +24,7 @@ export class Input {
   endFrame() { this.pressed.clear(); this.dx = this.dy = 0; }
 }
 
+export const CAM_WALK = 3.3;   // over-the-shoulder follow distance on foot (metres); the spring arm shortens it in narrow streets
 const GRAV = 26, JUMP_V = 8.4, WALK = 3.6, RUN = 7.4, RADIUS = 0.38;
 
 export class Player {
@@ -31,7 +32,7 @@ export class Player {
     this.scene = scene; this.W = W; this.camera = camera; this.input = input;
     this.pos = new THREE.Vector3(0, 0, -26); this.vy = 0; this.grounded = true; this.coyote = 0; this.jumpBuf = 0;
     this.vel = new THREE.Vector2(); this.speed = 0; this.facing = 0; this.state = 'idle';
-    this.yaw = Math.PI; this.pitch = 0.22; this.dist = 5.4; this.distT = 5.4; this.camPos = new THREE.Vector3(); this.camInit = false;
+    this.yaw = Math.PI; this.pitch = 0.17; this.dist = CAM_WALK; this.distT = CAM_WALK; this.shoulder = 0.62; this.shoulderNow = 0; this.fov = 58; this.camPos = new THREE.Vector3(); this.camInit = false;
     this.human = null; this.mode = 'walk'; this.vehicle = null; this.lock = false; this.override = null; this.noclip = false;
     this.stepT = 0; this.listeners = [];
   }
@@ -45,7 +46,7 @@ export class Player {
     const k = 0.0042;
     this.yaw -= I.dx * k + I.axis('ArrowLeft', 'ArrowRight') * 1.9 * dt;
     this.pitch = clamp(this.pitch + I.dy * k + I.axis('ArrowUp', 'ArrowDown') * 1.2 * dt, -0.25, 1.15);
-    this.distT = clamp(this.distT, 2.5, 9);
+    this.distT = clamp(this.distT, 1.8, 9);
 
     if (this.mode === 'walk') this.walk(dt, t, raining); else if (this.mode === 'drive') this.seated(dt, t);
     this.updateCamera(dt);
@@ -107,10 +108,16 @@ export class Player {
   seated(dt, t) { const h = this.human; h.root.position.copy(this.pos); animate(h, dt, 'drive', 0, t); }
 
   updateCamera(dt) {
-    const W = this.W, cam = this.camera;
+    const W = this.W, cam = this.camera, drive = this.mode === 'drive', indoors = !!W.camBox;
     this.dist = damp(this.dist, this.distT, 8, dt);
-    const tx = this.pos.x, ty = this.pos.y + (this.mode === 'drive' ? 1.7 : 1.55), tz = this.pos.z;
-    const cp = Math.cos(this.pitch), dx = Math.sin(this.yaw) * cp, dy = Math.sin(this.pitch), dz = Math.cos(this.yaw) * cp;
+    // over-the-shoulder: the aim point sits to the right of the character so the character stands left of centre and the street is visible past them.
+    // The offset is cut back (ray test) when a wall is on the right, and removed in vehicles and interiors.
+    const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), rx = cy, rz = -sy;                  // camera-right on the ground plane
+    const sTarget = drive || indoors ? 0 : this.shoulder, hy = this.pos.y + (drive ? 1.7 : 1.55);
+    const fr = sTarget > 0 ? W.rayFraction(this.pos.x, hy, this.pos.z, rx * sTarget, 0, rz * sTarget) : 1;
+    this.shoulderNow = damp(this.shoulderNow, sTarget * clamp(fr * 0.85, 0, 1), 7, dt);
+    const tx = this.pos.x + rx * this.shoulderNow, ty = hy, tz = this.pos.z + rz * this.shoulderNow;
+    const cp = Math.cos(this.pitch), dx = sy * cp, dy = Math.sin(this.pitch), dz = cy * cp;
     const D = this.dist, ox = dx * D, oy = dy * D, oz = dz * D;
     // spring arm: shorten if a solid is in the way (start slightly in front of target to avoid clipping own roof)
     const f = W.rayFraction(tx, ty, tz, ox, oy, oz);
@@ -123,5 +130,8 @@ export class Player {
     const pull = f < 1 ? 28 : 9;
     this.camPos.x = damp(this.camPos.x, px, pull, dt); this.camPos.y = damp(this.camPos.y, py, pull, dt); this.camPos.z = damp(this.camPos.z, pz, pull, dt);
     cam.position.copy(this.camPos); cam.lookAt(tx, ty - 0.1, tz);
+    // field of view: wider on tall portrait screens (a narrow view hides the street) and a little wider at a sprint for speed
+    const a = cam.aspect || 1.6, base = a < 1.2 ? clamp(58 + (1.2 - a) * 28, 58, 78) : 58, want = base + (this.speed > 5.8 && this.mode === 'walk' ? 5 : 0);
+    this.fov = damp(this.fov, want, 5, dt); if (Math.abs(cam.fov - this.fov) > 0.05) { cam.fov = this.fov; cam.updateProjectionMatrix(); }
   }
 }
