@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/ground.gdshader" id="1_a5e3w"]
+[ext_resource type="Texture2D" path="res://materials/cc0/grass_path_2_diff.jpg" id="2_x421a"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_diff.jpg" id="3_02hrm"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_arm.jpg" id="4_mwsaa"]
+[ext_resource type="Texture2D" path="res://materials/kit/noise.res" id="5_pmcub"]
+[ext_resource type="Texture2D" path="res://materials/cc0/grass_path_2_nor_gl.jpg" id="6_kbr42"]
+[ext_resource type="Texture2D" path="res://materials/cc0/park_dirt_nor_gl.jpg" id="7_crs4f"]
+
+[resource]
+resource_name = "ground_sand"
+render_priority = 0
+shader = ExtResource("1_a5e3w")
+shader_parameter/albedo_tex = ExtResource("3_02hrm")
+shader_parameter/normal_tex = ExtResource("7_crs4f")
+shader_parameter/arm_tex = ExtResource("4_mwsaa")
+shader_parameter/albedo_b = ExtResource("2_x421a")
+shader_parameter/normal_b = ExtResource("6_kbr42")
+shader_parameter/noise = ExtResource("5_pmcub")
+shader_parameter/scale_a = 0.22
+shader_parameter/scale_b = 0.12
+shader_parameter/blend_lo = 0.7
+shader_parameter/blend_hi = 0.86
+shader_parameter/tone = Color(1.5, 1.32, 1.06, 1)
+shader_parameter/puddle = 0.15

@@ -41,6 +41,14 @@ SIGNS = [  # marathi/hindi, english, background, main, accent, tagline
     ("व्यायामशाळा", "JAI BHAVANI GYM", "#8c1c13", "#ffffff", "#ffb703", "आखाडा · मल्लखांब"),
     ("सिटी हार्डवेअर", "CITY HARDWARE", "#37474f", "#ffffff", "#ffca28", "PAINT · PIPE · LOCKS"),
     ("कोकण मासळी", "KONKAN FISH HOUSE", "#0b4f6c", "#fdf6e3", "#f28c28", "सुरमई थाळी"),
+    ("विद्या नगर महाविद्यालय", "VIDYA NAGAR COLLEGE", "#5a1f1a", "#fbeecb", "#e0a52e", "ESTD. 1932 · सा विद्या या विमुक्तये"),
+    ("बस नियंत्रक", "BUS CONTROLLER", "#b7232a", "#ffffff", "#ffd23c", "मदत · HELP · INFORMATION"),
+    ("सागर भेळ", "SAGAR BHEL", "#0b6e8f", "#fff7df", "#ffc928", "भेळ · पाणीपुरी · कुल्फी"),
+    ("गिरणगाव मिल", "NAVJEEVAN MILLS", "#6b3426", "#f3e1bf", "#c98b45", "SPINNING · WEAVING · 1909"),
+    ("कोळीवाडा", "KOLIWADA", "#0e5a7a", "#ffffff", "#ff9f1c", "आई एकविरा माता प्रसन्न"),
+    ("कापड बाजार", "KAPAD BAZAAR", "#7a1048", "#ffe9b8", "#f1c04c", "घाऊक · WHOLESALE · RETAIL"),
+    ("काच कंपाउंड", "NAVYUG TOWERS", "#1f2f38", "#e8f4f7", "#58c4dd", "OFFICES · FOOD COURT"),
+    ("चाळ वाडी क्रीडा मंडळ", "WADI KABADDI MANDAL", "#f26a1b", "#1a1a1a", "#ffffff", "कबड्डी · SINCE 1951"),
 ]
 
 

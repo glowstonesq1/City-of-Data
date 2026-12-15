@@ -105,6 +105,28 @@ CAST = {
         skin=("young_caucasian_male", "#7d4e30"), hair=("short01", "#14100d"), brows="eyebrow001", stubble=.5,
         moustache=dict(color="#17120f", width=1.1, thick=.003), custom=["lungi", "chappals", "gamcha"],
         wear=[("male_casualsuit04", dict(top=plain("#e4dfd0"), bottom="drop"))]),
+    # ---- supporting people: never playable, always themselves
+    "meera": dict(
+        about="Pharmacy student. Lives across the line, takes the 169.", stature=1.60, macro=macro(0, .45, .42, .44, .48, cup=.45),
+        targets={"head/head-oval": .5, "nose/nose-point-down": .25, "eyes/*-eye-scale-incr": .35, "chin/chin-jaw-drop-decr": .3, "cheek/*-cheek-volume-incr": .3},
+        skin=("young_caucasian_female", "#8a5a38"), hair=("braid01", "#100b09"), brows="eyebrow008", lips="#7d3c34",
+        wear=[("female_casualsuit01", dict(top=plain("#c98a1f"), bottom=plain("#3a2a3f"))), ("shoes06", {})]),
+    "kadam": dict(
+        about="Bus controller. Nineteen years in the booth.", stature=1.59, macro=macro(0, .62, .45, .62, .45, .4, cup=.6),
+        targets={"head/head-square": .35, "nose/nose-scale-horiz-incr": .25, "head/head-fat-incr": .2},
+        skin=("middleage_caucasian_female", "#80522f"), hair=("rehmanpolanski_hair_bun_brown", "#1a1411"), brows="eyebrow009", lips="#7a3a30",
+        glasses=("spamrakuen_tbm_glasses_frames_01", "#2a1a10"), custom=["saree"], saree=dict(cloth=saree("#9c8452", "#5e2a22", "#c9a86a", "#5e2a22", booti=False), blouse=plain("#8a7346")), jewels=True),
+    "bhau": dict(
+        about="Coach of the Wadi Kabaddi Mandal. Retired raider, unretired voice.", stature=1.72, macro=macro(1, .66, .80, .62, .5, .4),
+        targets={"head/head-square": .5, "nose/nose-hump-incr": .45, "ears/*-ear-scale-incr": .5, "neck/neck-scale-horiz-incr": .4},
+        skin=("middleage_caucasian_male", "#6f4327"), hair=("short04", "#6a6560"), brows="eyebrow009", stubble=.3,
+        moustache=dict(color="#4a4642", width=1.7, thick=.010), custom=["wristwatch"],
+        wear=[("male_casualsuit04", dict(top=plain("#e0651c"), bottom=plain("#22262e"))), ("shoes05", {})]),
+    "bystander": dict(
+        about="A man at a bus stop. He has no name in this story because it is not about him.", stature=1.74, macro=macro(1, .55, .5, .55, .55),
+        targets={"head/head-rectangular": .4, "nose/nose-scale-vert-incr": .3, "chin/chin-width-incr": .3},
+        skin=("young_caucasian_male", "#8d5c3a"), hair=("short03", "#17110e"), brows="eyebrow009", stubble=.6,
+        wear=[("male_casualsuit05", dict(top=None, bottom=None, tint_top="#4b4f55", inner=plain("#8f8f8a"))), ("shoes03", {})]),
 }
 
 

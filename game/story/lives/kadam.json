@@ -1,0 +1,77 @@
+{
+ "id": "kadam",
+ "name": "Kadam Madam",
+ "age_group": "adult",
+ "occupation": "Bus controller, nineteen years in the booth",
+ "residence": "booth",
+ "personality": [
+  "steady",
+  "dry",
+  "misses nothing"
+ ],
+ "strengths": [
+  "Calm is contagious"
+ ],
+ "weaknesses": [
+  "Won't take leave"
+ ],
+ "interests": [
+  "old timetables",
+  "strong tea"
+ ],
+ "goal": "Every bus out, every passenger home.",
+ "problem": "One booth, eleven stops.",
+ "relationships": {
+  "sunita_tai": {
+   "kind": "school friend",
+   "warmth": 0.55,
+   "note": "Same bench, class six."
+  },
+  "meera": {
+   "kind": "nods each evening",
+   "warmth": 0.35,
+   "note": ""
+  },
+  "shinde": {
+   "kind": "fellow uniform",
+   "warmth": 0.4,
+   "note": ""
+  }
+ },
+ "schedule": [
+  {
+   "at": "6:30",
+   "place": "booth",
+   "clip": "call",
+   "doing": "Sending out the first buses"
+  },
+  {
+   "at": "13:00",
+   "place": "bus_campus",
+   "clip": "idle",
+   "doing": "Checking the campus stop on foot"
+  },
+  {
+   "at": "14:00",
+   "place": "booth",
+   "clip": "talk",
+   "doing": "Back in the booth"
+  },
+  {
+   "at": "21:50",
+   "place": "booth",
+   "clip": "in",
+   "doing": "Last bus out. Light stays on"
+  }
+ ],
+ "memories": {
+  "lane_lights": "Four fewer people ask me to walk them through that lane now. I miss the walks. Only the walks."
+ },
+ "arc": {
+  "title": "",
+  "logline": "Part of Ira's story.",
+  "status": "supporting",
+  "chapters": [],
+  "ideas": []
+ }
+}

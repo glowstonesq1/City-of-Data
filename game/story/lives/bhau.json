@@ -1,0 +1,85 @@
+{
+ "id": "bhau",
+ "name": "Bhau",
+ "age_group": "older adult",
+ "occupation": "Coach, Wadi Kabaddi Mandal. Once a doffer at Navjeevan Mills",
+ "residence": "gym",
+ "personality": [
+  "gruff",
+  "superstitious",
+  "proud"
+ ],
+ "strengths": [
+  "Sees a raid before the raider does"
+ ],
+ "weaknesses": [
+  "Thinks water breaks are modern weakness"
+ ],
+ "interests": [
+  "kabaddi",
+  "mill reunions"
+ ],
+ "goal": "One more trophy for the cupboard his wife has asked him to empty.",
+ "problem": "The boys have phones. He has eyes.",
+ "relationships": {
+  "ronnie": {
+   "kind": "captain",
+   "warmth": 0.65,
+   "note": "Like a son. A son with too much hair oil."
+  },
+  "aarav": {
+   "kind": "raw",
+   "warmth": 0.3,
+   "note": "Feet good. Head somewhere else."
+  }
+ },
+ "schedule": [
+  {
+   "at": "6:00",
+   "place": "gym",
+   "clip": "fold_arms",
+   "doing": "Opening the gym, closing excuses"
+  },
+  {
+   "at": "10:00",
+   "place": "mill_gate",
+   "clip": "talk",
+   "doing": "With the men he worked beside"
+  },
+  {
+   "at": "13:00",
+   "place": "gym",
+   "clip": "in",
+   "doing": "Lunch and a radio"
+  },
+  {
+   "at": "16:00",
+   "place": "court",
+   "clip": "fold_arms",
+   "doing": "Watching feet"
+  },
+  {
+   "at": "20:00",
+   "place": "gym",
+   "clip": "talk",
+   "doing": "Locking up, slowly"
+  },
+  {
+   "at": "21:30",
+   "place": "gym",
+   "clip": "in",
+   "doing": "Home"
+  }
+ ],
+ "memories": {
+  "aarav_match_won": "Hmph. Not bad. Don't tell him I said not bad.",
+  "aarav_match_lost": "He lost properly. That is rarer than winning."
+ },
+ "arc": {
+  "title": "",
+  "logline": "Part of Aarav's story.",
+  "status": "supporting",
+  "chapters": [],
+  "ideas": []
+ }
+}

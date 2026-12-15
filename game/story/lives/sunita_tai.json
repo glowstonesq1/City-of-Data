@@ -1,0 +1,107 @@
+{
+ "id": "sunita_tai",
+ "name": "Sunita Tai",
+ "age_group": "adult",
+ "occupation": "Secretary, Saraswati Housing Society",
+ "residence": "society_gate",
+ "personality": [
+  "organised",
+  "fearless",
+  "secretly soft"
+ ],
+ "strengths": [
+  "Can bargain with gravity"
+ ],
+ "weaknesses": [
+  "Minutes of every meeting, including arguments"
+ ],
+ "interests": [
+  "serials at 8",
+  "gardening on ledges"
+ ],
+ "goal": "A society where the lift, the pump and the people all work on the same day.",
+ "problem": "Forty-two flats, one notice board, no agreement.",
+ "relationships": {
+  "prakash_kaka": {
+   "kind": "best enemy",
+   "warmth": 0.5,
+   "note": "The forty rupees were hers."
+  },
+  "aaji": {
+   "kind": "ally",
+   "warmth": 0.6,
+   "note": "Runs the gallery next door."
+  },
+  "kadam": {
+   "kind": "school friend",
+   "warmth": 0.55,
+   "note": "Same bench, class six."
+  }
+ },
+ "schedule": [
+  {
+   "at": "6:30",
+   "place": "society_gate",
+   "clip": "call",
+   "doing": "Directing the water tanker"
+  },
+  {
+   "at": "9:30",
+   "place": "market",
+   "clip": "talk",
+   "doing": "Bargaining as an art form"
+  },
+  {
+   "at": "11:30",
+   "place": "society_gate",
+   "clip": "talk",
+   "doing": "Receiving complaints, issuing better ones"
+  },
+  {
+   "at": "14:00",
+   "place": "society_gate",
+   "clip": "in",
+   "doing": "Accounts. Do not ring the bell"
+  },
+  {
+   "at": "16:30",
+   "place": "temple",
+   "clip": "talk",
+   "doing": "Aarti committee, flower committee, gossip committee"
+  },
+  {
+   "at": "18:30",
+   "place": "society_gate",
+   "clip": "talk",
+   "doing": "Counting who came home and when"
+  },
+  {
+   "at": "21:30",
+   "place": "society_gate",
+   "clip": "in",
+   "doing": "The gate is closed. She closed it"
+  }
+ ],
+ "memories": {
+  "lane_lights": "Nine months I wrote letters for those lamps. Then you children came with a map. Come, eat something.",
+  "app_only": "An app! Very nice. My letter about the lamps is still in somebody's tray."
+ },
+ "arc": {
+  "title": "Any Other Business",
+  "logline": "One lift, forty-two flats, and an algorithm for being fair.",
+  "status": "written",
+  "chapters": [
+   "The notice board",
+   "Who got water",
+   "Counting heads",
+   "The lottery",
+   "Point of order",
+   "Any other business"
+  ],
+  "ideas": [
+   "fair allocation",
+   "voting",
+   "plain software is enough"
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "id": "aaji",
+ "name": "Aaji",
+ "age_group": "elder",
+ "occupation": "Head of a chawl gallery. Retired from the mill canteen, not from cooking",
+ "residence": "courtyard",
+ "personality": [
+  "sharp",
+  "unhurried",
+  "mischievous"
+ ],
+ "strengths": [
+  "Forty years of everyone's secrets, all kept"
+ ],
+ "weaknesses": [
+  "Will not admit the stairs are longer now"
+ ],
+ "interests": [
+  "radio plays",
+  "pickles",
+  "beating Kaka at rummy"
+ ],
+ "goal": "Talk to her granddaughter in Pune without a middleman.",
+ "problem": "The phone asks her to 'speak clearly'. She has been speaking clearly since 1951.",
+ "relationships": {
+  "aarav": {
+   "kind": "feeds him",
+   "warmth": 0.75,
+   "note": "The boy has a hollow leg."
+  },
+  "prakash_kaka": {
+   "kind": "rummy opponent",
+   "warmth": 0.6,
+   "note": "He cheats. She cheats better."
+  },
+  "sunita_tai": {
+   "kind": "ally",
+   "warmth": 0.6,
+   "note": "Together they run two buildings."
+  },
+  "raju": {
+   "kind": "ginger quality control",
+   "warmth": 0.55,
+   "note": "Sends back one glass in ten."
+  }
+ },
+ "schedule": [
+  {
+   "at": "5:30",
+   "place": "courtyard",
+   "clip": "idle",
+   "doing": "Watering the tulsi before the sun notices"
+  },
+  {
+   "at": "8:00",
+   "place": "temple",
+   "clip": "idle",
+   "doing": "A word with Ganpati, and then with the flower seller"
+  },
+  {
+   "at": "9:30",
+   "place": "market",
+   "clip": "talk",
+   "doing": "Buying exactly four lemons"
+  },
+  {
+   "at": "11:00",
+   "place": "courtyard",
+   "clip": "talk",
+   "doing": "Sorting rice and reputations"
+  },
+  {
+   "at": "13:15",
+   "place": "courtyard",
+   "clip": "in",
+   "doing": "Resting her eyes. Not asleep. Resting"
+  },
+  {
+   "at": "16:00",
+   "place": "chawl_steps",
+   "clip": "idle",
+   "doing": "On the steps, taking attendance"
+  },
+  {
+   "at": "17:30",
+   "place": "katta",
+   "clip": "sit_talk",
+   "doing": "The evening air, and Kaka's politics",
+   "when": "dry"
+  },
+  {
+   "at": "19:30",
+   "place": "courtyard",
+   "clip": "talk",
+   "doing": "Pickle inspection"
+  },
+  {
+   "at": "21:30",
+   "place": "courtyard",
+   "clip": "in",
+   "doing": "Radio on, low"
+  }
+ ],
+ "memories": {
+  "helped_aaji": "You carried my bag that day. I have told the laddoos about you.",
+  "drains_clear": "I walked to the mandir in the rain and my saree stayed dry. Write that down somewhere."
+ },
+ "arc": {
+  "title": "Technology Isn't Always Listening",
+  "logline": "A phone that hears everything except Aaji.",
+  "status": "written",
+  "chapters": [
+   "Seventeen attempts",
+   "The helpful grandson",
+   "Pressure cooker, ceiling fan",
+   "The pension counter",
+   "Her voice, recorded",
+   "Pune on the line"
+  ],
+  "ideas": [
+   "speech recognition",
+   "noise and accent",
+   "human fallback"
+  ]
+ }
+}

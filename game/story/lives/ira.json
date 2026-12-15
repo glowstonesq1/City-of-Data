@@ -1,0 +1,129 @@
+{
+ "id": "ira",
+ "name": "Ira",
+ "age_group": "student",
+ "occupation": "Computer science student, runs the college coding club",
+ "residence": "udupi",
+ "personality": [
+  "observant",
+  "dry",
+  "stubborn about fairness"
+ ],
+ "strengths": [
+  "Notices what changed",
+  "Asks before she helps"
+ ],
+ "weaknesses": [
+  "Answers questions nobody asked",
+  "Forgets to eat"
+ ],
+ "interests": [
+  "sketching streets",
+  "bus routes",
+  "filter coffee"
+ ],
+ "goal": "Build something the street actually uses.",
+ "problem": "Good intentions compile. They don't always run.",
+ "relationships": {
+  "aarav": {
+   "kind": "project partner",
+   "warmth": 0.5,
+   "note": "Reliable the way monsoon is reliable."
+  },
+  "meera": {
+   "kind": "a face from the bus stop",
+   "warmth": 0.1,
+   "note": "Same bus, four months, never spoken."
+  },
+  "raju": {
+   "kind": "informant",
+   "warmth": 0.45,
+   "note": "The kettle queue is her favourite dataset."
+  },
+  "kadam": {
+   "kind": "bus controller",
+   "warmth": 0.3,
+   "note": "Knows every route by its driver."
+  }
+ },
+ "schedule": [
+  {
+   "at": "7:15",
+   "place": "udupi",
+   "clip": "idle",
+   "doing": "Filter coffee and yesterday's bug"
+  },
+  {
+   "at": "8:45",
+   "place": "lecture",
+   "clip": "in",
+   "doing": "Algorithms. Front row. Near the door"
+  },
+  {
+   "at": "12:00",
+   "place": "canteen",
+   "clip": "talk",
+   "doing": "Explaining recursion with samosas"
+  },
+  {
+   "at": "13:15",
+   "place": "quad",
+   "clip": "phone",
+   "doing": "Fixing the club's bus-timing board"
+  },
+  {
+   "at": "15:30",
+   "place": "lecture",
+   "clip": "in",
+   "doing": "Coding club"
+  },
+  {
+   "at": "17:30",
+   "place": "katta2",
+   "clip": "sit",
+   "doing": "Sketching the street from the katta"
+  },
+  {
+   "at": "17:30",
+   "place": "irani",
+   "clip": "idle",
+   "doing": "Sketching the rain from the cafe door",
+   "when": "rain"
+  },
+  {
+   "at": "19:30",
+   "place": "garden",
+   "clip": "idle",
+   "doing": "Walking the long way round the garden"
+  },
+  {
+   "at": "20:45",
+   "place": "udupi",
+   "clip": "in",
+   "doing": "Home. Lights on till two"
+  }
+ ],
+ "memories": {
+  "lane_lights": "I walked home through the garden lane. On purpose. Slowly.",
+  "app_only": "The app has forty downloads. The lane still has no lamp. I think about that ratio.",
+  "met_meera": "Meera sits next to me on the 169 now. We mostly complain about the 169."
+ },
+ "arc": {
+  "title": "The Way Home",
+  "logline": "What you can do for someone, and what you can't decide for them.",
+  "status": "playable",
+  "chapters": [
+   "Four o'clock light",
+   "The stop",
+   "Her way",
+   "The booth",
+   "A map of feelings",
+   "What changed"
+  ],
+  "ideas": [
+   "data bias",
+   "privacy",
+   "recommendation"
+  ]
+ }
+}

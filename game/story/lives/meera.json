@@ -1,0 +1,91 @@
+{
+ "id": "meera",
+ "name": "Meera",
+ "age_group": "student",
+ "occupation": "Second-year pharmacy student",
+ "residence": "meera_home",
+ "personality": [
+  "private",
+  "precise",
+  "quick to laugh once she trusts you"
+ ],
+ "strengths": [
+  "Decides for herself"
+ ],
+ "weaknesses": [
+  "Hates a fuss"
+ ],
+ "interests": [
+  "crosswords",
+  "mogra in her braid"
+ ],
+ "goal": "Get home without it being a story.",
+ "problem": "It should not need a plan to catch a bus.",
+ "relationships": {
+  "ira": {
+   "kind": "a face from the bus stop",
+   "warmth": 0.1,
+   "note": "The one who draws."
+  },
+  "kadam": {
+   "kind": "nods each evening",
+   "warmth": 0.35,
+   "note": "The light in the booth."
+  }
+ },
+ "schedule": [
+  {
+   "at": "7:45",
+   "place": "meera_home",
+   "clip": "idle",
+   "doing": "Waiting for her sister to find a shoe"
+  },
+  {
+   "at": "8:45",
+   "place": "lecture",
+   "clip": "in",
+   "doing": "Pharmacology"
+  },
+  {
+   "at": "13:00",
+   "place": "canteen",
+   "clip": "talk",
+   "doing": "Lunch and flashcards"
+  },
+  {
+   "at": "14:00",
+   "place": "lecture",
+   "clip": "in",
+   "doing": "Lab"
+  },
+  {
+   "at": "17:15",
+   "place": "bus_campus",
+   "clip": "phone",
+   "doing": "Waiting for the 169"
+  },
+  {
+   "at": "18:45",
+   "place": "udupi",
+   "clip": "idle",
+   "doing": "Idli, crossword"
+  },
+  {
+   "at": "19:40",
+   "place": "meera_home",
+   "clip": "in",
+   "doing": "Home"
+  }
+ ],
+ "memories": {
+  "lane_lights": "The lamps work. I noticed because I didn't notice. I just walked.",
+  "met_meera": "Oh, hi! I got seven across. It was 'umbrella'."
+ },
+ "arc": {
+  "title": "",
+  "logline": "Part of Ira's story.",
+  "status": "supporting",
+  "chapters": [],
+  "ideas": []
+ }
+}

@@ -102,8 +102,8 @@ func _fill(sim: TrafficSim, n: int) -> void:
 
 func _traffic(plan: Dictionary) -> void:
 	print("traffic")
-	var sim := TrafficSim.new(plan, 2)
-	check(sim.lanes.size() == 24, "twelve streets, two directions each")
+	var sim := TrafficSim.new(plan, 2, true)
+	check(sim.lanes.size() == 24 and TrafficSim.new(plan, 2).lanes.size() == 62, "core streets and whole city both load")
 	for lane in sim.lanes:
 		if lane.exits.is_empty():
 			check(false, "lane without an exit")
@@ -132,7 +132,7 @@ func _traffic(plan: Dictionary) -> void:
 	check(ran_red == 0, "nobody jumps the red (%d)" % ran_red)
 	check(sim.served > 250, "traffic keeps flowing for ten minutes (%d junction passes)" % sim.served)
 	check(worst < 90.0, "no gridlock (longest wait %.0f s)" % worst)
-	var one := TrafficSim.new(plan, 3)
+	var one := TrafficSim.new(plan, 3, true)
 	var car := one.add_car("auto", 2.7, 9.0, 0, 10.0)
 	var at := one.lanes[0].from + one.lanes[0].dir * 35.0
 	one.obstacles = [Vector3(at.x, at.y, 0.4)]
@@ -156,23 +156,24 @@ func _demand_model() -> void:
 	check(m.fit(history), "fits")
 	check(absf(m.weights[1] - 90.0) < 9.0 and absf(m.weights[2] - 70.0) < 6.0, "recovers the true effects (rain %.0f, match %.0f)" % [m.weights[1], m.weights[2]])
 	check(not DemandModel.new().fit(history.slice(0, 2)), "refuses to guess from two days")
-	var s := PulseSim.new(21)
-	s.shops.vadapav.capacity = 5000.0
-	for d in 42:
-		s.shops.vadapav.stock = 5000.0
-		s.advance(1440)
-	var live := DemandModel.new()
-	var days: Array = s.shops.vadapav.history
-	live.fit(days.slice(0, 32))
 	var err := 0.0
 	var naive := 0.0
-	var mean := 0.0
-	for d: Dictionary in days.slice(0, 32):
-		mean += (d.sold + d.lost) / 32.0
-	for d: Dictionary in days.slice(32):
-		err += absf(live.predict(d) - d.sold - d.lost) / 10.0
-		naive += absf(mean - d.sold - d.lost) / 10.0
-	check(err < naive, "on unseen days the model beats guessing the average (off by %.0f vs %.0f)" % [err, naive])
+	for seed_value in 12:  # a dozen different monsoons: learn from 45 days, judge on the next 15
+		var s := PulseSim.new(21 + seed_value)
+		s.shops.vadapav.capacity = 5000.0
+		for d in 60:
+			s.shops.vadapav.stock = 5000.0
+			s.advance(1440)
+		var live := DemandModel.new()
+		var days: Array = s.shops.vadapav.history
+		live.fit(days.slice(0, 45))
+		var mean := 0.0
+		for d: Dictionary in days.slice(0, 45):
+			mean += (d.sold + d.lost) / 45.0
+		for d: Dictionary in days.slice(45):
+			err += absf(live.predict(d) - d.sold - d.lost) / 180.0
+			naive += absf(mean - d.sold - d.lost) / 180.0
+	check(err < naive * 0.95, "on unseen days the model beats guessing the average (off by %.0f vs %.0f)" % [err, naive])
 
 
 func _learner(plan: Dictionary) -> void:
@@ -180,14 +181,14 @@ func _learner(plan: Dictionary) -> void:
 	for load: int in [34, 50]:  # a normal afternoon and a bad one
 		var learner := SignalLearner.new(4)
 		for e in 120:
-			var sim := TrafficSim.new(plan, 100 + e)
+			var sim := TrafficSim.new(plan, 100 + e, true)
 			_fill(sim, load)
 			learner.train_episode(sim, 240.0)
 		var timer := 0.0
 		var learned := 0.0
 		for k in 8:  # traffic it has never seen
-			var a := TrafficSim.new(plan, 900 + k)
-			var b := TrafficSim.new(plan, 900 + k)
+			var a := TrafficSim.new(plan, 900 + k, true)
+			var b := TrafficSim.new(plan, 900 + k, true)
 			_fill(a, load)
 			_fill(b, load)
 			timer += SignalLearner.evaluate(a, null) / 8.0

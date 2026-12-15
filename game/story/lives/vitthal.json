@@ -1,0 +1,100 @@
+{
+ "id": "vitthal",
+ "name": "Vitthal",
+ "age_group": "adult",
+ "occupation": "Dabbawala, twenty-two years",
+ "residence": "dabba",
+ "personality": [
+  "calm",
+  "exact",
+  "devout"
+ ],
+ "strengths": [
+  "Never lost a lunch. Lost a shoe once"
+ ],
+ "weaknesses": [
+  "Will not say his knee hurts"
+ ],
+ "interests": [
+  "bhajans",
+  "walking to Pandharpur each year"
+ ],
+ "goal": "Hand his route to someone who'll respect it.",
+ "problem": "The delivery start-ups want his customers. His son wants the start-up's jacket.",
+ "relationships": {
+  "kabir": {
+   "kind": "flat 9, third floor",
+   "warmth": 0.5,
+   "note": "Always says thank you. Most don't."
+  },
+  "shinde": {
+   "kind": "right of way",
+   "warmth": 0.55,
+   "note": "The only man Shinde stops a bus for."
+  },
+  "raju": {
+   "kind": "two o'clock chai",
+   "warmth": 0.5,
+   "note": "Half sugar, full silence."
+  }
+ },
+ "schedule": [
+  {
+   "at": "8:00",
+   "place": "dabba",
+   "clip": "interact",
+   "doing": "Sorting lunches by a code of paint and letters"
+  },
+  {
+   "at": "10:30",
+   "place": "plaza",
+   "clip": "carry",
+   "doing": "Forty lunches, four staircases"
+  },
+  {
+   "at": "12:40",
+   "place": "mill_gate",
+   "clip": "idle",
+   "doing": "Eating his own lunch, finally"
+  },
+  {
+   "at": "13:45",
+   "place": "dabba",
+   "clip": "interact",
+   "doing": "Empties coming back, sorted again"
+  },
+  {
+   "at": "19:30",
+   "place": "temple",
+   "clip": "idle",
+   "doing": "Evening aarti"
+  },
+  {
+   "at": "20:30",
+   "place": "temple",
+   "clip": "in",
+   "doing": "Home to Wadala"
+  }
+ ],
+ "memories": {
+  "drains_clear": "Every dabba dry. The tray has never been so light."
+ },
+ "arc": {
+  "title": "Never Wrong, Only Late",
+  "logline": "Twenty-two years of paint on a lid, against a blue jacket with an app.",
+  "status": "written",
+  "chapters": [
+   "Four hands",
+   "The blue jacket",
+   "A race nobody asked for",
+   "Rain day",
+   "His son's route",
+   "The lid"
+  ],
+  "ideas": [
+   "routing",
+   "coordination without computers",
+   "automation and work"
+  ]
+ }
+}

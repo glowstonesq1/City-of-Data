@@ -14,7 +14,7 @@ func _post_import(scene: Node) -> Object:
 			elif key != "" and not key.begins_with("lamp_"):
 				push_warning("%s: no kit material '%s'" % [get_source_file(), key])
 		if part.name.begins_with("Detail"):
-			part.visibility_range_end = 85.0
+			part.visibility_range_end = 150.0 if get_source_file().contains("streets") else 85.0  # street patches are up to 80 m across
 			part.visibility_range_end_margin = 8.0
 			part.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	return scene

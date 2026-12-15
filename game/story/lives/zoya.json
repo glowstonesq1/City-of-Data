@@ -1,0 +1,108 @@
+{
+ "id": "zoya",
+ "name": "Zoya",
+ "age_group": "student",
+ "occupation": "Fast bowler. Commerce student when it rains",
+ "residence": "koli_lane",
+ "personality": [
+  "direct",
+  "competitive",
+  "tender with nets and small children"
+ ],
+ "strengths": [
+  "Reads a batter in four balls"
+ ],
+ "weaknesses": [
+  "Reads herself last"
+ ],
+ "interests": [
+  "yorkers",
+  "dried bombil",
+  "her father's boat songs"
+ ],
+ "goal": "The state trials next month.",
+ "problem": "The trial has a camera that scores your action. It learned from men.",
+ "relationships": {
+  "chintu": {
+   "kind": "captain",
+   "warmth": 0.5,
+   "note": "It's his bat."
+  },
+  "kabir": {
+   "kind": "Sunday net bowler",
+   "warmth": 0.4,
+   "note": "Her batting average thanks him."
+  },
+  "ira": {
+   "kind": "friend from the 8:45",
+   "warmth": 0.4,
+   "note": "Draws her run-up as a graph."
+  }
+ },
+ "schedule": [
+  {
+   "at": "5:45",
+   "place": "boats",
+   "clip": "interact",
+   "doing": "Mending nets with her father"
+  },
+  {
+   "at": "7:30",
+   "place": "nets",
+   "clip": "throw",
+   "doing": "Bowling at one stump"
+  },
+  {
+   "at": "10:30",
+   "place": "lecture",
+   "clip": "in",
+   "doing": "Accounts. Awake for half"
+  },
+  {
+   "at": "15:00",
+   "place": "nets",
+   "clip": "fold_arms",
+   "doing": "Studying your off stump"
+  },
+  {
+   "at": "15:00",
+   "place": "irani",
+   "clip": "idle",
+   "doing": "Wet ball practice, cancelled by everyone else",
+   "when": "rain"
+  },
+  {
+   "at": "18:45",
+   "place": "koli_lane",
+   "clip": "talk",
+   "doing": "Home, nets, cousins"
+  },
+  {
+   "at": "20:45",
+   "place": "koli_lane",
+   "clip": "in",
+   "doing": "Asleep by nine. Fast bowlers are"
+  }
+ ],
+ "memories": {
+  "drains_clear": "Run-up's dry. No excuses for you today."
+ },
+ "arc": {
+  "title": "Front Foot",
+  "logline": "A camera that scores her bowling, and who it learned from.",
+  "status": "written",
+  "chapters": [
+   "One stump",
+   "The camera",
+   "Not enough examples",
+   "Four hundred balls",
+   "Her own data",
+   "Trials"
+  ],
+  "ideas": [
+   "pose estimation",
+   "unrepresentative training data",
+   "testing on the right people"
+  ]
+ }
+}

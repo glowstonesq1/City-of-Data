@@ -17,6 +17,13 @@ func _init(plan: Dictionary) -> void:
 		crossings[key(int(e[0]), int(e[1]))] = int(e[2])
 
 
+## Wading is slow, so people walk round deep water when there is a way round.
+func set_water(at: Vector3, depth: float) -> void:
+	for i in graph.get_point_count():
+		var p := graph.get_point_position(i)
+		graph.set_point_weight_scale(i, 1.0 + (5.0 * depth if Vector2(p.x - at.x, p.z - at.y).length() < at.z else 0.0))
+
+
 static func key(a: int, b: int) -> Vector2i:
 	return Vector2i(mini(a, b), maxi(a, b))
 

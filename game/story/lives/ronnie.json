@@ -1,0 +1,109 @@
+{
+ "id": "ronnie",
+ "name": "Ronnie",
+ "age_group": "young adult",
+ "occupation": "Motorcycle mechanic, captain of the maidan kabaddi side",
+ "residence": "court",
+ "personality": [
+  "charming",
+  "vain",
+  "serious about the team"
+ ],
+ "strengths": [
+  "Hears an engine's problem from across the road"
+ ],
+ "weaknesses": [
+  "Never says when he's worried"
+ ],
+ "interests": [
+  "paint jobs",
+  "kabaddi",
+  "his own reflection"
+ ],
+ "goal": "His own garage, with his own name spelt right.",
+ "problem": "The bank's form has no box for 'everyone on this road knows me'.",
+ "relationships": {
+  "aarav": {
+   "kind": "the new raider",
+   "warmth": 0.5,
+   "note": "Sees himself, with worse hair."
+  },
+  "bhau": {
+   "kind": "coach",
+   "warmth": 0.65,
+   "note": "The only man he calls sir."
+  },
+  "raju": {
+   "kind": "credit rating",
+   "warmth": 0.45,
+   "note": "Unlimited, unwritten."
+  }
+ },
+ "schedule": [
+  {
+   "at": "9:30",
+   "place": "bike_corner",
+   "clip": "fold_arms",
+   "doing": "Guarding one motorcycle and one hairstyle"
+  },
+  {
+   "at": "13:00",
+   "place": "gym",
+   "clip": "in",
+   "doing": "Gym. There will be photographs"
+  },
+  {
+   "at": "15:45",
+   "place": "mat",
+   "clip": "fold_arms",
+   "doing": "Captaining practice"
+  },
+  {
+   "at": "15:45",
+   "place": "gym",
+   "clip": "in",
+   "doing": "Indoor practice, loudly",
+   "when": "rain"
+  },
+  {
+   "at": "18:30",
+   "place": "court",
+   "clip": "talk",
+   "doing": "Arguing a line call from last year"
+  },
+  {
+   "at": "20:00",
+   "place": "promenade",
+   "clip": "fold_arms",
+   "doing": "Being seen by the sea"
+  },
+  {
+   "at": "22:30",
+   "place": "court",
+   "clip": "in",
+   "doing": "Home. Hair net"
+  }
+ ],
+ "memories": {
+  "aarav_match_won": "That raid? I taught him that raid. He'll say he invented it. Let him.",
+  "returned_auto": "You brought the auto back yourself. Not many do. Respect."
+ },
+ "arc": {
+  "title": "Raunak, Not Ronnie",
+  "logline": "A loan, a score, and the parts of a life that don't fit the form.",
+  "status": "written",
+  "chapters": [
+   "Red paint",
+   "The form",
+   "Score: 41",
+   "Who vouches",
+   "The appeal",
+   "The signboard"
+  ],
+  "ideas": [
+   "credit scoring",
+   "explainability",
+   "appeal to a human"
+  ]
+ }
+}

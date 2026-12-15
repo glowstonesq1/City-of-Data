@@ -57,8 +57,8 @@ func _process(delta: float) -> void:
 
 
 func _copy(seed_value: int) -> TrafficSim:
-	var sim := TrafficSim.new(Game.plan, seed_value)
-	for car: TrafficSim.Car in Game.traffic.sim.cars:
+	var sim := TrafficSim.new(Game.plan, seed_value, true)
+	for car: TrafficSim.Car in Game.traffic.sim.cars.slice(0, 34):  # what usually fills the streets round this signal
 		sim.add_car(car.kind, car.length, car.top_speed)
 	sim.rain = Game.pulse.rain
 	return sim

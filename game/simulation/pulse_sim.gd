@@ -67,6 +67,10 @@ var trains_run := 0
 var match_on := false
 var feed: Array[Dictionary] = []
 var weather_locked := false
+var water := 0.0  ## standing at Khadda Chowk, the lowest junction: 0 dry, 1 knee deep
+var drains := 0.45  ## share of the street grates not blocked with plastic
+var storm_day := 0  ## the day of the last big monsoon afternoon
+var _was_flooded := false
 var _was_raining := false
 var _queue_note := 0.0
 
@@ -114,6 +118,7 @@ func _tick(dt: float) -> void:
 		minute -= DAY
 		_new_day()
 	_weather(dt)
+	_water(dt)
 	_trains(dt)
 	_match()
 	_deliveries(dt)
@@ -132,6 +137,8 @@ func _new_day() -> void:
 	schedule = _make_weather()
 	forecast = _make_forecast(schedule)
 	next_train -= DAY
+	if day % 4 == 2:  # every few days the sky means it
+		call_storm(15.0)
 
 
 # ---------------------------------------------------------------- weather
@@ -187,6 +194,34 @@ func set_weather(amount: float) -> void:
 		schedule[k] = amount if absi(k - int(hour())) <= 3 else schedule[k]
 	rain = amount
 	cloud = maxf(cloud, amount)
+
+
+## One monsoon afternoon: five hours of it, and the radio saw about half. Every story that needs the storm calls this one.
+func call_storm(from_hour: float) -> void:
+	if storm_day == day:
+		return
+	storm_day = day
+	for h in 24:
+		var t := h - from_hour
+		if t >= -1.0 and t <= 7.0:
+			schedule[h] = clampf([0.25, 0.7, 1.0, 1.0, 0.95, 0.8, 0.5, 0.3, 0.1][int(t + 1.0)], 0.0, 1.0)
+			forecast[h] = schedule[h] * 0.55
+
+
+## The sea pushes back through the drains twice a day.
+func tide() -> float:
+	return 0.5 + 0.5 * sin((day * 24.0 + hour() - 13.0) / 12.42 * TAU)
+
+
+## Rain runs downhill to one junction. It leaves through the grates, slower when they are choked or the tide is in.
+func _water(dt: float) -> void:
+	water = clampf(water + (rain * rain * 0.020 - (0.003 + 0.034 * drains) * (1.0 - 0.5 * tide())) * dt, 0.0, 1.0)
+	if water > 0.35 and not _was_flooded:
+		_was_flooded = true
+		say(&"water", "Khadda Chowk is under water. Buses crawling, shoes in hand.")
+	elif water < 0.1 and _was_flooded:
+		_was_flooded = false
+		say(&"water", "The water at Khadda Chowk has gone down.")
 
 
 # ---------------------------------------------------------------- trains, matches
@@ -262,7 +297,7 @@ func _trade(shop: Shop, dt: float) -> void:
 
 func _deliveries(dt: float) -> void:
 	for d: Delivery in deliveries.duplicate():
-		var pace := 1.0 / (1.0 + 1.6 * congestion + 0.8 * rain)  # the same road the player is stuck on
+		var pace := 1.0 / (1.0 + 1.6 * congestion + 0.8 * rain + 1.2 * water)  # the same road the player is stuck on
 		d.eta -= dt * pace
 		d.late += dt * (1.0 - pace)
 		if d.eta <= 0.0:
@@ -291,7 +326,7 @@ func _mean(values: Array[float], from: int, to: int) -> float:
 
 
 func to_dict() -> Dictionary:
-	var saved := {"minute": minute, "day": day, "rain": rain, "cloud": cloud, "schedule": schedule, "forecast": forecast, "next_train": next_train, "rng": str(rng.state), "shops": {}}
+	var saved := {"minute": minute, "day": day, "rain": rain, "cloud": cloud, "schedule": schedule, "forecast": forecast, "next_train": next_train, "water": water, "storm_day": storm_day, "rng": str(rng.state), "shops": {}}
 	for shop: Shop in shops.values():
 		saved.shops[shop.id] = {"stock": shop.stock, "sold_today": shop.sold_today, "lost_today": shop.lost_today, "revenue": shop.revenue, "history": shop.history}
 	return saved
@@ -302,6 +337,8 @@ func from_dict(d: Dictionary) -> void:
 	day = maxi(1, int(d.get("day", day)))
 	rain = clampf(float(d.get("rain", 0.0)), 0.0, 1.0)
 	cloud = clampf(float(d.get("cloud", 0.3)), 0.0, 1.0)
+	water = clampf(float(d.get("water", 0.0)), 0.0, 1.0)
+	storm_day = int(d.get("storm_day", 0))
 	next_train = float(d.get("next_train", minute + 5.0))
 	if d.has("rng"):
 		rng.state = str(d.rng).to_int()

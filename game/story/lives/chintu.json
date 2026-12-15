@@ -1,0 +1,112 @@
+{
+ "id": "chintu",
+ "name": "Chintu",
+ "age_group": "child",
+ "occupation": "Class six. Captain, opener, treasurer",
+ "residence": "chawl_steps",
+ "personality": [
+  "bossy",
+  "fair when reminded",
+  "fearless"
+ ],
+ "strengths": [
+  "Knows every rule. Wrote most"
+ ],
+ "weaknesses": [
+  "The fund has eleven rupees and he is the auditor"
+ ],
+ "interests": [
+  "cricket",
+  "toffee",
+  "volcanoes"
+ ],
+ "goal": "A proper leather ball.",
+ "problem": "The maidan has a board now. The board has a plan.",
+ "relationships": {
+  "zoya": {
+   "kind": "strike bowler",
+   "warmth": 0.55,
+   "note": "Signed her for two vada pavs."
+  },
+  "prakash_kaka": {
+   "kind": "toffee credit",
+   "warmth": 0.45,
+   "note": "Eleven. He's counting too."
+  },
+  "aarav": {
+   "kind": "hero",
+   "warmth": 0.45,
+   "note": "Keeps his raid scores in a maths notebook."
+  }
+ },
+ "schedule": [
+  {
+   "at": "7:15",
+   "place": "chawl_steps",
+   "clip": "idle",
+   "doing": "Waiting for the school bus with one sock",
+   "when": "weekday"
+  },
+  {
+   "at": "8:00",
+   "place": "society_gate",
+   "clip": "in",
+   "doing": "School. Volcanoes today",
+   "when": "weekday"
+  },
+  {
+   "at": "8:00",
+   "place": "maidan",
+   "clip": "bat_idle",
+   "doing": "All-day Test match",
+   "when": "weekend"
+  },
+  {
+   "at": "14:30",
+   "place": "maidan",
+   "clip": "bat_idle",
+   "doing": "Setting an aggressive field"
+  },
+  {
+   "at": "14:30",
+   "place": "kirana",
+   "clip": "talk",
+   "doing": "Negotiating toffee futures",
+   "when": "rain"
+  },
+  {
+   "at": "19:00",
+   "place": "chawl_steps",
+   "clip": "jog",
+   "doing": "Being called home, at volume"
+  },
+  {
+   "at": "20:30",
+   "place": "chawl_steps",
+   "clip": "in",
+   "doing": "Homework, allegedly"
+  }
+ ],
+ "memories": {
+  "aarav_match_won": "I have the raid in my notebook. Page nine. I drew the crowd also.",
+  "gave_ball": "This is the BEST ball. I told everyone I found it myself."
+ },
+ "arc": {
+  "title": "Save the Maidan",
+  "logline": "Eleven rupees, one petition, and a plan drawn from a satellite.",
+  "status": "written",
+  "chapters": [
+   "The board",
+   "Nobody plays here",
+   "Counting feet",
+   "The loud meeting",
+   "Eleven rupees",
+   "Stumps"
+  ],
+  "ideas": [
+   "satellite data",
+   "what maps miss",
+   "evidence"
+  ]
+ }
+}

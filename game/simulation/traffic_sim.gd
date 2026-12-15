@@ -43,7 +43,9 @@ var cars: Array[Car] = []
 var rng := RandomNumberGenerator.new()
 var rain := 0.0
 var obstacles: Array[Vector3] = []  ## x, z, radius: people and the player's vehicle
-var signal_node := "1,1"
+var flood := 0.0  ## standing water at the low junction, 0 dry to 1 knee deep
+var flood_at := Vector3(-75, 0, 26)  ## x, z, radius
+var signal_node := "0,0"
 var phase := "NS"  ## who has green
 var phase_time := 0.0
 var amber := false
@@ -55,9 +57,12 @@ var _busy := {}  ## junction id -> Array[Car]
 var _ids := 0
 
 
-func _init(plan: Dictionary, seed_value := 11) -> void:
+## core_only: just the streets round the main signal, which is where the signal learner practises.
+func _init(plan: Dictionary, seed_value := 11, core_only := false) -> void:
 	rng.seed = seed_value
 	for l: Dictionary in plan.lanes:
+		if core_only and not l.core:
+			continue
 		var lane := Lane.new()
 		lane.a = l.a
 		lane.b = l.b
@@ -148,6 +153,9 @@ func step(dt: float) -> void:
 func _drive(car: Car, dt: float) -> void:
 	var lane := lanes[car.lane]
 	var limit := car.top_speed * lerpf(1.0, 0.68, rain)
+	var here := pose(car)
+	if flood > 0.1 and Vector2(here.x - flood_at.x, here.y - flood_at.y).length() < flood_at.z:
+		limit *= lerpf(1.0, 0.18, flood)  # bonnet-deep water: first gear and a prayer
 	var gap := 200.0
 	var lead_v := limit
 	car.blocked_by_person = false
@@ -175,10 +183,11 @@ func _drive(car: Car, dt: float) -> void:
 			var last: Car = ahead.cars[-1]
 			gap = car.arc_length - car.s + last.s - (last.length + car.length) * 0.5
 			lead_v = last.v
-	var here := pose(car)
 	var p := Vector2(here.x, here.y)
 	var fwd := Vector2.from_angle(here.z)
 	for o in obstacles:
+		if absf(o.x - p.x) > 15.0 or absf(o.y - p.y) > 15.0:
+			continue
 		var rel := Vector2(o.x, o.y) - p
 		var along := rel.dot(fwd)
 		if along > 0.0 and along < 14.0 and absf(rel.cross(fwd)) < o.z + 0.95:

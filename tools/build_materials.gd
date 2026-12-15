@@ -34,6 +34,7 @@ const GROUNDS := {
 	"maidan": ["park_dirt", 0.30, "withered_grass", 0.35, 0.47, 0.57, Color(1.05, 0.96, 0.84), 0.5],
 	"grass": ["withered_grass", 0.35, "grass_path_2", 0.30, 0.50, 0.60, Color(0.80, 0.98, 0.62), 0.6],
 	"pitch": ["red_dirt_mud_01", 0.5, "park_dirt", 0.4, 0.62, 0.72, Color(1.15, 1.05, 0.92), 0.7],
+	"sand": ["park_dirt", 0.22, "grass_path_2", 0.12, 0.70, 0.86, Color(1.12, 1.22, 1.22), 0.15],
 	"ballast": ["gravel_floor_02", 0.5, "park_dirt", 0.4, 0.72, 0.80, Color(0.72, 0.66, 0.62), 0.2],
 }
 const LINEAR_MEANS := "res://materials/cc0_means.json"

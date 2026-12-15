@@ -1,0 +1,94 @@
+{
+ "id": "raju",
+ "name": "Raju",
+ "age_group": "adult",
+ "occupation": "Chaiwala",
+ "residence": "chai",
+ "personality": [
+  "chatty",
+  "generous",
+  "news agency"
+ ],
+ "strengths": [
+  "Knows a bad day from how you hold the glass"
+ ],
+ "weaknesses": [
+  "Adds a little to every story, like ginger"
+ ],
+ "interests": [
+  "film dialogues",
+  "weather"
+ ],
+ "goal": "A second stall. With a chair.",
+ "problem": "Everybody's news passes through him except his own brother's.",
+ "relationships": {
+  "aaji": {
+   "kind": "ginger quality control",
+   "warmth": 0.55,
+   "note": "Fears her. Loves her."
+  },
+  "ira": {
+   "kind": "the girl who counts his queue",
+   "warmth": 0.45,
+   "note": "Told her it was bad luck. She counted that too."
+  },
+  "prakash_kaka": {
+   "kind": "milk on credit",
+   "warmth": 0.5,
+   "note": "Settles on Fridays."
+  },
+  "shinde": {
+   "kind": "last glass of the night",
+   "warmth": 0.55,
+   "note": "On the house. The house is a plank."
+  }
+ },
+ "schedule": [
+  {
+   "at": "4:45",
+   "place": "chai_counter",
+   "clip": "interact",
+   "doing": "First kettle, before the first local"
+  },
+  {
+   "at": "14:20",
+   "place": "market",
+   "clip": "talk",
+   "doing": "Milk, ginger, news"
+  },
+  {
+   "at": "15:10",
+   "place": "chai_counter",
+   "clip": "interact",
+   "doing": "The evening kettle, which never ends"
+  },
+  {
+   "at": "23:15",
+   "place": "chai_counter",
+   "clip": "in",
+   "doing": "Asleep above the radio shop"
+  }
+ ],
+ "memories": {
+  "aarav_match_won": "Nineteen people told me about that raid. In the last version he flew.",
+  "helped_joyride": "Heard you borrowed an auto. Borrowed! I like that word. Very sweet word."
+ },
+ "arc": {
+  "title": "Full News",
+  "logline": "A rumour travels faster than a kettle boils. Raju put it on the stove.",
+  "status": "written",
+  "chapters": [
+   "A small addition",
+   "By evening",
+   "Who said it first",
+   "The forward",
+   "Un-telling",
+   "Plain chai"
+  ],
+  "ideas": [
+   "misinformation",
+   "ranking for attention",
+   "generative text"
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "id": "kabir",
+ "name": "Kabir",
+ "age_group": "working adult",
+ "occupation": "Operations analyst, Navyug Towers",
+ "residence": "bus_sea",
+ "personality": [
+  "polite",
+  "frayed",
+  "funny when he forgets to be busy"
+ ],
+ "strengths": [
+  "Patient with machines and juniors"
+ ],
+ "weaknesses": [
+  "Says 'no problem' to every problem"
+ ],
+ "interests": [
+  "leg spin",
+  "harmonica, badly",
+  "bhel without sev"
+ ],
+ "goal": "Leave the office in daylight. Once a week would do.",
+ "problem": "The app that measures his day has never met his commute.",
+ "relationships": {
+  "aarav": {
+   "kind": "younger neighbour from the old building",
+   "warmth": 0.35,
+   "note": "Lends him shirts for interviews."
+  },
+  "zoya": {
+   "kind": "bowls to her on Sundays",
+   "warmth": 0.4,
+   "note": "He has not taken her wicket. Ever."
+  },
+  "vitthal": {
+   "kind": "lunch",
+   "warmth": 0.5,
+   "note": "The most reliable relationship in his life."
+  }
+ },
+ "schedule": [
+  {
+   "at": "7:40",
+   "place": "bus_sea",
+   "clip": "phone",
+   "doing": "Waiting for a bus, pretending to be on a call"
+  },
+  {
+   "at": "9:17",
+   "place": "office",
+   "clip": "in",
+   "doing": "At his desk. The 9:17 was the 8:52"
+  },
+  {
+   "at": "13:00",
+   "place": "plaza",
+   "clip": "talk",
+   "doing": "Lunch. It counts as networking"
+  },
+  {
+   "at": "14:00",
+   "place": "office",
+   "clip": "in",
+   "doing": "A meeting about the previous meeting"
+  },
+  {
+   "at": "18:30",
+   "place": "plaza",
+   "clip": "phone",
+   "doing": "Leaving. The emails are following him"
+  },
+  {
+   "at": "19:15",
+   "place": "promenade",
+   "clip": "idle",
+   "doing": "Watching the sea for exactly ten minutes"
+  },
+  {
+   "at": "20:30",
+   "place": "bhel",
+   "clip": "idle",
+   "doing": "Dinner, standing up"
+  },
+  {
+   "at": "21:40",
+   "place": "bus_sea",
+   "clip": "in",
+   "doing": "Home, harmonica, neighbours' patience"
+  },
+  {
+   "at": "8:30",
+   "place": "bookshop",
+   "clip": "idle",
+   "doing": "A whole Sunday and one bookshop",
+   "when": "weekend"
+  },
+  {
+   "at": "15:30",
+   "place": "nets",
+   "clip": "throw",
+   "doing": "Bowling leg spin to Zoya. It isn't turning",
+   "when": "weekend"
+  }
+ ],
+ "memories": {
+  "drains_clear": "Forty minutes door to door yesterday. I was early. I didn't know what to do with my hands."
+ },
+ "arc": {
+  "title": "The 9:17 Deadline",
+  "logline": "A day measured by an app that has never taken the bus.",
+  "status": "written",
+  "chapters": [
+   "The 8:52",
+   "Green dot",
+   "Ravi's score",
+   "The long meeting",
+   "Two routes",
+   "Out by six"
+  ],
+  "ideas": [
+   "ETA forecasting",
+   "scheduling",
+   "fairness in automated evaluation"
+  ]
+ }
+}

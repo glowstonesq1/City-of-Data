@@ -1,0 +1,95 @@
+{
+ "id": "shinde",
+ "name": "Havaldar Shinde",
+ "age_group": "adult",
+ "occupation": "Traffic constable",
+ "residence": "signal",
+ "personality": [
+  "strict",
+  "tired",
+  "kind in private"
+ ],
+ "strengths": [
+  "Can stop a bus with one palm"
+ ],
+ "weaknesses": [
+  "Cannot stop at home"
+ ],
+ "interests": [
+  "crosswords",
+  "his daughter's school marks"
+ ],
+ "goal": "One monsoon without writing 'accident' in the book.",
+ "problem": "The new box runs his signal better than he did. So what is he for?",
+ "relationships": {
+  "vitthal": {
+   "kind": "right of way",
+   "warmth": 0.55,
+   "note": "Hot lunch is an emergency service."
+  },
+  "raju": {
+   "kind": "last glass of the night",
+   "warmth": 0.55,
+   "note": "Where the whistle comes off."
+  },
+  "kadam": {
+   "kind": "fellow uniform",
+   "warmth": 0.4,
+   "note": "Buses are hers. Everything that hits buses is his."
+  }
+ },
+ "schedule": [
+  {
+   "at": "7:00",
+   "place": "signal",
+   "clip": "call",
+   "doing": "Conducting. The vehicles are the orchestra. A bad orchestra"
+  },
+  {
+   "at": "13:00",
+   "place": "irani",
+   "clip": "idle",
+   "doing": "Lunch, boots unlaced"
+  },
+  {
+   "at": "13:50",
+   "place": "signal",
+   "clip": "call",
+   "doing": "Back on the crossing"
+  },
+  {
+   "at": "20:40",
+   "place": "chai",
+   "clip": "talk",
+   "doing": "Last glass. Whistle in pocket"
+  },
+  {
+   "at": "21:40",
+   "place": "signal",
+   "clip": "in",
+   "doing": "Home, seven across unsolved"
+  }
+ ],
+ "memories": {
+  "used_signal": "The box still works. I still stand here. We have an understanding.",
+  "helped_joyride": "You. Auto thief. I have written your name in my book. In pencil."
+ },
+ "arc": {
+  "title": "Seven Across",
+  "logline": "What a signal can count, and what it cannot see.",
+  "status": "written",
+  "chapters": [
+   "The box",
+   "Nobody honked",
+   "Aaji at the kerb",
+   "Blind spot",
+   "Both hands",
+   "Seven across"
+  ],
+  "ideas": [
+   "reinforcement learning",
+   "what a reward leaves out",
+   "human oversight"
+  ]
+ }
+}

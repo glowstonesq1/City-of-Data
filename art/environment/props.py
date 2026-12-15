@@ -375,11 +375,11 @@ def kabaddi_court():
     M = Mesh(49)
     w, l = 10.0, 13.0
     M.box((0, 0, .03), (l, w, .05), "cloth", lin("#2d6fb0"))
-    M.box((0, 0, .032), (l - 1.6, w - 1.6, .05), "cloth", lin("#d8662a"))
-    for x, t in ((0, .06), (-2.4, .05), (2.4, .05), (-3.6, .05), (3.6, .05), (-l / 2 + .8, .06), (l / 2 - .8, .06)):
-        M.box((x, 0, .06), (t, w - 1.6, .006), "plastic", WHITE)
-    for y in (-w / 2 + .8, w / 2 - .8, -w / 2 + 1.8, w / 2 - 1.8):
-        M.box((0, y, .06), (l - 1.6, .05, .006), "plastic", WHITE)
+    M.box((0, 0, .032), (l - .2, w - 2.0, .05), "cloth", lin("#d8662a"))
+    for x, t in ((0, .08), (-3.75, .05), (3.75, .05), (-4.75, .05), (4.75, .05), (-l / 2 + .1, .06), (l / 2 - .1, .06)):  # mid, baulk, bonus and end lines
+        M.box((x, 0, .06), (t, w - 2.0, .006), "plastic", WHITE)
+    for y in (-w / 2 + 1.0, w / 2 - 1.0):
+        M.box((0, y, .06), (l - .2, .05, .006), "plastic", WHITE)
     for s in (-1, 1):
         for k in range(4):
             M.tube([(s * l / 2, -w / 2 + k * w / 3, 0), (s * l / 2, -w / 2 + k * w / 3, 2.6)], .035, "wood", lin("#8a6a3a"), 6)

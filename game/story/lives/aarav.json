@@ -1,0 +1,134 @@
+{
+ "id": "aarav",
+ "name": "Aarav",
+ "age_group": "student",
+ "occupation": "Second-year science student, Vidya Nagar College",
+ "residence": "chawl_steps",
+ "personality": [
+  "eager",
+  "scattered",
+  "loyal"
+ ],
+ "strengths": [
+  "Quick on his feet",
+  "Says sorry and means it"
+ ],
+ "weaknesses": [
+  "Promises the same evening to three people"
+ ],
+ "interests": [
+  "kabaddi",
+  "old film songs",
+  "anything fried"
+ ],
+ "goal": "Raid for the college side when it matters, once.",
+ "problem": "There are only twenty-four hours in a day and he has booked thirty.",
+ "relationships": {
+  "ira": {
+   "kind": "project partner",
+   "warmth": 0.55,
+   "note": "She does the planning. He does the panicking."
+  },
+  "ronnie": {
+   "kind": "captain and idol",
+   "warmth": 0.5,
+   "note": "Copies his walk when nobody is looking."
+  },
+  "aaji": {
+   "kind": "neighbour, and almost grandmother",
+   "warmth": 0.7,
+   "note": "She has fed him since he was four."
+  },
+  "chintu": {
+   "kind": "small shadow",
+   "warmth": 0.4,
+   "note": "Chintu keeps his score, uninvited."
+  }
+ },
+ "schedule": [
+  {
+   "at": "6:30",
+   "place": "chawl_steps",
+   "clip": "idle",
+   "doing": "Brushing his teeth on the gallery, already late"
+  },
+  {
+   "at": "7:30",
+   "place": "chai",
+   "clip": "idle",
+   "doing": "Breakfast: one cutting, one bun maska, zero notes"
+  },
+  {
+   "at": "8:30",
+   "place": "lecture",
+   "clip": "in",
+   "doing": "Physics. Back row. Near the fan"
+  },
+  {
+   "at": "12:00",
+   "place": "canteen",
+   "clip": "talk",
+   "doing": "Settling who owes whom a samosa"
+  },
+  {
+   "at": "13:30",
+   "place": "lecture",
+   "clip": "in",
+   "doing": "Practicals, in theory"
+  },
+  {
+   "at": "15:45",
+   "place": "mat",
+   "clip": "crouch",
+   "doing": "Kabaddi practice on the maidan"
+  },
+  {
+   "at": "15:45",
+   "place": "canteen",
+   "clip": "talk",
+   "doing": "Practice is rained off. Drawing raids in spilt chai",
+   "when": "rain"
+  },
+  {
+   "at": "19:15",
+   "place": "chai",
+   "clip": "talk",
+   "doing": "Replaying every raid with both hands"
+  },
+  {
+   "at": "21:00",
+   "place": "chawl_steps",
+   "clip": "phone",
+   "doing": "Starting an assignment due at midnight"
+  },
+  {
+   "at": "23:00",
+   "place": "chawl_steps",
+   "clip": "in",
+   "doing": "Asleep on his notes"
+  }
+ ],
+ "memories": {
+  "aarav_match_won": "You were there, no? THE raid? Tell it again. Tell it slower.",
+  "aarav_match_lost": "We lost by one. I have thought about that one for nine hundred minutes.",
+  "drains_clear": "My shoes are dry. It's raining and my shoes are dry. What is happening to this city."
+ },
+ "arc": {
+  "title": "The College Hustle",
+  "logline": "The last raid before the last train.",
+  "status": "playable",
+  "chapters": [
+   "Late",
+   "The promise",
+   "Chalk and mat",
+   "Rain on the mat",
+   "The last raid",
+   "Cutting chai"
+  ],
+  "ideas": [
+   "prediction",
+   "explore",
+   "sports analytics"
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "id": "prakash_kaka",
+ "name": "Prakash Kaka",
+ "age_group": "older adult",
+ "occupation": "Shopkeeper, Shree Ganesh Kirana. Taught driving for thirty-one years",
+ "residence": "society_gate",
+ "personality": [
+  "loud",
+  "generous on credit",
+  "allergic to advice"
+ ],
+ "strengths": [
+  "Remembers every family's monthly list",
+  "Reads a sky well"
+ ],
+ "weaknesses": [
+  "Remembers it wrong when it suits him",
+  "Cannot refuse a child a toffee"
+ ],
+ "interests": [
+  "cricket commentary",
+  "mirrors",
+  "being consulted"
+ ],
+ "goal": "Not to throw away one more packet of bread.",
+ "problem": "He has a ledger, a nephew with a laptop, and a feeling in his stomach. They disagree.",
+ "relationships": {
+  "sunita_tai": {
+   "kind": "best enemy",
+   "warmth": 0.5,
+   "note": "Nine years of war over forty rupees."
+  },
+  "aaji": {
+   "kind": "first customer of the day",
+   "warmth": 0.65,
+   "note": "She taught his wife puran poli."
+  },
+  "raju": {
+   "kind": "milk on credit",
+   "warmth": 0.5,
+   "note": "Settles on Fridays. Some Fridays."
+  },
+  "chintu": {
+   "kind": "toffee debt",
+   "warmth": 0.45,
+   "note": "Eleven toffees and counting."
+  }
+ },
+ "schedule": [
+  {
+   "at": "6:00",
+   "place": "kirana",
+   "clip": "interact",
+   "doing": "Raising the shutter, informing the whole road"
+  },
+  {
+   "at": "6:45",
+   "place": "kirana_counter",
+   "clip": "idle",
+   "doing": "Morning rush: milk, bread, opinions"
+  },
+  {
+   "at": "11:00",
+   "place": "kirana",
+   "clip": "talk",
+   "doing": "Receiving stock and disputing the bill"
+  },
+  {
+   "at": "12:00",
+   "place": "kirana_counter",
+   "clip": "idle",
+   "doing": "Minding the counter"
+  },
+  {
+   "at": "13:45",
+   "place": "kirana_counter",
+   "clip": "in",
+   "doing": "Shop half shut. Kaka fully shut"
+  },
+  {
+   "at": "16:00",
+   "place": "kirana_counter",
+   "clip": "talk",
+   "doing": "Back at the counter"
+  },
+  {
+   "at": "17:45",
+   "place": "katta",
+   "clip": "sit_talk",
+   "doing": "Evening parliament on the katta",
+   "when": "dry"
+  },
+  {
+   "at": "19:00",
+   "place": "kirana_counter",
+   "clip": "idle",
+   "doing": "The seven o'clock dal rush"
+  },
+  {
+   "at": "22:00",
+   "place": "society_gate",
+   "clip": "in",
+   "doing": "Home, reading tomorrow's sky"
+  }
+ ],
+ "memories": {
+  "kaka_sold_out": "Sold out by nine! In RAIN! I have told only four hundred people.",
+  "kaka_leftover": "You want bread? Take bread. Take more bread. Please.",
+  "kaka_lent_umbrellas": "Six umbrellas I lent that night. Seven came back. Explain that with your laptop.",
+  "drains_clear": "Somebody cleared the grates at Khadda. First time since the old corporator. I salute."
+ },
+ "arc": {
+  "title": "The Neighbourhood Business",
+  "logline": "The shop before the rain.",
+  "status": "playable",
+  "chapters": [
+   "Shutter up",
+   "What the street says",
+   "Four ways to guess",
+   "The wholesale run",
+   "The rain",
+   "The count"
+  ],
+  "ideas": [
+   "forecasting",
+   "regression",
+   "extrapolation"
+  ]
+ }
+}
